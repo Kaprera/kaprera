@@ -256,7 +256,7 @@
         "@type": "CreativeWork",
         "name": "Takkoush Flowers",
         "url": "https://kaprera.com/cases/takkoush/",
-        "image": "https://kaprera.com/cases/takkoush/image.jpg",
+        "image": "https://kaprera.com/cases/takkoush/real-desktop.jpg",
         "creator": { "@type": "Organization", "name": "kaprera" },
         "about": "Custom order and operations system for a flower shop in Hamra, Beirut: orders board, instalment payments, deliveries, customers, expenses and reports, replacing a shared spreadsheet."
       }
@@ -1533,30 +1533,13 @@
   html.js .svc-panel [data-anim] { opacity: 0; transform: translateY(28px); }
   html.js .svc-panel.in [data-anim] { opacity: 1; transform: none; }
 
-  /* ── testimonials: a wall of reviews in two rows drifting opposite ways ──
-     Without JS, or under reduced motion, the figures are a plain grid. JS
-     splits them into two .tst-row strips, repeats each past the screen
-     width and doubles it, so sliding by half a strip loops without a seam. */
-  .tst { margin-top: 34px; }
+  /* ── testimonials: one review on a stage, the clients listed beside it ──
+     Without JS the figures sit in a plain grid of cards. JS turns the .tst
+     into a stage: the reviews stack in one cell (so switching never shifts
+     the page) and a tab per client sits on the side, the active one filling
+     a progress line before the next review takes over. */
+  .tst { margin-top: 40px; }
   .tst-wall { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 20px; }
-  .tst-wall.is-marquee {
-    display: flex; flex-direction: column; gap: 20px;
-    /* full bleed, faded at both edges so cards drift in and out of view */
-    margin-inline: calc(50% - 50vw); padding-block: 8px 14px;
-    -webkit-mask: linear-gradient(to right, transparent, #000 9%, #000 91%, transparent);
-    mask: linear-gradient(to right, transparent, #000 9%, #000 91%, transparent);
-  }
-  .tst-row {
-    display: flex; gap: 20px; width: max-content;
-    animation: tst-drift var(--tst-dur, 60s) linear infinite;
-  }
-  .tst-row:nth-child(2) { animation-direction: reverse; }
-  .tst-row:hover, .tst-row:focus-within,
-  .tst-wall.is-paused .tst-row, .tst-wall.is-off .tst-row { animation-play-state: paused; }
-  @keyframes tst-drift { to { translate: calc(-50% - 10px) 0; } }
-  html[dir="rtl"] .tst-row { animation-name: tst-drift-rtl; }
-  @keyframes tst-drift-rtl { to { translate: calc(50% + 10px) 0; } }
-  .tst-row > .tst-card { flex: none; width: clamp(280px, 29vw, 380px); }
 
   .tst-card {
     position: relative;
@@ -1567,9 +1550,7 @@
     border: 1px solid var(--hair);
     border-radius: 22px;
     box-shadow: 0 22px 44px -34px rgba(0,40,70,0.35);
-    transition: transform .35s var(--ease), box-shadow .35s var(--ease), border-color .3s;
   }
-  .tst-card:hover { transform: translateY(-4px); border-color: rgba(0,140,193,0.35); box-shadow: 0 26px 48px -26px rgba(0,40,70,0.35); }
   .tst-card::before {
     content: "\201C";
     position: absolute; top: 4px; inset-inline-end: 22px;
@@ -1591,43 +1572,144 @@
   .tst-meta { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
   .tst-name { font-weight: 700; font-size: 15px; letter-spacing: -0.01em; }
   .tst-role { font-size: 13px; color: var(--muted); }
-
-  /* every third card carries the kaprera blue, so each row has a beat */
-  .tst-card.is-blue {
-    background: linear-gradient(150deg, #0aa2d9 0%, #008cc1 45%, #006f99 100%);
-    border-color: transparent;
-    box-shadow: 0 26px 50px -30px rgba(0,110,160,0.75);
+  .tst-case {
+    display: inline-flex; align-items: center; gap: 6px;
+    margin-inline-start: auto; flex-shrink: 0;
+    font-size: 13px; font-weight: 600; color: var(--blue-text); text-decoration: none;
   }
-  .tst-card.is-blue::before { color: #fff; opacity: .2; }
-  .tst-card.is-blue .tst-stars,
-  .tst-card.is-blue .tst-quote,
-  .tst-card.is-blue .tst-name { color: #fff; }
-  .tst-card.is-blue .tst-role { color: rgba(255,255,255,0.78); }
-  .tst-card.is-blue .tst-avatar { border-color: rgba(255,255,255,0.4); }
+  .tst-case svg { width: 14px; height: 14px; transition: transform .3s var(--ease); }
+  html[dir="rtl"] .tst-case svg { transform: scaleX(-1); }
+  .tst-case:hover svg { transform: translateX(3px); }
+  html[dir="rtl"] .tst-case:hover svg { transform: scaleX(-1) translateX(3px); }
+  .tst-case:focus-visible { outline: 2px solid var(--blue); outline-offset: 3px; border-radius: 4px; }
 
-  /* pause / play for the drift (moving content needs a way to stop it) */
-  .tst-bar { display: flex; justify-content: center; margin-top: 22px; }
+  /* ── the stage (JS) ── */
+  .tst.is-stage {
+    display: grid;
+    grid-template-columns: minmax(250px, 330px) minmax(0, 1fr);
+    grid-template-areas: "tabs wall" "tabs bar";
+    column-gap: clamp(24px, 4vw, 56px); row-gap: 18px;
+  }
+  .tst.is-stage .tst-tabs { grid-area: tabs; }
+  .tst.is-stage .tst-wall { grid-area: wall; display: grid; grid-template-columns: minmax(0, 1fr); gap: 0; }
+  .tst.is-stage .tst-bar { grid-area: bar; }
+
+  .tst.is-stage .tst-card {
+    grid-area: 1 / 1;
+    gap: clamp(22px, 2.4vw, 30px);
+    padding: clamp(28px, 4vw, 52px);
+    border-radius: 28px;
+    background:
+      radial-gradient(120% 90% at 100% 0%, rgba(0,140,193,0.09), transparent 55%),
+      var(--white);
+    box-shadow: 0 40px 80px -56px rgba(0,40,70,0.45);
+    visibility: hidden; opacity: 0;
+    transition: opacity .5s var(--ease), visibility 0s linear .5s;
+  }
+  .tst.is-stage .tst-card.is-active {
+    visibility: visible; opacity: 1;
+    transition: opacity .6s var(--ease) .08s, visibility 0s;
+  }
+  .tst.is-stage .tst-card::before {
+    font-size: clamp(140px, 14vw, 200px); top: -6px; inset-inline-end: 34px; opacity: .1;
+  }
+  .tst.is-stage .tst-quote {
+    font-size: clamp(19px, 1.9vw, 25px); line-height: 1.55;
+    font-weight: 500; letter-spacing: -0.015em;
+  }
+  html[lang="ar"] .tst.is-stage .tst-quote { line-height: 1.8; letter-spacing: 0; }
+  .tst.is-stage .tst-card .tst-quote,
+  .tst.is-stage .tst-card .tst-by {
+    transform: translateY(14px);
+    transition: transform .7s var(--ease);
+  }
+  .tst.is-stage .tst-card.is-active .tst-quote { transform: none; transition-delay: .06s; }
+  .tst.is-stage .tst-card.is-active .tst-by { transform: none; transition-delay: .14s; }
+  .tst.is-stage .tst-by { padding-top: 22px; border-top: 1px solid var(--hair); gap: 14px; }
+  .tst.is-stage .tst-avatar { width: 52px; height: 52px; }
+  .tst.is-stage .tst-name { font-size: 16px; }
+
+  /* client tabs */
+  .tst-tabs { display: flex; flex-direction: column; gap: 6px; }
+  .tst-tab {
+    position: relative;
+    display: flex; align-items: center; gap: 14px;
+    width: 100%; padding: 12px 14px;
+    font: inherit; color: var(--ink); text-align: start;
+    background: none; border: 1px solid transparent; border-radius: 16px;
+    cursor: pointer; overflow: hidden;
+  }
+  .tst-tab:hover { background: var(--bg-soft); }
+  .tst-tab:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
+  .tst-tab .tst-avatar { width: 40px; height: 40px; filter: grayscale(1); opacity: .65; transition: filter .3s, opacity .3s; }
+  .tst-tab-txt { display: flex; flex-direction: column; gap: 1px; min-width: 0; }
+  .tst-tab-name { font-weight: 600; font-size: 14.5px; letter-spacing: -0.01em; color: var(--muted); transition: color .3s; }
+  .tst-tab-co { font-size: 12.5px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .tst-tab[aria-selected="true"] {
+    background: var(--white); border-color: var(--hair);
+    box-shadow: 0 18px 36px -28px rgba(0,40,70,0.4);
+  }
+  .tst-tab[aria-selected="true"] .tst-avatar { filter: none; opacity: 1; }
+  .tst-tab[aria-selected="true"] .tst-tab-name { color: var(--ink); }
+  .tst-tab:hover .tst-avatar { opacity: 1; }
+  /* progress line: fills while a review is up, then the next one takes over */
+  .tst-tab::after {
+    content: ""; position: absolute; inset-inline: 14px; bottom: 0; height: 2px;
+    background: var(--blue); border-radius: 2px;
+    transform: scaleX(0); transform-origin: left center;
+  }
+  html[dir="rtl"] .tst-tab::after { transform-origin: right center; }
+  .tst-tab.is-timing::after { animation: tst-fill var(--tst-dur, 9s) linear forwards; }
+  .tst.is-paused .tst-tab::after, .tst.is-held .tst-tab::after { animation-play-state: paused; }
+  @keyframes tst-fill { to { transform: scaleX(1); } }
+
+  /* controls under the stage */
+  .tst-bar { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
   .tst-bar[hidden], html:not(.js) .tst-bar { display: none; }
-  .tst-toggle {
-    display: inline-flex; align-items: center; gap: 8px;
-    padding: 8px 16px 8px 12px;
+  .tst-nav { display: flex; align-items: center; gap: 10px; }
+  .tst-count { font-family: 'JetBrains Mono', monospace; font-size: 13px; color: var(--muted); min-width: 56px; text-align: center; font-variant-numeric: tabular-nums; }
+  .tst-count b { color: var(--ink); font-weight: 500; }
+  .tst-arrow, .tst-toggle {
+    display: inline-flex; align-items: center; justify-content: center; gap: 8px;
     font: inherit; font-size: 13px; font-weight: 600; color: var(--muted);
     background: var(--white); border: 1px solid var(--hair); border-radius: 999px;
     cursor: pointer;
     transition: color .25s, border-color .25s;
   }
+  .tst-arrow { width: 40px; height: 40px; }
+  .tst-toggle { padding: 8px 16px 8px 12px; }
   html[dir="rtl"] .tst-toggle { padding: 8px 12px 8px 16px; }
-  .tst-toggle:hover { color: var(--blue); border-color: var(--blue); }
-  .tst-toggle:focus-visible { outline: 2px solid var(--blue); outline-offset: 3px; }
+  html[dir="rtl"] .tst-arrow svg { transform: scaleX(-1); }
+  .tst-arrow:hover, .tst-toggle:hover { color: var(--blue); border-color: var(--blue); }
+  .tst-arrow:focus-visible, .tst-toggle:focus-visible { outline: 2px solid var(--blue); outline-offset: 3px; }
+  .tst-arrow svg { width: 16px; height: 16px; }
   .tst-toggle svg { width: 14px; height: 14px; }
-  .tst-toggle .ic-play, .tst-wall.is-paused + .tst-bar .ic-pause { display: none; }
-  .tst-wall.is-paused + .tst-bar .ic-play { display: block; }
+  .tst-toggle .ic-play, .tst.is-paused .tst-toggle .ic-pause { display: none; }
+  .tst.is-paused .tst-toggle .ic-play { display: block; }
 
+  /* narrow screens: the clients become a swipeable row above the review */
+  @media (max-width: 900px) {
+    .tst.is-stage { grid-template-columns: minmax(0, 1fr); grid-template-areas: "tabs" "wall" "bar"; }
+    .tst-tabs {
+      flex-direction: row; gap: 8px;
+      overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none;
+      margin-inline: -24px; padding: 4px 24px 6px; scroll-padding-inline: 24px;
+    }
+    .tst-tabs::-webkit-scrollbar { display: none; }
+    .tst-tab { width: auto; flex: none; scroll-snap-align: start; padding: 8px 14px 8px 8px; border-color: var(--hair); border-radius: 999px; }
+    html[dir="rtl"] .tst-tab { padding: 8px 8px 8px 14px; }
+    .tst-tab .tst-avatar { width: 32px; height: 32px; }
+    .tst-tab-co { display: none; }
+    .tst-tab::after { inset-inline: 18px; }
+  }
   @media (max-width: 560px) {
-    .tst-wall, .tst-wall.is-marquee, .tst-row { gap: 14px; }
-    @keyframes tst-drift { to { translate: calc(-50% - 7px) 0; } }
-    @keyframes tst-drift-rtl { to { translate: calc(50% + 7px) 0; } }
-    .tst-row > .tst-card { width: 280px; }
+    .tst-wall { gap: 14px; }
+    .tst-toggle span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+    .tst-toggle { width: 40px; height: 40px; padding: 0; }
+    html[dir="rtl"] .tst-toggle { padding: 0; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .tst.is-stage .tst-card, .tst.is-stage .tst-card .tst-quote, .tst.is-stage .tst-card .tst-by { transform: none; transition: none; }
   }
 
   /* section CTA under the reviews */
@@ -2548,7 +2630,6 @@
       <a href="/work/" class="link" data-en="Case Studies" data-ar="دراسات الحالة">Case Studies</a>
       <a href="#services" class="link" data-en="Services" data-ar="خدماتنا">Services</a>
       <a href="/about/" class="link" data-en="About" data-ar="من نحن">About</a>
-      <a href="/faq/" class="link" data-en="FAQ" data-ar="الأسئلة الشائعة">FAQ</a>
       <a href="#contact" class="link" data-en="Contact" data-ar="تواصل">Contact</a>
       <div class="nav-utils">
       <button class="lang-toggle" id="langToggle" type="button" role="switch" aria-checked="false" aria-label="switch language EN ع">
@@ -3057,7 +3138,7 @@
       </div>
 
       <!-- ── reviews: one <figure class="tst-card"> per client; add as many as needed.
-           JS splits them into two rows that drift in opposite directions ── -->
+           JS shows one at a time with a tab per client ── -->
       <div class="tst" id="tst">
         <div class="tst-wall" id="tstWall" data-m="fade">
           <figure class="tst-card">
@@ -3069,6 +3150,7 @@
                 <span class="tst-name" data-en="Alaa Al Arab" data-ar="آلاء العرب">Alaa Al Arab</span>
                 <span class="tst-role" data-en="Co-Owner @ Wafica Design" data-ar="المالكة المشاركة @ Wafica Design">Co-Owner @ Wafica Design</span>
               </span>
+              <a class="tst-case" href="/cases/wafica/"><span data-en="See the project" data-ar="شاهد المشروع">See the project</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a>
             </figcaption>
           </figure>
           <figure class="tst-card">
@@ -3080,6 +3162,7 @@
                 <span class="tst-name" data-en="Hasan Ayoub" data-ar="حسن أيوب">Hasan Ayoub</span>
                 <span class="tst-role" data-en="Sales Manager @ Takkoush Flowers" data-ar="مدير المبيعات @ Takkoush Flowers">Sales Manager @ Takkoush Flowers</span>
               </span>
+              <a class="tst-case" href="/cases/takkoush/"><span data-en="See the project" data-ar="شاهد المشروع">See the project</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a>
             </figcaption>
           </figure>
           <figure class="tst-card">
@@ -3091,6 +3174,7 @@
                 <span class="tst-name" data-en="Zainab Nahouli" data-ar="زينب نحولي">Zainab Nahouli</span>
                 <span class="tst-role" data-en="CEO @ Agri Pro Services" data-ar="الرئيسة التنفيذية @ Agri Pro Services">CEO @ Agri Pro Services</span>
               </span>
+              <a class="tst-case" href="/cases/agripro/"><span data-en="See the project" data-ar="شاهد المشروع">See the project</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a>
             </figcaption>
           </figure>
           <figure class="tst-card">
@@ -3102,6 +3186,7 @@
                 <span class="tst-name" data-en="Rabih Hamdan" data-ar="ربيع حمدان">Rabih Hamdan</span>
                 <span class="tst-role" data-en="Head of Technical Support @ Lebanese Spotlight" data-ar="رئيس الدعم التقني @ Lebanese Spotlight">Head of Technical Support @ Lebanese Spotlight</span>
               </span>
+              <a class="tst-case" href="/cases/lbspotlight/"><span data-en="See the project" data-ar="شاهد المشروع">See the project</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a>
             </figcaption>
           </figure>
           <figure class="tst-card">
@@ -3113,6 +3198,7 @@
                 <span class="tst-name" data-en="Dr. Mohammad Ibrahim" data-ar="د. محمد إبراهيم">Dr. Mohammad Ibrahim</span>
                 <span class="tst-role" data-en="CEO @ Oplinx" data-ar="الرئيس التنفيذي @ Oplinx">CEO @ Oplinx</span>
               </span>
+              <a class="tst-case" href="/cases/oplinx/"><span data-en="See the project" data-ar="شاهد المشروع">See the project</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a>
             </figcaption>
           </figure>
           <figure class="tst-card">
@@ -3124,10 +3210,16 @@
                 <span class="tst-name" data-en="Eng. Mohammad Al Shamaa" data-ar="م. محمد الشمّاع">Eng. Mohammad Al Shamaa</span>
                 <span class="tst-role" data-en="CEO @ AL-Shamaa" data-ar="الرئيس التنفيذي @ الشماع">CEO @ AL-Shamaa</span>
               </span>
+              <a class="tst-case" href="/cases/al-shamaa/"><span data-en="See the project" data-ar="شاهد المشروع">See the project</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a>
             </figcaption>
           </figure>
         </div>
-        <div class="tst-bar" id="tstBar">
+        <div class="tst-bar" id="tstBar" hidden>
+          <div class="tst-nav">
+            <button type="button" class="tst-arrow" id="tstPrev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg><span class="sr-only" data-en="Previous review" data-ar="الرأي السابق">Previous review</span></button>
+            <span class="tst-count" aria-hidden="true"><b id="tstNow">01</b> / <span id="tstTotal">06</span></span>
+            <button type="button" class="tst-arrow" id="tstNext"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg><span class="sr-only" data-en="Next review" data-ar="الرأي التالي">Next review</span></button>
+          </div>
           <button type="button" class="tst-toggle" id="tstToggle">
             <svg class="ic-pause" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>
             <svg class="ic-play" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l11-6.5a1 1 0 0 0 0-1.72l-11-6.5A1 1 0 0 0 8 5.5z"/></svg>
@@ -3724,8 +3816,8 @@
       name: "Takkoush Flowers",
       ghost: "takkoush flowers",
       thumb: "thumb-d",
-      shot: "cases/takkoush/image-desktop.webp",
-      slides: ["cases/takkoush/image-desktop.webp", "cases/takkoush/image-orders.webp", "cases/takkoush/image-reports.webp"],
+      shot: "cases/takkoush/real-desktop.webp",
+      slides: ["cases/takkoush/real-desktop.webp", "cases/takkoush/real-orders.webp", "cases/takkoush/real-reports.webp"],
       tags: { en: ["custom system", "desktop & mobile"], ar: ["نظام مخصّص", "كمبيوتر وهاتف"] },
       challenge: {
         en: "The Hamra branch ran on one shared spreadsheet: orders, instalment payments, deliveries and expenses, with no record of who changed what and no clear view of who still owed money.",
@@ -4093,67 +4185,138 @@
   };
   document.querySelectorAll('.has-logo img').forEach(watchLogo);
 
-  // ── testimonials: scroll-snap row of review cards ──
+  // ── testimonials: one review on the stage, a tab per client beside it ──
   (function initTestimonials() {
+    const tst = document.getElementById('tst');
     const wall = document.getElementById('tstWall');
-    if (!wall) return;
+    if (!tst || !wall) return;
     const cards = [...wall.querySelectorAll('.tst-card')];
+    if (cards.length < 2) return;
     const bar = document.getElementById('tstBar');
-    cards.forEach((c, i) => c.classList.toggle('is-blue', i % 3 === 1));
-    // reduced motion keeps the still grid, and with nothing moving there is nothing to pause
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches || cards.length < 2) { bar.hidden = true; return; }
+    const tabs = document.createElement('div');
+    tabs.className = 'tst-tabs';
+    tabs.setAttribute('role', 'tablist');
+    tabs.setAttribute('aria-label', document.documentElement.lang === 'ar' ? 'آراء العملاء' : 'Client reviews');
 
-    // alternate the reviews between two rows, so each row gets one blue card
-    const rows = [0, 1].map(() => {
-      const r = document.createElement('div');
-      r.className = 'tst-row';
-      return r;
+    // build each tab from its review, so adding a <figure> is all a new review needs
+    const company = (s) => (s || '').split('@').pop().trim();
+    const buttons = cards.map((card, i) => {
+      const name = card.querySelector('.tst-name');
+      const role = card.querySelector('.tst-role');
+      const logo = card.querySelector('.tst-avatar');
+      card.id = card.id || 'tst-p' + i;
+      card.setAttribute('role', 'tabpanel');
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'tst-tab';
+      b.id = 'tst-t' + i;
+      b.setAttribute('role', 'tab');
+      b.setAttribute('aria-controls', card.id);
+      card.setAttribute('aria-labelledby', b.id);
+      const av = logo.cloneNode(true);
+      av.setAttribute('aria-hidden', 'true');
+      av.querySelectorAll('img').forEach((im) => { im.alt = ''; watchLogo(im); });
+      const txt = document.createElement('span');
+      txt.className = 'tst-tab-txt';
+      const n = document.createElement('span');
+      n.className = 'tst-tab-name';
+      n.setAttribute('data-en', name.getAttribute('data-en'));
+      n.setAttribute('data-ar', name.getAttribute('data-ar'));
+      n.textContent = name.textContent;
+      const co = document.createElement('span');
+      co.className = 'tst-tab-co';
+      co.setAttribute('data-en', company(role.getAttribute('data-en')));
+      co.setAttribute('data-ar', company(role.getAttribute('data-ar')));
+      co.textContent = company(role.textContent);
+      txt.append(n, co);
+      b.append(av, txt);
+      tabs.append(b);
+      return b;
     });
-    cards.forEach((c, i) => rows[i % 2].append(c));
-    wall.append(...rows);
-    wall.classList.add('is-marquee');
+    tst.prepend(tabs);
+    tst.classList.add('is-stage');
 
-    // repeat each row until one copy is wider than the screen, then double it;
-    // the drift slides by half, so the second half lands exactly where the first began
-    let laidFor = 0;
-    const fill = () => {
-      if (window.innerWidth === laidFor) return;
-      laidFor = window.innerWidth;
-      rows.forEach((row) => {
-        row.querySelectorAll('[data-clone]').forEach((n) => n.remove());
-        const set = [...row.children];
-        const gap = parseFloat(getComputedStyle(row).columnGap) || 0;
-        const setW = row.getBoundingClientRect().width + gap;
-        const copies = Math.max(1, Math.ceil(window.innerWidth / setW));
-        for (let k = 1; k < copies * 2; k++) {
-          set.forEach((card) => {
-            const dup = card.cloneNode(true);
-            dup.setAttribute('data-clone', '');
-            dup.setAttribute('aria-hidden', 'true');
-            dup.inert = true;
-            row.append(dup);
-            dup.querySelectorAll('.has-logo img').forEach(watchLogo);
-          });
-        }
-        // a steady ~32px a second however long the strip ends up
-        row.style.setProperty('--tst-dur', (setW * copies / 32).toFixed(1) + 's');
-      });
-    };
-    fill();
-    let rt = 0;
-    window.addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(fill, 200); }, { passive: true });
-
-    // stop drawing frames while the wall is off screen
-    new IntersectionObserver(([e]) => wall.classList.toggle('is-off', !e.isIntersecting)).observe(wall);
-
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     const toggle = document.getElementById('tstToggle');
     const label = toggle.querySelector('span');
+    const countNow = document.getElementById('tstNow');
+    document.getElementById('tstTotal').textContent = String(cards.length).padStart(2, '0');
+    if (reduce) toggle.hidden = true;   // nothing advances on its own, so nothing to pause
+
+    let cur = -1;
+    const show = (i, { focus = false, timed = !reduce } = {}) => {
+      i = (i + cards.length) % cards.length;
+      cards.forEach((c, k) => {
+        const on = k === i;
+        c.classList.toggle('is-active', on);
+        c.inert = !on;
+        c.setAttribute('aria-hidden', String(!on));
+      });
+      buttons.forEach((b, k) => {
+        const on = k === i;
+        b.setAttribute('aria-selected', String(on));
+        b.tabIndex = on ? 0 : -1;
+        b.classList.remove('is-timing');
+      });
+      const b = buttons[i];
+      if (timed && !tst.classList.contains('is-paused')) {
+        void b.offsetWidth;            // restart the progress line
+        b.classList.add('is-timing');
+      }
+      // on the swipe row, bring the active client into view without moving the page
+      if (tabs.scrollWidth > tabs.clientWidth) {
+        const rtl = document.documentElement.dir === 'rtl';
+        const tr = tabs.getBoundingClientRect(), br = b.getBoundingClientRect();
+        if (br.left < tr.left || br.right > tr.right) {
+          tabs.scrollBy({ left: rtl ? br.right - tr.right + 24 : br.left - tr.left - 24, behavior: reduce ? 'auto' : 'smooth' });
+        }
+      }
+      if (focus) b.focus();
+      countNow.textContent = String(i + 1).padStart(2, '0');
+      cur = i;
+    };
+
+    buttons.forEach((b, i) => {
+      b.addEventListener('click', () => show(i));
+      b.addEventListener('animationend', () => { if (b.classList.contains('is-timing')) show(cur + 1); });
+    });
+    tabs.addEventListener('keydown', (e) => {
+      const rtl = document.documentElement.dir === 'rtl';
+      const vertical = getComputedStyle(tabs).flexDirection === 'column';
+      const next = vertical ? 'ArrowDown' : (rtl ? 'ArrowLeft' : 'ArrowRight');
+      const prev = vertical ? 'ArrowUp' : (rtl ? 'ArrowRight' : 'ArrowLeft');
+      let to = null;
+      if (e.key === next) to = cur + 1;
+      else if (e.key === prev) to = cur - 1;
+      else if (e.key === 'Home') to = 0;
+      else if (e.key === 'End') to = cards.length - 1;
+      if (to === null) return;
+      e.preventDefault();
+      show(to, { focus: true });
+    });
+    document.getElementById('tstPrev').addEventListener('click', () => show(cur - 1));
+    document.getElementById('tstNext').addEventListener('click', () => show(cur + 1));
+
+    // hold the timer while someone is reading (pointer or focus on the stage) or it is off screen
+    const holds = new Set();
+    const hold = (why, on) => { on ? holds.add(why) : holds.delete(why); tst.classList.toggle('is-held', holds.size > 0); };
+    tst.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') hold('hover', true); });
+    tst.addEventListener('pointerleave', () => hold('hover', false));
+    tst.addEventListener('focusin', (e) => { if (e.target.matches(':focus-visible')) hold('focus', true); });
+    tst.addEventListener('focusout', (e) => { if (!tst.contains(e.relatedTarget)) hold('focus', false); });
+    new IntersectionObserver(([e]) => hold('off', !e.isIntersecting)).observe(tst);
+
     toggle.addEventListener('click', () => {
-      const paused = wall.classList.toggle('is-paused');
+      const paused = tst.classList.toggle('is-paused');
       label.setAttribute('data-en', paused ? 'Play reviews' : 'Pause reviews');
       label.setAttribute('data-ar', paused ? 'تشغيل الآراء' : 'إيقاف الآراء مؤقتًا');
       label.textContent = label.getAttribute(document.documentElement.lang === 'ar' ? 'data-ar' : 'data-en');
+      if (!paused) show(cur);   // start the line afresh on the current review
+      else buttons[cur].classList.remove('is-timing');
     });
+
+    bar.hidden = false;
+    show(0);
   })();
 
   // ── nav links: if the target section is already on screen, flash it

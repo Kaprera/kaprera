@@ -54,6 +54,8 @@ self.addEventListener('fetch', (event) => {
   const req = event.request;
   if (req.method !== 'GET') return;
   const url = new URL(req.url);
+  // video is streamed in byte ranges; a cached whole-file reply breaks playback (Safari)
+  if (req.headers.has('range') || /\.(mp4|webm)$/.test(url.pathname)) return;
 
   // Page navigations: network-first so visitors always get fresh content,
   // falling back to the cached shell when offline.

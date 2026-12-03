@@ -201,6 +201,27 @@ figcaption{font-family:var(--mono); font-size:12px; color:var(--muted); padding:
 .shots figcaption{padding:10px 12px 12px}
 @media (max-width:720px){ .shots{grid-template-columns:1fr} }
 
+/* ── demo video: a muted loop of the real system, with a pause button.
+   Without JS it keeps its native controls (case.js removes them). ── */
+.shot-video{position:relative}
+.shot-video video{display:block; width:100%; height:auto; aspect-ratio:16/9; background:var(--panel)}
+.demo-toggle{
+  position:absolute; inset-inline-end:14px; bottom:46px;
+  display:inline-flex; align-items:center; gap:7px;
+  padding:7px 13px 7px 10px; border-radius:999px;
+  font:600 12px/1 var(--sans, inherit); color:#fff;
+  background:rgba(15,18,22,.62); border:1px solid rgba(255,255,255,.18);
+  -webkit-backdrop-filter:blur(8px); backdrop-filter:blur(8px);
+  cursor:pointer; opacity:.85; transition:opacity .2s, background .2s;
+}
+html[dir="rtl"] .demo-toggle{padding:7px 10px 7px 13px}
+.demo-toggle:hover, .demo-toggle:focus-visible{opacity:1; background:rgba(15,18,22,.8)}
+.demo-toggle:focus-visible{outline:2px solid var(--blue); outline-offset:2px}
+.demo-toggle svg{width:12px; height:12px}
+.demo-toggle .ic-play, .demo-toggle.is-paused .ic-pause{display:none}
+.demo-toggle.is-paused .ic-play{display:block}
+.demo-toggle[hidden]{display:none}
+
 /* ── sections ── */
 section.blk{padding:44px 0; border-top:1px solid var(--hair)}
 .label{font-family:var(--mono); font-size:12px; letter-spacing:.06em; color:var(--muted);}

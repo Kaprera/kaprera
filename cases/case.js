@@ -99,4 +99,40 @@
       if (navLinks.classList.contains('open')) trapTab(navLinks, e);
     });
   }
+
+  /* ── demo videos: play while on screen, never under reduced motion ── */
+  document.querySelectorAll('.shot-video').forEach(function (fig) {
+    var video = fig.querySelector('video');
+    var btn = fig.querySelector('.demo-toggle');
+    if (!video || !btn) return;
+    video.removeAttribute('controls');
+    btn.hidden = false;
+    var label = btn.querySelector('span');
+    var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var userPaused = reduce;
+    var sync = function () {
+      var paused = video.paused;
+      btn.classList.toggle('is-paused', paused);
+      btn.setAttribute('aria-pressed', String(paused));
+      var ar = root.lang === 'ar';
+      label.setAttribute('data-en', paused ? 'Play demo' : 'Pause demo');
+      label.setAttribute('data-ar', paused ? 'تشغيل العرض' : 'إيقاف العرض');
+      label.textContent = label.getAttribute(ar ? 'data-ar' : 'data-en');
+    };
+    var play = function () { var pr = video.play(); if (pr && pr.catch) pr.catch(function () { sync(); }); };
+    video.addEventListener('play', sync);
+    video.addEventListener('pause', sync);
+    btn.addEventListener('click', function () {
+      if (video.paused) { userPaused = false; play(); } else { userPaused = true; video.pause(); }
+    });
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(function (entries) {
+        entries.forEach(function (e) {
+          if (e.isIntersecting && !userPaused) play();
+          else if (!e.isIntersecting && !video.paused) video.pause();
+        });
+      }, { threshold: 0.25 }).observe(video);
+    } else if (!userPaused) play();
+    sync();
+  });
 })();
