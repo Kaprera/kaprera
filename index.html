@@ -295,6 +295,7 @@
     --blue: #008cc1;
     --blue-dark: #0079a8;
     --blue-text: var(--blue-dark); /* small-text accessible blue: 4.5:1 on light bg */
+    --blue-fill: #0079a8; /* brand blue for surfaces under white text: 4.88:1 (WCAG 1.4.3) */
     --white: #ffffff;
     --ink: #0a0a0a;
     --muted: #5b5b5b;
@@ -327,7 +328,8 @@
     transition: background-color .35s var(--ease), border-color .3s var(--ease), color .3s var(--ease), fill .3s var(--ease), box-shadow .3s var(--ease);
   }
 
-  html { scroll-behavior: smooth; }
+  /* the fixed nav pill is ~88px tall: keep focused and anchored content out from under it (WCAG 2.4.11) */
+  html { scroll-behavior: smooth; scroll-padding-top: 104px; }
 
   body {
     font-family: 'Inter', system-ui, -apple-system, sans-serif;
@@ -475,8 +477,8 @@
   .btn:hover svg { transform: translateX(4px); }            /* icon nudges forward */
   html[lang="ar"] .btn svg { transform: scaleX(-1); }       /* arrow points the rtl way */
   html[lang="ar"] .btn:hover svg { transform: scaleX(-1) translateX(4px); }
-  .btn-primary { background: var(--blue); color: #fff; }
-  .btn-primary:hover { background: var(--blue-dark); box-shadow: 0 12px 24px -8px rgba(0,140,193,0.55); }
+  .btn-primary { background: var(--blue-fill); color: #fff; }
+  .btn-primary:hover { background: #006a93; box-shadow: 0 12px 24px -8px rgba(0,140,193,0.55); }
   .btn-ghost { background: transparent; color: var(--ink); border-color: var(--hair); }
   .btn-ghost:hover { border-color: var(--blue); color: var(--blue); box-shadow: 0 10px 22px -10px rgba(0,0,0,0.18); }
 
@@ -529,7 +531,7 @@
   html:not([data-theme="dark"]) .theme-toggle .seg.sun,
   html[data-theme="dark"] .theme-toggle .seg.moon,
   html:not([lang="ar"]) .lang-toggle .seg.en,
-  html[lang="ar"] .lang-toggle .seg.ar { background: var(--blue); color: #fff; }
+  html[lang="ar"] .lang-toggle .seg.ar { background: var(--blue-fill); color: #fff; }
 
   /* ── arabic / rtl ── */
   html[lang="ar"] body { font-family: 'Cairo', system-ui, -apple-system, sans-serif; }
@@ -656,7 +658,7 @@
     background: var(--blue);
     transition: width .25s var(--ease);
   }
-  .nav-links a.link:hover { color: var(--blue); }
+  .nav-links a.link:hover { color: var(--blue-text); }
   .nav-links a.link:hover::after { width: 100%; }
   /* the section in view */
   .nav-links a.link.is-current { color: var(--blue-text); }
@@ -1165,7 +1167,9 @@
   .lp-n { display: flex; flex-direction: column; gap: 2px; min-width: 0; flex: 1; }
   .lp-n span { font-size: 15px; font-weight: 600; color: var(--ink); }
   .lp-n small { font-size: 13px; color: var(--muted); }
-  .lp-v { flex: none; font-size: 13px; font-weight: 700; color: var(--blue-text); background: color-mix(in srgb, var(--blue) 10%, transparent); border-radius: 999px; padding: 5px 11px; white-space: nowrap; }
+  /* on its 10% blue tint, --blue-text drops just under 4.5:1: one step darker in light, lighter in dark */
+  .lp-v { flex: none; font-size: 13px; font-weight: 700; color: #006a93; background: color-mix(in srgb, var(--blue) 10%, transparent); border-radius: 999px; padding: 5px 11px; white-space: nowrap; }
+  html[data-theme="dark"] .lp-v { color: #4bb6df; }
   html[lang="ar"] .lp-gh .n, html[lang="ar"] .lp-vital abbr { letter-spacing: 0; }
   html[lang="ar"] .lp-vital b, html[lang="ar"] .lp-dial b { letter-spacing: 0; direction: ltr; }
   @media (prefers-reduced-motion: reduce) {
@@ -1317,7 +1321,7 @@
     border-radius: 999px; padding: 4px 10px;
   }
   .ha-pill > span { grid-area: 1 / 1; text-align: center; }
-  .ha-pill.done { background: #008cc1; color: #fff; }
+  .ha-pill.done { background: #0079a8; color: #fff; }
   .ha-pill.wait { background: #eef1f3; color: #5b5b5b; }
   /* the live order: three stacked labels take turns while the pill recolours */
   .ha-pill.cycle { animation: haPillBg 9s ease-in-out infinite; }
@@ -1349,7 +1353,7 @@
   @keyframes haPillBg {
     0%, 28%  { background: #eef1f3; color: #5b5b5b; }
     35%, 61% { background: #e1f2fa; color: #0079a8; }
-    68%, 95% { background: #008cc1; color: #fff; }
+    68%, 95% { background: #0079a8; color: #fff; }
     100%     { background: #eef1f3; color: #5b5b5b; }
   }
   @keyframes haRowGlow { 0%, 62%, 100% { background: transparent; } 70%, 92% { background: #f2f9fc; } }
@@ -1361,7 +1365,7 @@
   @media (prefers-reduced-motion: reduce) {
     .ha-stage, .ha-chart i, .ha-live::before, .ha-row.is-live, .ha-pill.cycle, .ha-pill.cycle > span { animation: none; }
     /* hold the story's last frame: delivered, with its toast */
-    .ha-pill.cycle { background: #008cc1; color: #fff; }
+    .ha-pill.cycle { background: #0079a8; color: #fff; }
     .ha-pill.cycle > span:nth-child(3) { opacity: 1; }
     .ha-toast { animation: none; }
   }
@@ -1400,10 +1404,10 @@
       radial-gradient(135% 120% at 84% -12%, rgba(255,255,255,0.24), transparent 50%),
       radial-gradient(95% 95% at -5% 112%, rgba(0,0,0,0.22), transparent 60%);
   }
-  .svc-panel.s1 { background: linear-gradient(135deg, #073f63 0%, #008cc1 52%, #21bbdd 100%); }
+  .svc-panel.s1 { background: linear-gradient(135deg, #073f63 0%, #0079a8 52%, #0a7fae 100%); }
   /* one kaprera family down the stack: brand blue, the work band's navy, deep
      ocean. The purple and green read as three brands; the shift in depth is
-     enough to tell the services apart. White copy is 4.5:1+ on s2 and s3. */
+     enough to tell the services apart. White copy is 4.5:1+ on all three. */
   .svc-panel.s2 { background: linear-gradient(135deg, #071a2e 0%, #0a2540 52%, #0d3a63 100%); }
   .svc-panel.s3 { background: linear-gradient(135deg, #04314f 0%, #005f8c 52%, #0a7fae 100%); }
   html[lang="ar"] .svc-panel { direction: rtl; text-align: right; }
@@ -1508,7 +1512,7 @@
   /* on the dark page the navy panel sits close to the background: a hairline keeps its edge */
   html[data-theme="dark"] .svc-panel.s2 { box-shadow: inset 0 0 0 1px rgba(255,255,255,0.09), 0 50px 100px -45px rgba(0,0,0,0.55); }
   html[data-theme="dark"] .svc-index .d2 { box-shadow: inset 0 0 0 1px rgba(255,255,255,0.28); }
-  .svc-panel { scroll-margin-top: 110px; }
+  .svc-panel { scroll-margin-top: 6px; } /* plus html scroll-padding-top */
   @media (min-width: 1024px) {
     .svc-split { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); gap: clamp(40px, 5vw, 72px); align-items: start; }
     .svc-intro { position: sticky; top: 120px; }
@@ -1974,13 +1978,13 @@
   .contact-item .k svg { width: 15px; height: 15px; flex-shrink: 0; opacity: .8; }
   .contact-item .v { font-size: 18px; font-weight: 600; }
   .contact-item a.v { transition: color .2s; }
-  .contact-item a.v:hover { color: var(--blue); }
+  .contact-item a.v:hover { color: var(--blue-text); }
 
   /* ── contact, merged into the footer ──
      The enquiry block sits on the footer's brand blue with no seam, so the page
      closes on one coloured band: the question and the form, a hairline, then
      the links. The form and the contact details keep their cards. */
-  #contact { background: var(--blue); border-top: 0; padding-bottom: 60px; }
+  #contact { background: var(--blue-fill); border-top: 0; padding-bottom: 60px; }
   #contact h2.title { color: #fff; }
   footer { padding-top: 0; }
   /* drawn inside the content box, so the rule lines up with the cards above
@@ -2000,7 +2004,7 @@
     overflow: hidden;
     padding: 64px 0 36px;
     color: #fff;
-    background: var(--blue);
+    background: var(--blue-fill);
   }
   .foot-top {
     display: flex;
@@ -2566,8 +2570,8 @@
   })();
 </script>
 <!-- motion.css only styles things below the hero, so it loads without blocking the first paint -->
-<link rel="stylesheet" href="/motion.css?v=6" media="print" onload="this.media='all'" />
-<noscript><link rel="stylesheet" href="/motion.css?v=6" /></noscript>
+<link rel="stylesheet" href="/motion.css?v=7" media="print" onload="this.media='all'" />
+<noscript><link rel="stylesheet" href="/motion.css?v=7" /></noscript>
 <script src="/motion.js?v=6" defer></script>
 </head>
 <body>
@@ -3051,6 +3055,7 @@
               <li class="lp-check"><svg class="lp-ok" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11"/><polyline points="7 12.5 10.5 16 17 9"/></svg><span class="lp-n"><span data-en="Light on mobile data" data-ar="خفيفة على بيانات الهاتف">Light on mobile data</span><small data-en="Compressed files" data-ar="ملفات مضغوطة">Compressed files</small></span><b class="lp-v">GZIP / BR</b></li>
               <li class="lp-check"><svg class="lp-ok" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11"/><polyline points="7 12.5 10.5 16 17 9"/></svg><span class="lp-n"><span data-en="Text shows instantly" data-ar="يظهر النص فورًا">Text shows instantly</span><small data-en="Fonts load first" data-ar="تحميل الخطوط مسبقًا">Fonts load first</small></span></li>
               <li class="lp-check"><svg class="lp-ok" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11"/><polyline points="7 12.5 10.5 16 17 9"/></svg><span class="lp-n"><span data-en="Error-free code" data-ar="شيفرة بلا أخطاء">Error-free code</span><small data-en="Checked with the W3C validators" data-ar="بفحص مدقّقات W3C">Checked with the W3C validators</small></span><b class="lp-v" data-en="0 errors" data-ar="0 أخطاء">0 errors</b></li>
+              <li class="lp-check"><svg class="lp-ok" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11"/><polyline points="7 12.5 10.5 16 17 9"/></svg><span class="lp-n"><span data-en="Usable by everyone" data-ar="سهلة الاستخدام للجميع">Usable by everyone</span><small data-en="Readable contrast, full keyboard use, screen readers" data-ar="تباين واضح، استخدام كامل بلوحة المفاتيح، قارئات الشاشة">Readable contrast, full keyboard use, screen readers</small></span><b class="lp-v">WCAG 2.2 AA</b></li>
               <li class="lp-check"><svg class="lp-ok" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11"/><polyline points="7 12.5 10.5 16 17 9"/></svg><span class="lp-n"><span data-en="Secure by default" data-ar="آمنة افتراضيًا">Secure by default</span><small data-en="HTTPS and security headers" data-ar="HTTPS وترويسات الأمان">HTTPS and security headers</small></span><b class="lp-v">A</b></li>
               <li class="lp-check"><svg class="lp-ok" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11"/><polyline points="7 12.5 10.5 16 17 9"/></svg><span class="lp-n"><span data-en="No extra trackers" data-ar="بلا متتبّعات زائدة">No extra trackers</span><small data-en="Only the services you need" data-ar="الخدمات الضرورية فقط">Only the services you need</small></span><b class="lp-v" data-en="Minimal" data-ar="الحد الأدنى">Minimal</b></li>
               <li class="lp-check"><svg class="lp-ok" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11"/><polyline points="7 12.5 10.5 16 17 9"/></svg><span class="lp-n"><span data-en="Fast from anywhere" data-ar="سريعة من أي مكان">Fast from anywhere</span><small data-en="Global CDN" data-ar="شبكة CDN عالمية">Global CDN</small></span></li>

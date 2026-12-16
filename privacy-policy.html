@@ -42,6 +42,7 @@
     --blue: #008cc1;
     --blue-dark: #0079a8;
     --blue-text: var(--blue-dark);
+    --blue-fill: #0079a8; /* blue surfaces under white text: 4.88:1 */
     --white: #ffffff;
     --ink: #0a0a0a;
     --muted: #5b5b5b;
@@ -66,7 +67,7 @@
   *, *::before, *::after {
     transition: background-color .35s var(--ease), border-color .3s var(--ease), color .3s var(--ease), fill .3s var(--ease), box-shadow .3s var(--ease);
   }
-  html { scroll-behavior: smooth; }
+  html { scroll-behavior: smooth; scroll-padding-top: 104px; }
   body {
     font-family: 'Inter', system-ui, -apple-system, sans-serif;
     color: var(--ink);
@@ -105,7 +106,7 @@
   html:not([data-theme="dark"]) .theme-toggle .seg.sun,
   html[data-theme="dark"] .theme-toggle .seg.moon,
   html:not([lang="ar"]) .lang-toggle .seg.en,
-  html[lang="ar"] .lang-toggle .seg.ar { background: var(--blue); color: #fff; }
+  html[lang="ar"] .lang-toggle .seg.ar { background: var(--blue-fill); color: #fff; }
 
 
   /* ── arabic / rtl ── */
@@ -183,7 +184,7 @@
     transition: color .2s;
   }
   .back-link svg { transition: transform .3s var(--ease); }
-  .back-link:hover { color: var(--blue); }
+  .back-link:hover { color: var(--blue-text); }
   .back-link:hover svg { transform: translateX(-3px); }
   @media (max-width: 600px) { .back-link span { display: none; } }
 
@@ -255,7 +256,7 @@
     overflow: hidden;
     padding: 64px 0 36px;
     color: #fff;
-    background: var(--blue);
+    background: var(--blue-fill);
   }
   .foot-top {
     display: flex;
@@ -361,10 +362,10 @@ body.no-scroll{ overflow:hidden; }
 /* nav CTA — identical to the landing navbar's book-a-call (blue pill + sheen) */
 .nav-cta{
   padding:10px 22px; font-size:15px; gap:8px; border-radius:999px;
-  background:var(--blue); color:#fff; white-space:nowrap;
+  background:var(--blue-fill); color:#fff; white-space:nowrap;
   transition:transform .25s var(--ease), box-shadow .25s var(--ease), background .2s;
 }
-.nav-cta:hover{transform:translateY(-2px); background:var(--blue-dark); box-shadow:0 12px 24px -8px rgba(0,140,193,.55)}
+.nav-cta:hover{transform:translateY(-2px); background:#006a93; box-shadow:0 12px 24px -8px rgba(0,140,193,.55)}
 .nav-cta svg{width:16px; height:16px}
 .nav-cta .cta-cal{display:none}
 /* ── mobile nav: hamburger + centered card (mirrors the landing) ── */
@@ -421,8 +422,8 @@ body.no-scroll{ overflow:hidden; }
     document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
   })();
 </script>
-<link rel="stylesheet" href="/contact.css?v=2" />
-<link rel="stylesheet" href="/motion.css?v=6" />
+<link rel="stylesheet" href="/contact.css?v=3" />
+<link rel="stylesheet" href="/motion.css?v=7" />
 <script src="/motion.js?v=6" defer></script>
 </head>
 <body>
