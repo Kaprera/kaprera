@@ -131,7 +131,7 @@ html.motion .shot img[data-m-parallax] { scale: 1.08; }
 a, button, summary, label, [role="button"] { -webkit-tap-highlight-color: transparent; }
 
 /* current page in the primary nav reads like a held hover */
-.nav-links a.link[aria-current="page"] { color: var(--blue); }
+.nav-links a.link[aria-current="page"] { color: var(--blue-text, #0079a8); }
 .nav-links a.link[aria-current="page"]::after { width: 100%; }
 
 /* focus: the ring settles in from a little further out rather than blinking on */
@@ -175,7 +175,7 @@ input[type="checkbox"]:checked, input[type="radio"]:checked { animation: m-pop .
 
 /* FAQ questions answer to the pointer before they're opened */
 .faq-item > summary { transition: color .2s; }
-.faq-item > summary:hover, .faq-item[open] > summary { color: var(--blue); }
+.faq-item > summary:hover, .faq-item[open] > summary { color: var(--blue-text, #0079a8); }
 .faq-item > summary:hover .faq-ic { scale: 1.15; }
 .faq-ic { transition: transform .25s var(--m-ease), scale .25s var(--m-ease); }
 
