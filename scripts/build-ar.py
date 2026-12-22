@@ -33,7 +33,7 @@ page = re.sub(r'placeholder="[^"]*"( data-en-ph="[^"]*" data-ar-ph=")([^"]*)"', 
 
 swap('Custom business systems built around how you work.</div>', 'أنظمة أعمال مخصّصة مبنية حول طريقة عملك.</div>')
 swap('aria-label="our work"', 'aria-label="أعمالنا"')
-swap('aria-label="Country code"', 'aria-label="رمز الدولة"', 2)
+swap('aria-label="Country code"', 'aria-label="رمز الدولة"')
 swap('theme-toggle nav-theme" type="button" role="switch" aria-checked="false" aria-label="dark mode"',
      'theme-toggle nav-theme" type="button" role="switch" aria-checked="false" aria-label="الوضع الداكن"')
 

@@ -399,18 +399,18 @@
   /* headlines, from the brand book: Montserrat ExtraBold capitals, with the
      accent words in Light Italic. Arabic uses Cairo 800, and marks the accent
      with weight and colour: Arabic is never slanted, spaced or capitalised. */
-  h2.title, .hero h1, .cta-band h2, .lp-std-head h3 {
+  h2.title, .hero h1, .cta-band h2 {
     font-family: var(--display); font-weight: 800; text-transform: uppercase;
     letter-spacing: -0.015em; line-height: 1.08; text-wrap: balance;
   }
   h2.title { font-size: clamp(28px, 4vw, 44px); margin-bottom: 20px; }
-  h2.title em, .hero h1 em, .cta-band h2 em, .lp-std-head h3 em {
+  h2.title em, .hero h1 em, .cta-band h2 em {
     font-style: italic; font-weight: 300; color: var(--accent-type);
   }
-  html[lang="ar"] :is(h2.title, .hero h1, .cta-band h2, .lp-std-head h3) {
+  html[lang="ar"] :is(h2.title, .hero h1, .cta-band h2) {
     font-family: 'Cairo', system-ui, sans-serif; letter-spacing: 0; line-height: 1.35; text-transform: none;
   }
-  html[lang="ar"] :is(h2.title, .hero h1, .cta-band h2, .lp-std-head h3) em { font-style: normal; font-weight: 400; }
+  html[lang="ar"] :is(h2.title, .hero h1, .cta-band h2) em { font-style: normal; font-weight: 400; }
 
   .lede { color: var(--muted); font-size: 18px; max-width: 560px; }
 
@@ -483,18 +483,7 @@
 
   /* ── arabic / rtl ── */
   html[lang="ar"] body { font-family: 'Cairo', system-ui, -apple-system, sans-serif; }
-  html[lang="ar"] .mono,
-  html[lang="ar"] .label,
-  html[lang="ar"] .industries .lbl,
-  html[lang="ar"] .chip,
-  html[lang="ar"] .foot-col .fc-h,
-  html[lang="ar"] .foot-bottom,
-  html[lang="ar"] form label,
-  html[lang="ar"] .contact-item .k,
-  html[lang="ar"] .cs-block .h,
-  html[lang="ar"] .cs-specs .k,
-  html[lang="ar"] .cs-note,
-  html[lang="ar"] .lang-toggle {
+  html[lang="ar"] .mono, html[lang="ar"] .label, html[lang="ar"] .chip, html[lang="ar"] .foot-col .fc-h, html[lang="ar"] .foot-bottom, html[lang="ar"] form label, html[lang="ar"] .cs-block .h, html[lang="ar"] .cs-specs .k, html[lang="ar"] .cs-note, html[lang="ar"] .lang-toggle {
     font-family: 'Cairo', system-ui, sans-serif;
   }
   /* keep latin brand mark / numerals monospaced */
@@ -714,7 +703,6 @@
   .hero-copy .btn:focus-visible, .cta-band .btn:focus-visible, footer .btn:focus-visible { outline-color: #fff; }
   html[lang="ar"] .btn .wa-ic, html[lang="ar"] .btn:hover .wa-ic { transform: none; }
   .btn:hover .wa-ic { transform: none; }
-  .foot-wa { margin-top: 24px; }
   @media (min-width: 861px) {
     .nav-inner .nav-wa { width: 44px; height: 44px; padding: 0; margin-inline-end: -10px; }
     .nav-wa-t { display: none; }
@@ -722,7 +710,7 @@
   /* the dark-mode switch lives in the footer (and the phone menu), so the bar keeps room for its links */
   @media (min-width: 861px) { .nav-links .nav-theme { display: none; } }
   @media (min-width: 861px) and (max-width: 1140px) { .nav-links .link-wide { display: none; } }
-  @media (min-width: 861px) and (max-width: 1020px) { .nav-links a.link[href="#contact"] { display: none; } }
+  @media (min-width: 861px) and (max-width: 1020px) { .nav-links a.link[href="/contact/"] { display: none; } }
 
   /* clients */
   .clients { border-top: 1px solid var(--hair); padding: 32px 0 32px; }
@@ -747,13 +735,6 @@
   .band-ctas { display: flex; flex-wrap: wrap; gap: 16px; margin: 32px 0 24px; }
   .cta-band ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 10px 24px; font-size: 15px; color: rgba(255,255,255,0.88); }
   .cta-band li { display: inline-flex; align-items: center; gap: 8px; }
-
-  /* the standards sheet opens on demand */
-  .lp-more > summary { list-style: none; width: fit-content; }
-  .lp-more > summary::-webkit-details-marker { display: none; }
-  .lp-more[open] > summary { margin-bottom: 24px; }
-  .lp-more[open] .faq-ic { transform: rotate(45deg); }
-  .lp-more .faq-ic { width: 18px; height: 18px; }
   .hero.work-band { padding: 96px 0 44px; }
 
   .eyebrow {
@@ -969,7 +950,6 @@
     background: rgba(0,0,0,0.30);
   }
 
-
   /* ── designed renders ──
      Every project shows a device render from its own mockup artwork in
      place of the CSS laptop. Each render is cut out of its backdrop, so it
@@ -1119,75 +1099,6 @@
   .b-work {
     background-color: var(--bg-soft);
   }
-  /* landing-page standards: what every landing page ships with (spec sheet) */
-  .lp-std { margin-top: 96px; }
-  .lp-std-head { max-width: 640px; margin-bottom: 32px; }
-  .lp-std-head h3 { font-size: clamp(28px, 3.2vw, 40px); line-height: 1.12; letter-spacing: -0.025em; margin: 0; }
-  .lp-std-head p { color: var(--muted); font-size: 18px; line-height: 1.55; margin: 16px 0 0; }
-  .lp-sheet { display: grid; gap: 16px; }
-  .lp-card { display: grid; grid-template-columns: 240px minmax(0, 1fr); border: 1px solid var(--hair); border-radius: 20px; background: var(--white); overflow: hidden; }
-  .lp-gh { padding: 28px; border-inline-end: 1px solid var(--hair); background: var(--bg-soft); }
-  .lp-gh .n { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 12px; color: var(--blue-text); letter-spacing: .06em; }
-  .lp-gh h4 { font-size: 18px; font-weight: 600; letter-spacing: -0.01em; margin: 8px 0 6px; color: var(--ink); }
-  .lp-gh p { font-size: 14px; line-height: 1.5; color: var(--muted); margin: 0; }
-  .lp-body { list-style: none; margin: 0; padding: 28px; display: grid; gap: 20px; }
-  /* 01 lighthouse: four score rings */
-  .lp-rings { grid-template-columns: repeat(4, minmax(0, 1fr)); }
-  .lp-score { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 2px; }
-  .lp-dial { position: relative; width: 104px; height: 104px; margin-bottom: 12px; }
-  .lp-dial svg { display: block; width: 100%; height: 100%; transform: rotate(-90deg); }
-  .lp-dial circle { fill: none; stroke-width: 7; }
-  .lp-dial .track { stroke: var(--hair); }
-  .lp-dial .arc { stroke: var(--blue); stroke-linecap: round; stroke-dasharray: 100; stroke-dashoffset: calc(100 - var(--p)); transition: stroke-dashoffset 1.4s var(--ease) .2s; }
-  html.js .lp-std:not(.in) .lp-dial .arc { stroke-dashoffset: 100; }
-  .lp-dial b { position: absolute; inset: 0; display: grid; place-items: center; font-size: 24px; font-weight: 600; letter-spacing: -0.02em; color: var(--ink); font-variant-numeric: tabular-nums; }
-  .lp-score span { font-size: 15px; font-weight: 600; color: var(--ink); }
-  .lp-score small { font-size: 13px; color: var(--muted); }
-  /* 02 core web vitals: one tile per metric */
-  .lp-vitals { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px; }
-  .lp-vital { display: flex; flex-direction: column; gap: 6px; padding: 16px; border-radius: 14px; background: var(--bg-soft); border: 1px solid var(--hair); }
-  .lp-vital abbr { text-decoration: none; font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 12px; letter-spacing: .06em; color: var(--blue-text); }
-  .lp-vital b { font-size: 24px; font-weight: 600; letter-spacing: -0.02em; color: var(--ink); white-space: nowrap; font-variant-numeric: tabular-nums; }
-  .lp-vital span { font-size: 13px; line-height: 1.4; color: var(--muted); }
-  /* 03 built in: checklist */
-  .lp-checks { grid-template-columns: 1fr 1fr; gap: 0 40px; padding-block: 12px; }
-  .lp-check { display: flex; align-items: center; gap: 16px; padding: 16px 0; border-bottom: 1px solid var(--hair); }
-  .lp-check:nth-last-child(-n+2) { border-bottom: 0; }
-  .lp-ok { flex: none; display: block; }
-  .lp-ok circle { fill: var(--blue); }
-  .lp-ok polyline { fill: none; stroke: #fff; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
-  .lp-n { display: flex; flex-direction: column; gap: 2px; min-width: 0; flex: 1; }
-  .lp-n span { font-size: 15px; font-weight: 600; color: var(--ink); }
-  .lp-n small { font-size: 13px; color: var(--muted); }
-  /* on its 10% blue tint, --blue-text drops just under 4.5:1: one step darker in light, lighter in dark */
-  .lp-v { flex: none; font-size: 13px; font-weight: 600; color: #006a93; background: color-mix(in srgb, var(--blue) 10%, transparent); border-radius: 999px; padding: 4px 12px; white-space: nowrap; }
-  html[data-theme="dark"] .lp-v { color: #4bb6df; }
-  html[lang="ar"] .lp-gh .n, html[lang="ar"] .lp-vital abbr { letter-spacing: 0; }
-  html[lang="ar"] .lp-vital b, html[lang="ar"] .lp-dial b { letter-spacing: 0; direction: ltr; }
-  @media (prefers-reduced-motion: reduce) {
-    .lp-dial .arc { transition: none; }
-    html.js .lp-std:not(.in) .lp-dial .arc { stroke-dashoffset: calc(100 - var(--p)); }
-  }
-  @media (max-width: 1100px) {
-    .lp-vitals { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-  }
-  @media (max-width: 900px) {
-    .lp-card { grid-template-columns: 1fr; }
-    .lp-gh { border-inline-end: 0; border-bottom: 1px solid var(--hair); padding: 20px 24px; }
-    .lp-body { padding: 24px; }
-  }
-  @media (max-width: 600px) {
-    .lp-std { margin-top: 64px; }
-    .lp-rings { grid-template-columns: 1fr 1fr; gap: 28px 12px; }
-    .lp-dial { width: 88px; height: 88px; }
-    .lp-dial b { font-size: 22px; }
-    .lp-vitals { grid-template-columns: 1fr 1fr; }
-    .lp-vital:last-child { grid-column: 1 / -1; }
-    .lp-vital b { font-size: 20px; }
-    .lp-checks { grid-template-columns: 1fr; padding-block: 6px; }
-    .lp-check:nth-last-child(2) { border-bottom: 1px solid var(--hair); }
-  }
-
 
   /* light text + controls over the colored backgrounds */
   .hero.is-colored h1 { color: #fff; }
@@ -1197,7 +1108,6 @@
   .hero.is-colored .case-info h2 { color: #fff; }
   .hero.is-colored .case-info .blurb { color: rgba(255,255,255,0.86); }
   .hero.is-colored .chip { color: #fff; background: rgba(255,255,255,0.18); }
-
 
   /* the laptop sits on a colored backdrop, so it casts a deeper shadow here */
   .hero.is-colored .mk-lid {
@@ -1225,37 +1135,26 @@
     color: #fff; border-color: #fff; background: rgba(255,255,255,0.14);
   }
 
-  /* ── the product window: the orders system that replaces the spreadsheet.
-     Decorative (aria-hidden). It rises from the hero's bottom edge. */
-  .win { margin-top: 64px; height: 324px; overflow: hidden; background: #fff; color: #0b1220; border-radius: 16px 16px 0 0; box-shadow: 0 24px 64px -24px rgba(11,18,32,.5); font-size: 14px; }
-  .win-bar { position: relative; display: flex; align-items: center; justify-content: center; height: 44px; background: #f0f4f7; border-bottom: 1px solid #dfe7ec; }
-  .win-url { font-size: 13px; color: #58595b; background: #fff; border-radius: 8px; padding: 4px 24px; direction: ltr; }
-  .win-body { display: grid; grid-template-columns: 208px minmax(0, 1fr); height: 100%; }
-  .win-side { border-inline-end: 1px solid #dfe7ec; padding: 20px 12px; display: grid; gap: 4px; align-content: start; }
-  .win-side > span { display: flex; align-items: center; gap: 8px; height: 36px; padding: 0 12px; border-radius: 8px; color: #58595b; }
-  .win-side .on { background: #e6f4fa; color: #006a93; font-weight: 600; }
-  .win-side svg { width: 16px; height: 16px; flex: none; }
-  .win-main { padding: 20px 24px; min-width: 0; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr); gap: 16px 24px; align-content: start; }
-  .win-h { grid-column: 1 / -1; font-size: 18px; font-weight: 600; }
-  .win-kpis { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; align-content: start; }
-  .win-kpi { display: grid; gap: 4px; padding: 16px; border: 1px solid #dfe7ec; border-radius: 12px; color: #58595b; font-size: 13px; }
-  .win-kpi b { font-size: 24px; line-height: 1.2; font-weight: 600; color: #0b1220; font-variant-numeric: tabular-nums; }
-  .win-kpi.lead { grid-column: 1 / -1; background: #0079a8; border-color: #0079a8; color: #fff; }
-  .win-kpi.lead b { color: #fff; }
-  .win-rows { border: 1px solid #dfe7ec; border-radius: 12px; align-self: start; }
-  .win-row { display: grid; grid-template-columns: 64px minmax(0, 1.4fr) minmax(0, 1fr) 96px; gap: 12px; align-items: center; height: 48px; padding: 0 16px; border-top: 1px solid #dfe7ec; }
-  .win-row:first-child { border-top: 0; height: 40px; font-size: 13px; color: #58595b; }
-  .win-row b { font-weight: 600; font-variant-numeric: tabular-nums; }
-  .win-st { justify-self: start; font-size: 13px; font-weight: 600; border-radius: 6px; padding: 4px 8px; white-space: nowrap; }
-  .st-a { background: #e3f5e9; color: #14713f; } .st-b { background: #e6f4fa; color: #006a93; } .st-c { background: #fdf0dc; color: #8a4b00; }
-  @media (max-width: 960px) {
-    .win { margin-top: 48px; height: 300px; }
-    .win-body { grid-template-columns: 1fr; } .win-side { display: none; }
-  }
+  /* ── the product window: a real client system, rising from the hero's edge ── */
+  .win { margin: 64px 0 0; overflow: hidden; background: #fff; color: #0b1220; border-radius: 16px 16px 0 0; box-shadow: 0 24px 64px -24px rgba(11,18,32,.5); }
+  .win-bar { display: flex; align-items: center; justify-content: space-between; gap: 8px 24px; min-height: 48px; padding: 0 20px; background: #f0f4f7; border-bottom: 1px solid #dfe7ec; font-size: 14px; }
+  .win-cap { color: #58595b; }
+  .win-acts { display: flex; align-items: center; gap: 20px; flex: none; }
+  .win-acts a, .win-btn { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; font: inherit; font-weight: 600; color: #006a93; background: none; border: 0; padding: 0; cursor: pointer; }
+  .win-btn[hidden] { display: none; }
+  .win-acts a:hover, .win-btn:hover { text-decoration: underline; text-underline-offset: 3px; }
+  .win-acts :focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; border-radius: 4px; }
+  html[dir="rtl"] .win-acts svg { transform: scaleX(-1); }
+  .win-screen { position: relative; aspect-ratio: 16 / 9; overflow: hidden; direction: ltr; }
+  .win-screen img, .win-screen video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: top; }
+  .win-screen video { opacity: 0; transition: opacity .3s; }
+  .win-screen video.is-on { opacity: 1; }
   @media (max-width: 700px) {
-    .win-main { grid-template-columns: 1fr; padding: 16px; }
-    .win-row { grid-template-columns: 56px minmax(0, 1fr) 88px; padding: 0 12px; }
-    .win-row > :nth-child(3) { display: none; }
+    .win { margin-top: 48px; }
+    .win-bar { flex-direction: column; align-items: flex-start; gap: 0; padding: 12px 16px 0; }
+    /* a whole desktop screen is unreadable at this width: show the money and the counts */
+    .win-screen { aspect-ratio: 5 / 4; }
+    .win-screen img { inset: auto; top: -12%; left: -37%; width: 215%; height: auto; max-width: none; }
   }
 
   /* slider controls */
@@ -1285,7 +1184,6 @@
   .svc-panel.s1::after { color: #003f5c; opacity: .2; }
   .svc-panel.s2::after { color: var(--sky); opacity: .16; }
   html[lang="ar"] .svc-panel { direction: rtl; text-align: right; }
-
 
   .svc-eyebrow {
     display: inline-flex; align-items: center; gap: 12px;
@@ -1533,56 +1431,6 @@
   html.js .has-logo img { opacity: 0; transition: opacity .3s; }
   html.js .has-logo.logo-loaded img { opacity: 1; }
   @keyframes logo-pulse { 50% { opacity: 0.45; } }
-
-  .industries {
-    margin-top: 24px;
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 8px 12px;
-  }
-  .industries .lbl {
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 13px;
-    color: var(--muted);
-  }
-  .industries .pill {
-    font-size: 14px;
-    color: var(--ink);
-  }
-  .industries .sep { color: var(--muted); }
-
-  /* ── contact ── */
-  .contact-grid {
-    display: grid;
-    grid-template-columns: 1.45fr 1fr;
-    gap: 28px;
-    margin-top: 8px;
-    align-items: stretch;
-  }
-  /* shared card shell for both the form and the info panel */
-  .contact-card {
-    background: var(--white);
-    border: 1px solid var(--hair);
-    border-radius: 18px;
-    padding: clamp(24px, 3vw, 40px);
-    box-shadow: 0 1px 2px rgba(0,0,0,0.04);
-    transition: transform .35s var(--ease), box-shadow .35s var(--ease), border-color .3s, background-color .35s var(--ease);
-  }
-  /* one-question-at-a-time form */
-  .step-form { display: flex; flex-direction: column; }
-  .step-progress {
-    display: flex;
-    align-items: center;
-    gap: 16px;
-    margin-bottom: 24px;
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 13px;
-    color: var(--muted);
-  }
-  .step-count { unicode-bidi: isolate; direction: ltr; }
-  .step-bar { flex: 1; height: 4px; border-radius: 4px; background: var(--hair); overflow: hidden; }
-  .step-bar span { display: block; height: 100%; width: 20%; background: var(--blue); border-radius: inherit; transition: width .35s var(--ease); }
   /* screen-reader-only text: used for the step count and the submit status */
   .sr-only {
     position: absolute; width: 1px; height: 1px;
@@ -1601,102 +1449,15 @@
     border-radius: 12px;
   }
   .form-error-msg { margin: 0 0 12px; font-size: 14px; line-height: 1.6; color: var(--err-ink, #8d2f2f); }
-  .form-error-acts { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
-  .field-hint { margin: 8px 0 0; font-size: 13px; line-height: 1.5; color: var(--muted); }
-  .field-hint .hint-fix {
-    font: inherit; font-weight: 600; color: var(--blue-text);
-    background: none; border: 0; padding: 0; cursor: pointer;
-    text-decoration: underline; text-underline-offset: 2px;
-  }
-  .field-hint .hint-fix:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; border-radius: 3px; }
   /* inline, per-field validation messages */
   .field-err { margin: 8px 0 0; font-size: 13px; line-height: 1.5; color: var(--err-ink, #8d2f2f); }
-  .form-step > .field-err { margin: -6px 0 16px; }
-  .step-review {
-    margin: 0 0 16px; padding: 12px 16px;
-    border: 1px solid var(--hair); border-radius: 12px;
-    display: grid; gap: 6px; font-size: 14px;
-  }
-  .step-review > div { display: flex; gap: 10px; align-items: baseline; flex-wrap: wrap; }
-  .step-review dt { flex: 0 0 84px; color: var(--muted); }
-  .step-review dd { flex: 1 1 0; min-width: 0; margin: 0; color: var(--ink); font-weight: 600; }
-  .step-review .review-edit {
-    appearance: none; -webkit-appearance: none; border: 0; background: none;
-    margin-inline-start: 8px; padding: 2px 0; font: inherit; font-weight: 500;
-    color: var(--blue-text, #006d97); text-decoration: underline; text-underline-offset: 3px; cursor: pointer;
-  }
-  .step-review .review-edit:focus-visible { outline: 2px solid var(--blue, #008cc1); outline-offset: 2px; border-radius: 3px; }
   form [aria-invalid="true"] { border-color: var(--err-ink, #8d2f2f); }
   .form-error-mail { font-size: 14px; font-weight: 600; color: var(--blue-text); text-decoration: underline; }
-  /* the confirmation replaces the form and stays put */
-  .form-sent { display: flex; flex-direction: column; align-items: flex-start; gap: 16px; }
-  .form-sent:focus-visible { outline: 2px solid var(--blue); outline-offset: 4px; }
   .form-sent-tick {
     width: 46px; height: 46px; border-radius: 50%;
     display: inline-flex; align-items: center; justify-content: center;
     background: color-mix(in srgb, var(--blue) 14%, transparent); color: var(--blue-text);
   }
-  .form-sent h3 { font-size: clamp(20px, 2.4vw, 26px); line-height: 1.25; margin: 0; }
-  .form-sent > p { margin: 0; color: var(--muted); font-size: 15px; line-height: 1.7; }
-  .form-sent-recap {
-    margin: 4px 0 0; width: 100%;
-    border-top: 1px solid var(--hair); padding-top: 16px;
-    display: grid; gap: 8px;
-  }
-  .form-sent-recap div { display: flex; gap: 12px; align-items: baseline; font-size: 14px; }
-  .form-sent-recap dt { flex: 0 0 96px; color: var(--muted); }
-  .form-sent-recap dd { margin: 0; color: var(--ink); font-weight: 600; }
-  @media (max-width: 560px) { .form-sent-recap dt { flex-basis: 78px; } }
-  .form-step { border: 0; padding: 0; margin: 0; min-width: 0; }
-  .form-step:not([hidden]) { animation: step-in .35s var(--ease); }
-  @keyframes step-in { from { opacity: 0; transform: translateY(8px); } }
-  .step-q {
-    padding: 0;
-    margin-bottom: 16px;
-    font-size: clamp(20px, 2.2vw, 24px);
-    font-weight: 600;
-    color: var(--ink);
-    outline: none;
-  }
-  .step-options { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 16px; }
-  .step-opt:nth-child(3):last-child { grid-column: 1 / -1; }
-  form label.step-opt { display: block; margin: 0; font: inherit; color: inherit; cursor: pointer; }
-  .step-opt input { position: absolute; opacity: 0; width: 1px; height: 1px; pointer-events: none; }
-  .step-opt span {
-    display: flex;
-    align-items: center;
-    min-height: 58px;
-    padding: 16px 16px;
-    font-size: 15px;
-    font-weight: 500;
-    color: var(--ink);
-    background: var(--bg-soft);
-    border: 1px solid var(--hair);
-    border-radius: 11px;
-    transition: border-color .2s, background .2s, color .2s;
-  }
-  .step-opt:last-child:nth-child(odd) { grid-column: 1 / -1; }
-  .step-opt:hover span { border-color: var(--blue); }
-  .step-opt input:checked + span { border-color: var(--blue); background: var(--white); box-shadow: inset 0 0 0 1px var(--blue); color: var(--blue); }
-  .step-opt input:focus-visible + span { outline: 2px solid var(--blue); outline-offset: 2px; }
-  /* the one optional tick on the last step */
-  .step-check {
-    display: flex; align-items: center; gap: 10px;
-    margin: 2px 0 4px; cursor: pointer;
-    font-size: 15px; color: var(--ink);
-  }
-  .step-check input {
-    width: 18px; height: 18px; flex: none; margin: 0; padding: 0;
-    accent-color: var(--blue); cursor: pointer;
-  }
-  .step-check input:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
-  .step-nav { display: flex; gap: 12px; margin-top: auto; }
-  .step-nav .btn[hidden] { display: none; }
-  html[dir="rtl"] .step-nav .btn svg { transform: scaleX(-1); }
-  @media (max-width: 560px) { .step-options { grid-template-columns: 1fr; } }
-  @media (prefers-reduced-motion: reduce) { .form-step:not([hidden]) { animation: none; } .step-bar span { transition: none; } }
-  /* form fields laid out horizontally */
-  .field-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
   form .field { margin-bottom: 16px; }
   form label {
     display: block;
@@ -1739,45 +1500,7 @@
   .phone-input select { flex: none; width: auto; }
   .phone-input input { flex: 1; min-width: 0; }
   form .btn { margin-top: 6px; }
-
-  /* info panel: vertical, subtly tinted, rows split by hairlines */
-  .contact-aside {
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    gap: 4px;
-  }
-  .contact-item { padding: 16px 0; border-top: 1px solid var(--hair); }
-  .contact-item:first-child { padding-top: 2px; border-top: none; }
-  .contact-item:last-child { padding-bottom: 2px; }
-  .contact-item .k {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 13px;
-    color: var(--muted);
-    margin-bottom: 6px;
-  }
-  .contact-item .k svg { width: 15px; height: 15px; flex-shrink: 0; opacity: .8; }
-  .contact-item .v { font-size: 18px; font-weight: 600; }
-  .contact-item a.v { transition: color .2s; }
-  .contact-item a.v:hover { color: var(--blue-text); }
-
-  /* ── contact, merged into the footer ──
-     The enquiry block sits on the footer's brand blue with no seam, so the page
-     closes on one coloured band: the question and the form, a hairline, then
-     the links. The form and the contact details keep their cards. */
-  #contact { background: var(--blue-fill); border-top: 0; padding-bottom: 60px; }
-  #contact h2.title, #contact h2.title em { color: #fff; }
-  .contact-lede { color: #fff; font-size: 18px; line-height: 1.55; max-width: 60ch; margin: -4px 0 28px; }
   footer { padding-top: 0; }
-  /* drawn inside the content box, so the rule lines up with the cards above
-     and the copyright rule below instead of running into the gutters */
-  footer > .wrap::before {
-    content: ""; display: block; height: 1px;
-    background: rgba(255,255,255,0.3); margin-bottom: 56px;
-  }
 
   /* ── footer ──
      A solid band in the brand blue, the same in both themes: it is the
@@ -1811,31 +1534,9 @@
     margin-bottom: 16px;
     border-bottom: 1px solid rgba(255,255,255,0.32);
   }
-  .contact-item a.v { display: inline-block; padding: 4px 0; }
   .tst-case { padding-block: 4px; }
-  .field label, .step-check, .contact-item .k { font-family: inherit; letter-spacing: 0; }
-  .contact-aside { justify-content: flex-start; align-self: start; }
-  .contact-item { flex: 0 0 auto; }
-  .step-review > div { flex-wrap: nowrap; }
-  .step-review dd { display: flex; gap: 12px; justify-content: space-between; align-items: baseline; }
-  .step-review .review-edit { flex: none; }
+  .field label { font-family: inherit; letter-spacing: 0; }
   .form-error:focus { outline: none; }
-  @media (max-width: 860px) {
-    .contact-item a.v { padding: 10px 0; }
-  }
-  /* one answer per row: same width, same height, a mark that shows what is picked */
-  .step-options { grid-template-columns: 1fr; gap: 8px; margin-bottom: 24px; }
-  .step-opt span { min-height: 56px; padding: 12px 16px; gap: 12px; }
-  .step-opt span::before {
-    content: ""; flex: none; box-sizing: border-box; width: 20px; height: 20px;
-    border: 1.5px solid #7d8b95; border-radius: 50%; background: var(--white);
-    transition: border-color .2s, border-width .2s;
-  }
-  .step-opt:hover span::before { border-color: var(--blue); }
-  .step-opt input:checked + span { color: var(--ink); background: #e6f4fa; }
-  .step-opt input:checked + span::before { border: 6px solid var(--blue); background: #fff; }
-  .step-progress { font-family: inherit; font-variant-numeric: tabular-nums; }
-  html[data-theme="dark"] .step-opt input:checked + span { background: #12304a; }
   .hero-review { display: none; }
   @media (max-width: 860px) {
     .foot-col a, .foot-col a.social-link { padding: 10px 0 !important; }
@@ -2148,8 +1849,6 @@
     .svc-panel .svc-statement { margin-bottom: 16px; max-width: none; }
     .svc-cta { padding: 12px 20px; }
     .svc-panel .svc-chips { margin-bottom: 20px; }
-    .contact-grid { grid-template-columns: 1fr; gap: 20px; }
-    .field-row { grid-template-columns: 1fr; gap: 0; }
     .cs-results { grid-template-columns: 1fr; }
   }
 
@@ -2247,9 +1946,6 @@
     .pl-mark, .pl-word, .pl-tag { opacity: 1; transform: none; clip-path: none; animation: none; }
   }
   .faq-split { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.4fr); gap: clamp(32px, 6vw, 88px); align-items: start; }
-  .faq-ask { margin-top: 24px; padding: 24px; border: 1px solid var(--hair); border-radius: 16px; background: var(--bg-soft); }
-  .faq-ask h3 { font-size: 18px; font-weight: 600; }
-  .faq-ask p { margin: 6px 0 16px; font-size: 15px; line-height: 1.55; color: var(--muted); }
   @media (max-width: 960px) { .faq-split { grid-template-columns: 1fr; } }
   .faq-list { border-top: 1px solid var(--hair); }
   .faq-item { border-bottom: 1px solid var(--hair); }
@@ -2324,11 +2020,10 @@
   .need-card h3 { font-size: 24px; font-weight: 600; letter-spacing: -0.02em; line-height: 1.2; }
   .need-card ul { list-style: none; margin: 10px 0 0; padding: 0; }
   .need-card li { display: flex; gap: 16px; padding: 16px 0; border-bottom: 1px solid var(--hair); }
+  .need-card li:last-child { border-bottom: 0; padding-bottom: 0; }
   .need-card .pain-ic { background: var(--white); }
   .need-card h4 { font-size: 16px; font-weight: 600; margin-bottom: 4px; }
   .need-card li p { font-size: 15px; line-height: 1.55; color: var(--muted); }
-  .need-ask { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; padding-top: 24px; }
-  .need-ask p { font-weight: 600; font-size: 15px; }
   .step-num {
     display: block; margin-bottom: 10px;
     font-family: 'JetBrains Mono', monospace;
@@ -2350,6 +2045,18 @@
   }
   @media (prefers-reduced-motion: reduce) {
     .pain-ic, .pain-row:hover .pain-ic { transition: none; transform: none; }
+  }
+
+  /* footer on phones: links in two columns, social as one row of icons */
+  @media (max-width: 700px) {
+    .foot-cols { gap: 32px; width: 100%; }
+    .foot-col:first-child { flex: 1 0 100%; display: grid; grid-template-columns: 1fr 1fr; column-gap: 24px; }
+    .foot-col:first-child .fc-h { grid-column: 1 / -1; justify-self: start; }
+    .foot-col:has(.social-link) { flex: 1 0 100%; display: flex; flex-wrap: wrap; gap: 0 4px; }
+    .foot-col:has(.social-link) .fc-h { flex: 0 0 100%; }
+    .foot-col a.social-link { width: 48px; height: 48px; padding: 0 !important; justify-content: center; }
+    .foot-col a.social-link svg { width: 20px; height: 20px; }
+    .foot-col a.social-link span { display: none; }
   }
 </style>
 <script>
@@ -2441,7 +2148,7 @@
       <a href="#services" class="link" data-en="Services" data-ar="خدماتنا">خدماتنا</a>
       <a href="#process" class="link link-wide" data-en="How it works" data-ar="كيف نعمل">كيف نعمل</a>
       <a href="/about/" class="link" data-en="About" data-ar="من نحن">من نحن</a>
-      <a href="#contact" class="link" data-en="Contact" data-ar="تواصل">تواصل</a>
+      <a href="/contact/" class="link" data-en="Contact" data-ar="تواصل">تواصل</a>
       <div class="nav-utils">
       <button class="lang-toggle" id="langToggle" type="button" role="switch" aria-checked="false" aria-label="switch language EN ع">
         <span class="seg en" aria-hidden="true">EN</span>
@@ -2504,7 +2211,73 @@
               <div class="field">
                 <label for="qPhone"><span data-en="WhatsApp number" data-ar="رقم واتساب">رقم واتساب</span></label>
                 <div class="phone-input">
-                  <select id="qCode" name="phone-code" autocomplete="tel-country-code" aria-label="رمز الدولة"><option value="+961" selected>LB +961</option></select>
+                  <select id="qCode" name="phone-code" autocomplete="tel-country-code" aria-label="رمز الدولة">
+                    <option value="+971">AE +971</option>
+                    <option value="+43">AT +43</option>
+                    <option value="+61">AU +61</option>
+                    <option value="+32">BE +32</option>
+                    <option value="+973">BH +973</option>
+                    <option value="+55">BR +55</option>
+                    <option value="+1">CA +1</option>
+                    <option value="+41">CH +41</option>
+                    <option value="+86">CN +86</option>
+                    <option value="+357">CY +357</option>
+                    <option value="+420">CZ +420</option>
+                    <option value="+49">DE +49</option>
+                    <option value="+253">DJ +253</option>
+                    <option value="+45">DK +45</option>
+                    <option value="+213">DZ +213</option>
+                    <option value="+20">EG +20</option>
+                    <option value="+34">ES +34</option>
+                    <option value="+358">FI +358</option>
+                    <option value="+33">FR +33</option>
+                    <option value="+44">GB +44</option>
+                    <option value="+30">GR +30</option>
+                    <option value="+852">HK +852</option>
+                    <option value="+353">IE +353</option>
+                    <option value="+972">IL +972</option>
+                    <option value="+91">IN +91</option>
+                    <option value="+964">IQ +964</option>
+                    <option value="+39">IT +39</option>
+                    <option value="+962">JO +962</option>
+                    <option value="+81">JP +81</option>
+                    <option value="+254">KE +254</option>
+                    <option value="+269">KM +269</option>
+                    <option value="+82">KR +82</option>
+                    <option value="+965">KW +965</option>
+                    <option value="+961" selected>LB +961</option>
+                    <option value="+218">LY +218</option>
+                    <option value="+212">MA +212</option>
+                    <option value="+222">MR +222</option>
+                    <option value="+356">MT +356</option>
+                    <option value="+52">MX +52</option>
+                    <option value="+60">MY +60</option>
+                    <option value="+234">NG +234</option>
+                    <option value="+31">NL +31</option>
+                    <option value="+47">NO +47</option>
+                    <option value="+64">NZ +64</option>
+                    <option value="+968">OM +968</option>
+                    <option value="+63">PH +63</option>
+                    <option value="+48">PL +48</option>
+                    <option value="+970">PS +970</option>
+                    <option value="+351">PT +351</option>
+                    <option value="+974">QA +974</option>
+                    <option value="+40">RO +40</option>
+                    <option value="+7">RU +7</option>
+                    <option value="+966">SA +966</option>
+                    <option value="+249">SD +249</option>
+                    <option value="+46">SE +46</option>
+                    <option value="+65">SG +65</option>
+                    <option value="+252">SO +252</option>
+                    <option value="+963">SY +963</option>
+                    <option value="+66">TH +66</option>
+                    <option value="+216">TN +216</option>
+                    <option value="+90">TR +90</option>
+                    <option value="+380">UA +380</option>
+                    <option value="+1">US +1</option>
+                    <option value="+967">YE +967</option>
+                    <option value="+27">ZA +27</option>
+                </select>
                   <input type="tel" id="qPhone" name="phone" autocomplete="tel-national" inputmode="tel" pattern="[\d\s\-\(\)]{6,20}" placeholder="03 123 456" required />
                 </div>
               </div>
@@ -2529,34 +2302,20 @@
           </div>
         </div>
       </div>
-      <!-- the product window -->
-      <div class="win reveal" aria-hidden="true">
-        <div class="win-bar"><span class="win-url">app.yourcompany.com/orders</span></div>
-        <div class="win-body">
-          <div class="win-side">
-            <span class="on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m21 8-9-5-9 5v8l9 5 9-5z"/><path d="m3 8 9 5 9-5M12 13v8"/></svg><span data-en="Orders" data-ar="الطلبات">الطلبات</span></span>
-            <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="4"/><path d="M2 21a7 7 0 0 1 14 0M16 4a4 4 0 0 1 0 8M22 21a7 7 0 0 0-4-6"/></svg><span data-en="Clients" data-ar="العملاء">العملاء</span></span>
-            <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="6" rx="1"/><rect x="3" y="14" width="18" height="6" rx="1"/></svg><span data-en="Stock" data-ar="المخزون">المخزون</span></span>
-            <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4v16h16M8 14l4-4 3 3 5-6"/></svg><span data-en="Reports" data-ar="التقارير">التقارير</span></span>
-            <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg><span data-en="Team" data-ar="الفريق">الفريق</span></span>
-          </div>
-          <div class="win-main">
-            <div class="win-h" data-en="Orders today" data-ar="طلبات اليوم">طلبات اليوم</div>
-            <div class="win-kpis">
-              <div class="win-kpi lead"><span data-en="In progress" data-ar="قيد التنفيذ">قيد التنفيذ</span><b>12</b><span data-en="3 due before noon" data-ar="3 مستحقة قبل الظهر">3 مستحقة قبل الظهر</span></div>
-              <div class="win-kpi"><span data-en="Received" data-ar="المستلمة">المستلمة</span><b>84</b></div>
-              <div class="win-kpi"><span data-en="Delivered" data-ar="المسلّمة">المسلّمة</span><b>72</b></div>
-            </div>
-            <div class="win-rows">
-              <div class="win-row"><span data-en="Order" data-ar="الطلب">الطلب</span><span data-en="Client" data-ar="العميل">العميل</span><span data-en="Assigned" data-ar="المسؤول">المسؤول</span><span data-en="Status" data-ar="الحالة">الحالة</span></div>
-              <div class="win-row"><b><bdi>#1042</bdi></b><span data-en="Nour Trading" data-ar="نور للتجارة">نور للتجارة</span><span data-en="Rami" data-ar="رامي">رامي</span><span class="win-st st-a" data-en="Delivered" data-ar="تم التسليم">تم التسليم</span></div>
-              <div class="win-row"><b><bdi>#1043</bdi></b><span data-en="Hamra Market" data-ar="سوق الحمرا">سوق الحمرا</span><span data-en="Maya" data-ar="مايا">مايا</span><span class="win-st st-b" data-en="On the way" data-ar="في الطريق">في الطريق</span></div>
-              <div class="win-row"><b><bdi>#1044</bdi></b><span data-en="Cedar Foods" data-ar="أغذية الأرز">أغذية الأرز</span><span data-en="Karim" data-ar="كريم">كريم</span><span class="win-st st-c" data-en="Preparing" data-ar="قيد التحضير">قيد التحضير</span></div>
-              <div class="win-row"><b><bdi>#1045</bdi></b><span data-en="Saida Bakery" data-ar="مخبز صيدا">مخبز صيدا</span><span data-en="Rami" data-ar="رامي">رامي</span><span class="win-st st-c" data-en="Preparing" data-ar="قيد التحضير">قيد التحضير</span></div>
-            </div>
-          </div>
+      <!-- the product window: the real Takkoush system. Phones, data savers and
+           reduced motion keep the still; the demo is fetched only on wide screens -->
+      <figure class="win reveal" id="heroDemo">
+        <figcaption class="win-bar">
+          <span class="win-cap" data-en="The system we built for Takkoush Flowers, with sample data" data-ar="النظام الذي بنيناه لمحل Takkoush Flowers، ببيانات تجريبية">النظام الذي بنيناه لمحل Takkoush Flowers، ببيانات تجريبية</span>
+          <span class="win-acts">
+            <button type="button" class="win-btn" id="heroDemoToggle" hidden><span data-en="Pause demo" data-ar="إيقاف العرض">إيقاف العرض</span></button>
+            <a href="/cases/takkoush/"><span data-en="See the case study" data-ar="شاهد دراسة الحالة">شاهد دراسة الحالة</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a>
+          </span>
+        </figcaption>
+        <div class="win-screen">
+          <img src="/cases/takkoush/real-desktop.webp" width="1600" height="900" loading="lazy" decoding="async" alt="Orders screen of the Takkoush Flowers system: the day's money, order counts and a table of deliveries with their status" />
         </div>
-      </div>
+      </figure>
     </div>
   </section>
 
@@ -2615,13 +2374,6 @@
             <div class="pain-txt">
               <h3 data-en="The weekly report takes hours" data-ar="التقرير الأسبوعي يأخذ ساعات">التقرير الأسبوعي يأخذ ساعات</h3>
               <p data-en="Copy, paste and fix the formulas, every week. By the time it is ready, the numbers are already old." data-ar="نسخ ولصق وإصلاح المعادلات كل أسبوع. وحين يجهز التقرير، تكون الأرقام قد أصبحت قديمة.">نسخ ولصق وإصلاح المعادلات كل أسبوع. وحين يجهز التقرير، تكون الأرقام قد أصبحت قديمة.</p>
-            </div>
-          </article>
-          <article class="pain-row">
-            <span class="pain-ic" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="14" rx="2"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="8" y1="21" x2="16" y2="21"/></svg></span>
-            <div class="pain-txt">
-              <h3 data-en="Your website brings visits, not clients" data-ar="موقعك يجلب زوّارًا لا عملاء">موقعك يجلب زوّارًا لا عملاء</h3>
-              <p data-en="People look, then leave. There is no clear next step, so the enquiries never come." data-ar="يتصفّح الناس ثم يغادرون. لا خطوة تالية واضحة، فلا تصلك الطلبات.">يتصفّح الناس ثم يغادرون. لا خطوة تالية واضحة، فلا تصلك الطلبات.</p>
             </div>
           </article>
         </div>
@@ -2821,7 +2573,7 @@
                 </span>
                 <h3 class="svc-headline" data-anim style="--ad:.14s" data-en="Websites &amp; landing pages" data-ar="مواقع وصفحات هبوط">مواقع وصفحات هبوط</h3>
                 <p class="svc-statement" data-anim style="--ad:.20s" data-en="Websites and landing pages that turn visits into enquiries, sent straight to your WhatsApp." data-ar="مواقع وصفحات هبوط تحوّل الزيارات إلى طلبات، تصلك مباشرة على واتساب.">مواقع وصفحات هبوط تحوّل الزيارات إلى طلبات، تصلك مباشرة على واتساب.</p>
-                <a href="#landing-standards" class="svc-cta" data-anim style="--ad:.26s">
+                <a href="/landing-pages/" class="svc-cta" data-anim style="--ad:.26s">
                   <span data-en="What every page includes" data-ar="ما تتضمنه كل صفحة">ما تتضمنه كل صفحة</span>
                   <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
                 </a>
@@ -2844,63 +2596,6 @@
         </div>
       </div>
 
-      <!-- ── landing-page standards ── -->
-      <div class="lp-std reveal" id="landing-standards">
-        <div class="lp-std-head">
-          <h3><span data-en="Every landing page" data-ar="كل صفحة هبوط">كل صفحة هبوط</span> <em data-en="comes with" data-ar="تأتي مع">تأتي مع</em></h3>
-          <p data-en="Fast on any phone, easy to find on Google, and secure. We check every page with Google’s own tools before launch." data-ar="سريعة على أي هاتف، سهلة الظهور على Google، وآمنة. نفحص كل صفحة بأدوات Google نفسها قبل الإطلاق.">سريعة على أي هاتف، سهلة الظهور على Google، وآمنة. نفحص كل صفحة بأدوات Google نفسها قبل الإطلاق.</p>
-        </div>
-        <details class="lp-more">
-        <summary class="btn btn-ghost"><span data-en="See the full checklist" data-ar="شاهد القائمة الكاملة">شاهد القائمة الكاملة</span><svg class="faq-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></summary>
-        <div class="lp-sheet">
-          <div class="lp-card">
-            <div class="lp-gh"><span class="n">01</span><h4 data-en="Google’s quality score" data-ar="تقييم Google للجودة">تقييم Google للجودة</h4><p data-en="Measured with Google Lighthouse, out of 100." data-ar="بقياس Google Lighthouse، من 100.">بقياس Google Lighthouse، من 100.</p></div>
-            <ul class="lp-body lp-rings">
-              <li class="lp-score"><span class="lp-dial" style="--p:90"><svg viewBox="0 0 120 120" aria-hidden="true"><circle class="track" cx="60" cy="60" r="52" pathLength="100"/><circle class="arc" cx="60" cy="60" r="52" pathLength="100"/></svg><b>90+</b></span><span data-en="Speed" data-ar="السرعة">السرعة</span><small data-en="How fast it loads" data-ar="سرعة التحميل">سرعة التحميل</small></li>
-              <li class="lp-score"><span class="lp-dial" style="--p:90"><svg viewBox="0 0 120 120" aria-hidden="true"><circle class="track" cx="60" cy="60" r="52" pathLength="100"/><circle class="arc" cx="60" cy="60" r="52" pathLength="100"/></svg><b>90+</b></span><span data-en="Easy for everyone" data-ar="سهلة للجميع">سهلة للجميع</span><small data-en="Screen readers, keyboards" data-ar="قارئ الشاشة ولوحة المفاتيح">قارئ الشاشة ولوحة المفاتيح</small></li>
-              <li class="lp-score"><span class="lp-dial" style="--p:100"><svg viewBox="0 0 120 120" aria-hidden="true"><circle class="track" cx="60" cy="60" r="52" pathLength="100"/><circle class="arc" cx="60" cy="60" r="52" pathLength="100"/></svg><b>100</b></span><span data-en="Built right" data-ar="مبنية بشكل صحيح">مبنية بشكل صحيح</span><small data-en="Modern, safe code" data-ar="شيفرة حديثة وآمنة">شيفرة حديثة وآمنة</small></li>
-              <li class="lp-score"><span class="lp-dial" style="--p:100"><svg viewBox="0 0 120 120" aria-hidden="true"><circle class="track" cx="60" cy="60" r="52" pathLength="100"/><circle class="arc" cx="60" cy="60" r="52" pathLength="100"/></svg><b>100</b></span><span data-en="Ready for Google" data-ar="جاهزة لـ Google">جاهزة لـ Google</span><small data-en="Easy for search engines to read" data-ar="سهلة القراءة لمحركات البحث">سهلة القراءة لمحركات البحث</small></li>
-            </ul>
-          </div>
-          <div class="lp-card">
-            <div class="lp-gh"><span class="n">02</span><h4 data-en="Speed on a real phone" data-ar="السرعة على هاتف حقيقي">السرعة على هاتف حقيقي</h4><p data-en="Google’s Core Web Vitals targets." data-ar="معايير Core Web Vitals من Google.">معايير Core Web Vitals من Google.</p></div>
-            <ul class="lp-body lp-vitals">
-              <li class="lp-vital"><abbr title="First contentful paint">FCP</abbr><b>&lt; 1.8 s</b><span data-en="Something on screen" data-ar="يظهر شيء على الشاشة">يظهر شيء على الشاشة</span></li>
-              <li class="lp-vital"><abbr title="Largest contentful paint">LCP</abbr><b>&lt; 2.5 s</b><span data-en="The page looks ready" data-ar="تبدو الصفحة جاهزة">تبدو الصفحة جاهزة</span></li>
-              <li class="lp-vital"><abbr title="Total blocking time">TBT</abbr><b>&lt; 200 ms</b><span data-en="Never freezes while loading" data-ar="لا تتجمّد أثناء التحميل">لا تتجمّد أثناء التحميل</span></li>
-              <li class="lp-vital"><abbr title="Cumulative layout shift">CLS</abbr><b>&lt; 0.1</b><span data-en="Nothing jumps around" data-ar="لا شيء يقفز من مكانه">لا شيء يقفز من مكانه</span></li>
-              <li class="lp-vital"><abbr title="Interaction to next paint">INP</abbr><b>&lt; 200 ms</b><span data-en="Taps answer right away" data-ar="تستجيب للنقر فورًا">تستجيب للنقر فورًا</span></li>
-            </ul>
-          </div>
-          <div class="lp-card">
-            <div class="lp-gh"><span class="n">03</span><h4 data-en="SEO" data-ar="تحسين محركات البحث">تحسين محركات البحث</h4><p data-en="Included in the price, done before launch. Rankings build over months, not weeks." data-ar="ضمن السعر وننجزه قبل الإطلاق. الترتيب يتحسّن خلال أشهر لا أسابيع.">ضمن السعر وننجزه قبل الإطلاق. الترتيب يتحسّن خلال أشهر لا أسابيع.</p></div>
-            <ul class="lp-body lp-checks">
-              <li class="lp-check"><svg class="lp-ok" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11"/><polyline points="7 12.5 10.5 16 17 9"/></svg><span class="lp-n"><span data-en="Built around real searches" data-ar="مبنية على عمليات بحث حقيقية">مبنية على عمليات بحث حقيقية</span><small data-en="The words your customers type into Google" data-ar="الكلمات التي يكتبها عملاؤك على Google">الكلمات التي يكتبها عملاؤك على Google</small></span></li>
-              <li class="lp-check"><svg class="lp-ok" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11"/><polyline points="7 12.5 10.5 16 17 9"/></svg><span class="lp-n"><span data-en="A clear result on Google" data-ar="نتيجة واضحة على Google">نتيجة واضحة على Google</span><small data-en="Page title and description written for you" data-ar="عنوان الصفحة ووصفها نكتبهما لك">عنوان الصفحة ووصفها نكتبهما لك</small></span></li>
-              <li class="lp-check"><svg class="lp-ok" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11"/><polyline points="7 12.5 10.5 16 17 9"/></svg><span class="lp-n"><span data-en="Google understands your business" data-ar="Google يفهم نشاطك">Google يفهم نشاطك</span><small data-en="Structured data: services, location, contacts" data-ar="بيانات منظّمة: الخدمات والموقع وبيانات التواصل">بيانات منظّمة: الخدمات والموقع وبيانات التواصل</small></span></li>
-              <li class="lp-check"><svg class="lp-ok" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11"/><polyline points="7 12.5 10.5 16 17 9"/></svg><span class="lp-n"><span data-en="On Google Maps" data-ar="على خرائط Google">على خرائط Google</span><small data-en="Google Business Profile, for businesses with a location" data-ar="Google Business Profile للشركات التي لها مقرّ">Google Business Profile للشركات التي لها مقرّ</small></span></li>
-              <li class="lp-check"><svg class="lp-ok" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11"/><polyline points="7 12.5 10.5 16 17 9"/></svg><span class="lp-n"><span data-en="Google can reach every page" data-ar="يصل Google إلى كل صفحة">يصل Google إلى كل صفحة</span><small data-en="Sitemap and internal links" data-ar="خريطة الموقع وروابط داخلية">خريطة الموقع وروابط داخلية</small></span></li>
-              <li class="lp-check"><svg class="lp-ok" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11"/><polyline points="7 12.5 10.5 16 17 9"/></svg><span class="lp-n"><span data-en="Connected to Google" data-ar="مرتبطة بـ Google">مرتبطة بـ Google</span><small data-en="Search Console set up and verified" data-ar="إعداد Search Console والتحقق منه">إعداد Search Console والتحقق منه</small></span></li>
-              <li class="lp-check"><svg class="lp-ok" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11"/><polyline points="7 12.5 10.5 16 17 9"/></svg><span class="lp-n"><span data-en="Listed from launch" data-ar="مُدرجة منذ الإطلاق">مُدرجة منذ الإطلاق</span><small data-en="The directories a new site should be in" data-ar="الأدلة التي يجب أن يظهر فيها موقع جديد">الأدلة التي يجب أن يظهر فيها موقع جديد</small></span></li>
-              <li class="lp-check"><svg class="lp-ok" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11"/><polyline points="7 12.5 10.5 16 17 9"/></svg><span class="lp-n"><span data-en="Checked before launch" data-ar="مفحوصة قبل الإطلاق">مفحوصة قبل الإطلاق</span><small data-en="Lighthouse SEO score" data-ar="تقييم SEO في Lighthouse">تقييم SEO في Lighthouse</small></span><b class="lp-v">100</b></li>
-            </ul>
-          </div>
-          <div class="lp-card">
-            <div class="lp-gh"><span class="n">04</span><h4 data-en="Built in" data-ar="مدمج في كل صفحة">مدمج في كل صفحة</h4><p data-en="Tracked from day one, light and secure." data-ar="مُتابَعة من اليوم الأول، خفيفة وآمنة.">مُتابَعة من اليوم الأول، خفيفة وآمنة.</p></div>
-            <ul class="lp-body lp-checks">
-              <li class="lp-check"><svg class="lp-ok" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11"/><polyline points="7 12.5 10.5 16 17 9"/></svg><span class="lp-n"><span data-en="See where enquiries come from" data-ar="اعرف من أين تأتي الطلبات">اعرف من أين تأتي الطلبات</span><small data-en="Google Analytics" data-ar="Google Analytics">Google Analytics</small></span><b class="lp-v">GA4</b></li>
-              <li class="lp-check"><svg class="lp-ok" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11"/><polyline points="7 12.5 10.5 16 17 9"/></svg><span class="lp-n"><span data-en="Light on mobile data" data-ar="خفيفة على بيانات الهاتف">خفيفة على بيانات الهاتف</span><small data-en="Compressed files" data-ar="ملفات مضغوطة">ملفات مضغوطة</small></span><b class="lp-v">GZIP / BR</b></li>
-              <li class="lp-check"><svg class="lp-ok" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11"/><polyline points="7 12.5 10.5 16 17 9"/></svg><span class="lp-n"><span data-en="Text shows instantly" data-ar="يظهر النص فورًا">يظهر النص فورًا</span><small data-en="Fonts load first" data-ar="تحميل الخطوط مسبقًا">تحميل الخطوط مسبقًا</small></span></li>
-              <li class="lp-check"><svg class="lp-ok" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11"/><polyline points="7 12.5 10.5 16 17 9"/></svg><span class="lp-n"><span data-en="Error-free code" data-ar="شيفرة بلا أخطاء">شيفرة بلا أخطاء</span><small data-en="Checked with the W3C validators" data-ar="بفحص مدقّقات W3C">بفحص مدقّقات W3C</small></span><b class="lp-v" data-en="0 errors" data-ar="0 أخطاء">0 أخطاء</b></li>
-              <li class="lp-check"><svg class="lp-ok" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11"/><polyline points="7 12.5 10.5 16 17 9"/></svg><span class="lp-n"><span data-en="Usable by everyone" data-ar="سهلة الاستخدام للجميع">سهلة الاستخدام للجميع</span><small data-en="Readable contrast, full keyboard use, screen readers" data-ar="تباين واضح، استخدام كامل بلوحة المفاتيح، قارئات الشاشة">تباين واضح، استخدام كامل بلوحة المفاتيح، قارئات الشاشة</small></span><b class="lp-v">WCAG 2.2 AA</b></li>
-              <li class="lp-check"><svg class="lp-ok" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11"/><polyline points="7 12.5 10.5 16 17 9"/></svg><span class="lp-n"><span data-en="Secure by default" data-ar="آمنة افتراضيًا">آمنة افتراضيًا</span><small data-en="HTTPS and security headers" data-ar="HTTPS وترويسات الأمان">HTTPS وترويسات الأمان</small></span><b class="lp-v">A</b></li>
-              <li class="lp-check"><svg class="lp-ok" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11"/><polyline points="7 12.5 10.5 16 17 9"/></svg><span class="lp-n"><span data-en="No extra trackers" data-ar="بلا متتبّعات زائدة">بلا متتبّعات زائدة</span><small data-en="Only the services you need" data-ar="الخدمات الضرورية فقط">الخدمات الضرورية فقط</small></span><b class="lp-v" data-en="Minimal" data-ar="الحد الأدنى">الحد الأدنى</b></li>
-              <li class="lp-check"><svg class="lp-ok" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11"/><polyline points="7 12.5 10.5 16 17 9"/></svg><span class="lp-n"><span data-en="Fast from anywhere" data-ar="سريعة من أي مكان">سريعة من أي مكان</span><small data-en="Global CDN" data-ar="شبكة CDN عالمية">شبكة CDN عالمية</small></span></li>
-            </ul>
-          </div>
-        </div>
-        </details>
-      </div>
     </div>
   </section>
 
@@ -2941,10 +2636,6 @@
           <li><span class="pain-ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3 19.5 19.5 0 0 1-6-6 19.8 19.8 0 0 1-3-8.7A2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg></span><div><h4 data-en="A 20-minute call" data-ar="مكالمة من 20 دقيقة">مكالمة من 20 دقيقة</h4><p data-en="Walk us through one order, from the first message to delivery." data-ar="اشرح لنا مسار طلب واحد، من أول رسالة حتى التسليم.">اشرح لنا مسار طلب واحد، من أول رسالة حتى التسليم.</p></div></li>
           <li><span class="pain-ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></span><div><h4 data-en="One contact person" data-ar="شخص واحد للتواصل">شخص واحد للتواصل</h4><p data-en="Someone who knows the daily work and can try the first version." data-ar="شخص يعرف العمل اليومي ويمكنه تجربة النسخة الأولى.">شخص يعرف العمل اليومي ويمكنه تجربة النسخة الأولى.</p></div></li>
         </ul>
-        <div class="need-ask">
-          <p data-en="You can ask us anything on WhatsApp first." data-ar="يمكنك أن تسألنا أي شيء على واتساب أولًا.">يمكنك أن تسألنا أي شيء على واتساب أولًا.</p>
-          <a href="https://wa.me/9613816405" target="_blank" rel="noopener" class="btn btn-wa"><svg class="wa-ic" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22h.01c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2Zm0 1.67c2.2 0 4.27.86 5.83 2.41a8.18 8.18 0 0 1 2.42 5.83c0 4.54-3.7 8.24-8.25 8.24a8.24 8.24 0 0 1-4.2-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.2 8.2 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.25-8.24Zm-4.5 4.43c-.16 0-.42.06-.64.3-.22.24-.85.83-.85 2.02s.87 2.34 1 2.5c.12.16 1.7 2.6 4.13 3.64.58.25 1.03.4 1.38.51.58.19 1.11.16 1.53.1.47-.07 1.44-.59 1.64-1.16.2-.57.2-1.05.14-1.16-.06-.1-.22-.16-.46-.28-.24-.12-1.44-.71-1.66-.79-.22-.08-.38-.12-.55.12-.16.24-.63.79-.77.95-.14.16-.28.18-.52.06-.24-.12-1.03-.38-1.96-1.21-.72-.65-1.21-1.44-1.35-1.68-.14-.24-.02-.37.1-.49.11-.11.24-.28.37-.42.12-.15.16-.25.24-.41.08-.16.04-.31-.02-.43-.06-.12-.54-1.33-.76-1.81-.18-.42-.37-.36-.51-.36l-.44-.01Z"/></svg><span data-en="Ask us on WhatsApp" data-ar="اسألنا على واتساب">اسألنا على واتساب</span></a>
-        </div>
       </aside>
       </div>
     </div>
@@ -2956,34 +2647,11 @@
       <span class="label reveal"><span data-en="What clients say" data-ar="ماذا يقول عملاؤنا">ماذا يقول عملاؤنا</span></span>
       <h2 class="title" data-m="mask"><span data-en="Trusted by teams" data-ar="موثوق به من فرق">موثوق به من فرق</span> <em data-en="across Lebanon" data-ar="في جميع أنحاء لبنان">في جميع أنحاء لبنان</em></h2>
 
-      <div class="industries" data-m-stagger="fade">
-        <span class="lbl" data-en="Industries we serve" data-ar="القطاعات التي نخدمها">القطاعات التي نخدمها</span>
-        <span class="pill" data-en="ICT & Technology" data-ar="تقنية المعلومات والاتصالات">تقنية المعلومات والاتصالات</span><span class="sep">·</span>
-        <span class="pill" data-en="Education" data-ar="التعليم">التعليم</span><span class="sep">·</span>
-        <span class="pill" data-en="NGOs" data-ar="المنظمات غير الحكومية">المنظمات غير الحكومية</span><span class="sep">·</span>
-        <span class="pill" data-en="Advisory" data-ar="الاستشارات">الاستشارات</span><span class="sep">·</span>
-        <span class="pill" data-en="Management Consultancy" data-ar="استشارات إدارية">استشارات إدارية</span><span class="sep">·</span>
-        <span class="pill" data-en="Agriculture &amp; Pest Control" data-ar="الزراعة ومكافحة الآفات">الزراعة ومكافحة الآفات</span><span class="sep">·</span>
-        <span class="pill" data-en="Engineering Services" data-ar="خدمات هندسية">خدمات هندسية</span><span class="sep">·</span>
-        <span class="pill" data-en="Flower Shop" data-ar="محل زهور">محل زهور</span>
-      </div>
 
       <!-- ── reviews: one <figure class="tst-card"> per client; add as many as needed.
            JS shows one at a time with a tab per client ── -->
       <div class="tst" id="tst">
         <div class="tst-wall" id="tstWall" data-m="fade">
-          <figure class="tst-card">
-            <div class="tst-stars" role="img" aria-label="5 out of 5">★★★★★</div>
-            <blockquote class="tst-quote" data-en="Such an amazing experience! Everything was executed perfectly, with great attention to detail. The system made everything so much easier and smoother. Truly professional work, highly recommended!" data-ar="تجربة رائعة حقًا! نُفّذ كل شيء بإتقان وباهتمام كبير بالتفاصيل. جعل النظام كل شيء أسهل وأكثر سلاسة بكثير. عمل احترافي بكل معنى الكلمة، أنصح به بشدة!">تجربة رائعة حقًا! نُفّذ كل شيء بإتقان وباهتمام كبير بالتفاصيل. جعل النظام كل شيء أسهل وأكثر سلاسة بكثير. عمل احترافي بكل معنى الكلمة، أنصح به بشدة!</blockquote>
-            <figcaption class="tst-by">
-              <span class="tst-avatar has-logo"><img src="/cases/wafica/favicon.png" alt="Wafica Design logo" width="44" height="44" loading="lazy" decoding="async" /></span>
-              <span class="tst-meta">
-                <span class="tst-name" data-en="Ms. Alaa Al Arab" data-ar="السيدة آلاء العرب">السيدة آلاء العرب</span>
-                <span class="tst-role" data-en="Co-Owner @ Wafica Design" data-ar="المالكة المشاركة @ Wafica Design">المالكة المشاركة @ Wafica Design</span>
-              </span>
-              <a class="tst-case" href="/cases/wafica/"><span data-en="See the project" data-ar="شاهد المشروع">شاهد المشروع</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a>
-            </figcaption>
-          </figure>
           <figure class="tst-card">
             <div class="tst-stars" role="img" aria-label="5 out of 5">★★★★★</div>
             <blockquote class="tst-quote" data-en="This software is a game changer for our shop! It makes managing sales, orders, expenses, and inventory so easy and organized. It saves so much time and keeps everything under control. Highly recommended!" data-ar="هذا البرنامج نقلة نوعية لمحلّنا! أصبحت إدارة المبيعات والطلبات والمصاريف والمخزون سهلة ومنظّمة للغاية. يوفّر الكثير من الوقت ويبقي كل شيء تحت السيطرة. نوصي به بشدة!">هذا البرنامج نقلة نوعية لمحلّنا! أصبحت إدارة المبيعات والطلبات والمصاريف والمخزون سهلة ومنظّمة للغاية. يوفّر الكثير من الوقت ويبقي كل شيء تحت السيطرة. نوصي به بشدة!</blockquote>
@@ -2994,6 +2662,18 @@
                 <span class="tst-role" data-en="Sales Manager @ Takkoush Flowers" data-ar="مدير المبيعات @ Takkoush Flowers">مدير المبيعات @ Takkoush Flowers</span>
               </span>
               <a class="tst-case" href="/cases/takkoush/"><span data-en="See the project" data-ar="شاهد المشروع">شاهد المشروع</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a>
+            </figcaption>
+          </figure>
+          <figure class="tst-card">
+            <div class="tst-stars" role="img" aria-label="5 out of 5">★★★★★</div>
+            <blockquote class="tst-quote" data-en="Such an amazing experience! Everything was executed perfectly, with great attention to detail. The system made everything so much easier and smoother. Truly professional work, highly recommended!" data-ar="تجربة رائعة حقًا! نُفّذ كل شيء بإتقان وباهتمام كبير بالتفاصيل. جعل النظام كل شيء أسهل وأكثر سلاسة بكثير. عمل احترافي بكل معنى الكلمة، أنصح به بشدة!">تجربة رائعة حقًا! نُفّذ كل شيء بإتقان وباهتمام كبير بالتفاصيل. جعل النظام كل شيء أسهل وأكثر سلاسة بكثير. عمل احترافي بكل معنى الكلمة، أنصح به بشدة!</blockquote>
+            <figcaption class="tst-by">
+              <span class="tst-avatar has-logo"><img src="/cases/wafica/favicon.png" alt="Wafica Design logo" width="44" height="44" loading="lazy" decoding="async" /></span>
+              <span class="tst-meta">
+                <span class="tst-name" data-en="Ms. Alaa Al Arab" data-ar="السيدة آلاء العرب">السيدة آلاء العرب</span>
+                <span class="tst-role" data-en="Co-Owner @ Wafica Design" data-ar="المالكة المشاركة @ Wafica Design">المالكة المشاركة @ Wafica Design</span>
+              </span>
+              <a class="tst-case" href="/cases/wafica/"><span data-en="See the project" data-ar="شاهد المشروع">شاهد المشروع</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a>
             </figcaption>
           </figure>
           <figure class="tst-card">
@@ -3062,33 +2742,12 @@
     </div>
   </section>
 
-  <!-- ───────────── CTA BAND ───────────── -->
-  <section class="cta-band" aria-labelledby="bandH">
-    <div class="wrap">
-      <h2 id="bandH"><span data-en="Still running on spreadsheets?" data-ar="ما زلت تعمل على الجداول؟">ما زلت تعمل على الجداول؟</span> <em data-en="Replace them in 3 weeks" data-ar="استبدلها خلال 3 أسابيع">استبدلها خلال 3 أسابيع</em></h2>
-      <div class="band-ctas">
-        <a href="#review" class="btn btn-white"><span data-en="Free 20-minute review" data-ar="مراجعة مجانية في 20 دقيقة">مراجعة مجانية في 20 دقيقة</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a>
-        <a href="https://wa.me/9613816405" target="_blank" rel="noopener" class="btn btn-line"><svg class="wa-ic" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22h.01c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2Zm0 1.67c2.2 0 4.27.86 5.83 2.41a8.18 8.18 0 0 1 2.42 5.83c0 4.54-3.7 8.24-8.25 8.24a8.24 8.24 0 0 1-4.2-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.2 8.2 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.25-8.24Zm-4.5 4.43c-.16 0-.42.06-.64.3-.22.24-.85.83-.85 2.02s.87 2.34 1 2.5c.12.16 1.7 2.6 4.13 3.64.58.25 1.03.4 1.38.51.58.19 1.11.16 1.53.1.47-.07 1.44-.59 1.64-1.16.2-.57.2-1.05.14-1.16-.06-.1-.22-.16-.46-.28-.24-.12-1.44-.71-1.66-.79-.22-.08-.38-.12-.55.12-.16.24-.63.79-.77.95-.14.16-.28.18-.52.06-.24-.12-1.03-.38-1.96-1.21-.72-.65-1.21-1.44-1.35-1.68-.14-.24-.02-.37.1-.49.11-.11.24-.28.37-.42.12-.15.16-.25.24-.41.08-.16.04-.31-.02-.43-.06-.12-.54-1.33-.76-1.81-.18-.42-.37-.36-.51-.36l-.44-.01Z"/></svg><span data-en="Chat on WhatsApp" data-ar="تحدّث معنا على واتساب">تحدّث معنا على واتساب</span></a>
-      </div>
-      <ul role="list">
-        <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="5 12.5 10 17 19 8"/></svg><span data-en="A 20-minute call" data-ar="مكالمة من 20 دقيقة">مكالمة من 20 دقيقة</span></li>
-        <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="5 12.5 10 17 19 8"/></svg><span data-en="Fixed quote before we start" data-ar="سعر ثابت قبل أن نبدأ">سعر ثابت قبل أن نبدأ</span></li>
-        <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="5 12.5 10 17 19 8"/></svg><span data-en="First version by day 7" data-ar="نسخة أولى في اليوم السابع">نسخة أولى في اليوم السابع</span></li>
-      </ul>
-    </div>
-  </section>
-
   <!-- ───────────── FAQ ───────────── -->
     <section class="section" id="faq">
     <div class="wrap faq-split">
       <div class="faq-head">
       <h2 class="title" data-m="mask"><span data-en="Questions," data-ar="أسئلة">أسئلة</span> <em data-en="answered" data-ar="وأجوبة">وأجوبة</em></h2>
 
-      <div class="faq-ask reveal">
-        <h3 data-en="Still have a question?" data-ar="ما زال لديك سؤال؟">ما زال لديك سؤال؟</h3>
-        <p data-en="Message us on WhatsApp. We reply within one business day, Beirut time." data-ar="راسلنا على واتساب. نردّ خلال يوم عمل واحد بتوقيت بيروت.">راسلنا على واتساب. نردّ خلال يوم عمل واحد بتوقيت بيروت.</p>
-        <a href="https://wa.me/9613816405" target="_blank" rel="noopener" class="btn btn-wa"><svg class="wa-ic" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22h.01c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2Zm0 1.67c2.2 0 4.27.86 5.83 2.41a8.18 8.18 0 0 1 2.42 5.83c0 4.54-3.7 8.24-8.25 8.24a8.24 8.24 0 0 1-4.2-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.2 8.2 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.25-8.24Zm-4.5 4.43c-.16 0-.42.06-.64.3-.22.24-.85.83-.85 2.02s.87 2.34 1 2.5c.12.16 1.7 2.6 4.13 3.64.58.25 1.03.4 1.38.51.58.19 1.11.16 1.53.1.47-.07 1.44-.59 1.64-1.16.2-.57.2-1.05.14-1.16-.06-.1-.22-.16-.46-.28-.24-.12-1.44-.71-1.66-.79-.22-.08-.38-.12-.55.12-.16.24-.63.79-.77.95-.14.16-.28.18-.52.06-.24-.12-1.03-.38-1.96-1.21-.72-.65-1.21-1.44-1.35-1.68-.14-.24-.02-.37.1-.49.11-.11.24-.28.37-.42.12-.15.16-.25.24-.41.08-.16.04-.31-.02-.43-.06-.12-.54-1.33-.76-1.81-.18-.42-.37-.36-.51-.36l-.44-.01Z"/></svg><span data-en="Ask us on WhatsApp" data-ar="اسألنا على واتساب">اسألنا على واتساب</span></a>
-      </div>
       </div>
 
       <div>
@@ -3117,219 +2776,19 @@
     </div>
   </section>
 
-  <!-- ───────────── CONTACT ───────────── -->
-  <section class="section" id="contact">
+  <!-- ───────────── CTA BAND ───────────── -->
+  <section class="cta-band" aria-labelledby="bandH">
     <div class="wrap">
-      <h2 class="title" data-m="mask"><span data-en="Tell us about" data-ar="أخبرنا عن">أخبرنا عن</span> <em data-en="your project" data-ar="مشروعك">مشروعك</em></h2>
-      <p class="contact-lede reveal" data-en="Use this form if you already know what you need. Answer five quick questions and we'll reply with next steps. For a first chat, use the free review at the top of the page." data-ar="استخدم هذا النموذج إذا كنت تعرف ما تحتاجه. أجب عن خمسة أسئلة سريعة وسنردّ عليك بالخطوات التالية. ولحديث أول، استخدم المراجعة المجانية في أعلى الصفحة.">استخدم هذا النموذج إذا كنت تعرف ما تحتاجه. أجب عن خمسة أسئلة سريعة وسنردّ عليك بالخطوات التالية. ولحديث أول، استخدم المراجعة المجانية في أعلى الصفحة.</p>
-
-      <div class="contact-grid">
-        <form id="contactForm" name="contact" method="POST" class="contact-card step-form reveal" novalidate>
-          <input type="hidden" name="form-name" value="contact" />
-          <p hidden><label>don't fill this out: <input name="bot-field" tabindex="-1" autocomplete="off" /></label></p>
-          <div class="step-progress">
-            <span class="step-count">
-              <span class="sr-only" data-en="Step " data-ar="الخطوة ">الخطوة </span><span id="stepNum">1</span><span aria-hidden="true"> / 5</span><span class="sr-only" data-en=" of 5" data-ar=" من 5"> من 5</span>
-            </span>
-            <span class="step-bar" aria-hidden="true"><span id="stepBar"></span></span>
-          </div>
-          <fieldset class="form-step" data-step="1">
-            <legend class="step-q" tabindex="-1" data-en="What do you need?" data-ar="ما الذي تحتاج إليه؟">ما الذي تحتاج إليه؟</legend>
-            <div class="step-options">
-              <label class="step-opt"><input type="radio" name="service" value="custom-system" required /><span data-en="A custom system or web app (replace Excel or WhatsApp)" data-ar="نظام مخصّص أو تطبيق ويب (بديل الإكسل أو واتساب)">نظام مخصّص أو تطبيق ويب (بديل الإكسل أو واتساب)</span></label>
-              <label class="step-opt"><input type="radio" name="service" value="website" required /><span data-en="A website or landing page" data-ar="موقع أو صفحة هبوط">موقع أو صفحة هبوط</span></label>
-              <label class="step-opt"><input type="radio" name="service" value="ecommerce" required /><span data-en="An online store (Shopify)" data-ar="متجر إلكتروني (Shopify)">متجر إلكتروني (Shopify)</span></label>
-            </div>
-          </fieldset>
-          <fieldset class="form-step" data-step="2" hidden>
-            <legend class="step-q" tabindex="-1" data-en="Which languages should it speak?" data-ar="بأي لغة يجب أن يتحدث؟">بأي لغة يجب أن يتحدث؟</legend>
-            <div class="step-options">
-              <label class="step-opt"><input type="radio" name="language" value="en" required /><span data-en="English" data-ar="الإنجليزية">الإنجليزية</span></label>
-              <label class="step-opt"><input type="radio" name="language" value="ar" required /><span data-en="Arabic" data-ar="العربية">العربية</span></label>
-              <label class="step-opt"><input type="radio" name="language" value="both" required /><span data-en="Both, English and Arabic" data-ar="كلتاهما، الإنجليزية والعربية">كلتاهما، الإنجليزية والعربية</span></label>
-            </div>
-          </fieldset>
-          <fieldset class="form-step" data-step="3" hidden>
-            <legend class="step-q" tabindex="-1" data-en="When do you want to launch?" data-ar="متى تريد الإطلاق؟">متى تريد الإطلاق؟</legend>
-            <div class="step-options">
-              <label class="step-opt"><input type="radio" name="timeline" value="asap" required /><span data-en="As soon as possible" data-ar="في أقرب وقت ممكن">في أقرب وقت ممكن</span></label>
-              <label class="step-opt"><input type="radio" name="timeline" value="1-3-months" required /><span data-en="In 1–3 months" data-ar="خلال شهر إلى ثلاثة أشهر">خلال شهر إلى ثلاثة أشهر</span></label>
-              <label class="step-opt"><input type="radio" name="timeline" value="3-plus-months" required /><span data-en="In 3 months or more" data-ar="بعد ثلاثة أشهر أو أكثر">بعد ثلاثة أشهر أو أكثر</span></label>
-              <label class="step-opt"><input type="radio" name="timeline" value="exploring" required /><span data-en="Just exploring" data-ar="أستكشف الخيارات فقط">أستكشف الخيارات فقط</span></label>
-            </div>
-          </fieldset>
-          <fieldset class="form-step" data-step="4" hidden>
-            <legend class="step-q" tabindex="-1" data-en="What's your budget?" data-ar="ما ميزانيتك؟">ما ميزانيتك؟</legend>
-            <div class="step-options">
-              <label class="step-opt"><input type="radio" name="budget" value="under-2k" required /><span data-en="Under $2,000" data-ar="أقل من 2,000$">أقل من 2,000$</span></label>
-              <label class="step-opt"><input type="radio" name="budget" value="2k-5k" required /><span data-en="$2,000–$5,000" data-ar="2,000$ – 5,000$">2,000$ – 5,000$</span></label>
-              <label class="step-opt"><input type="radio" name="budget" value="5k-15k" required /><span data-en="$5,000–$15,000" data-ar="5,000$ – 15,000$">5,000$ – 15,000$</span></label>
-              <label class="step-opt"><input type="radio" name="budget" value="15k-plus" required /><span data-en="$15,000+" data-ar="أكثر من 15,000$">أكثر من 15,000$</span></label>
-              <label class="step-opt"><input type="radio" name="budget" value="unsure" required /><span data-en="Not sure yet" data-ar="لست متأكدًا بعد">لست متأكدًا بعد</span></label>
-            </div>
-          </fieldset>
-          <fieldset class="form-step" data-step="5" hidden>
-            <legend class="step-q" tabindex="-1" data-en="How can we reach you?" data-ar="كيف نتواصل معك؟">كيف نتواصل معك؟</legend>
-            <div class="field-row">
-              <div class="field">
-                <label for="name" data-en="Your name" data-ar="اسمك">اسمك</label>
-                <input type="text" id="name" name="name" autocomplete="name" placeholder="اسمك" data-en-ph="Your name" data-ar-ph="اسمك" required />
-              </div>
-              <div class="field">
-                <label for="email" data-en="Email" data-ar="البريد الإلكتروني">البريد الإلكتروني</label>
-                <input type="email" id="email" name="email" autocomplete="email" inputmode="email" placeholder="you@company.com" data-en-ph="you@company.com" data-ar-ph="you@company.com" required />
-              </div>
-            </div>
-            <div class="field">
-              <label for="phone">
-                <span data-en="Phone number" data-ar="رقم الهاتف">رقم الهاتف</span>
-                <span class="opt" data-en="optional" data-ar="اختياري">اختياري</span>
-              </label>
-              <div class="phone-input">
-                <select id="phoneCode" name="phone-code" autocomplete="tel-country-code" aria-label="رمز الدولة">
-                    <option value="+971">AE +971</option>
-                    <option value="+43">AT +43</option>
-                    <option value="+61">AU +61</option>
-                    <option value="+32">BE +32</option>
-                    <option value="+973">BH +973</option>
-                    <option value="+55">BR +55</option>
-                    <option value="+1">CA +1</option>
-                    <option value="+41">CH +41</option>
-                    <option value="+86">CN +86</option>
-                    <option value="+357">CY +357</option>
-                    <option value="+420">CZ +420</option>
-                    <option value="+49">DE +49</option>
-                    <option value="+253">DJ +253</option>
-                    <option value="+45">DK +45</option>
-                    <option value="+213">DZ +213</option>
-                    <option value="+20">EG +20</option>
-                    <option value="+34">ES +34</option>
-                    <option value="+358">FI +358</option>
-                    <option value="+33">FR +33</option>
-                    <option value="+44">GB +44</option>
-                    <option value="+30">GR +30</option>
-                    <option value="+852">HK +852</option>
-                    <option value="+353">IE +353</option>
-                    <option value="+972">IL +972</option>
-                    <option value="+91">IN +91</option>
-                    <option value="+964">IQ +964</option>
-                    <option value="+39">IT +39</option>
-                    <option value="+962">JO +962</option>
-                    <option value="+81">JP +81</option>
-                    <option value="+254">KE +254</option>
-                    <option value="+269">KM +269</option>
-                    <option value="+82">KR +82</option>
-                    <option value="+965">KW +965</option>
-                    <option value="+961" selected>LB +961</option>
-                    <option value="+218">LY +218</option>
-                    <option value="+212">MA +212</option>
-                    <option value="+222">MR +222</option>
-                    <option value="+356">MT +356</option>
-                    <option value="+52">MX +52</option>
-                    <option value="+60">MY +60</option>
-                    <option value="+234">NG +234</option>
-                    <option value="+31">NL +31</option>
-                    <option value="+47">NO +47</option>
-                    <option value="+64">NZ +64</option>
-                    <option value="+968">OM +968</option>
-                    <option value="+63">PH +63</option>
-                    <option value="+48">PL +48</option>
-                    <option value="+970">PS +970</option>
-                    <option value="+351">PT +351</option>
-                    <option value="+974">QA +974</option>
-                    <option value="+40">RO +40</option>
-                    <option value="+7">RU +7</option>
-                    <option value="+966">SA +966</option>
-                    <option value="+249">SD +249</option>
-                    <option value="+46">SE +46</option>
-                    <option value="+65">SG +65</option>
-                    <option value="+252">SO +252</option>
-                    <option value="+963">SY +963</option>
-                    <option value="+66">TH +66</option>
-                    <option value="+216">TN +216</option>
-                    <option value="+90">TR +90</option>
-                    <option value="+380">UA +380</option>
-                    <option value="+1">US +1</option>
-                    <option value="+967">YE +967</option>
-                    <option value="+27">ZA +27</option>
-                </select>
-                <input type="tel" id="phone" name="phone" autocomplete="tel-national" inputmode="tel" pattern="[\d\s\-\(\)]{6,20}" placeholder="03 123 456" />
-              </div>
-            </div>
-            <div class="field-row">
-              <div class="field">
-                <label for="business"><span data-en="Business name" data-ar="اسم الشركة">اسم الشركة</span> <span class="opt" data-en="optional" data-ar="اختياري">اختياري</span></label>
-                <input type="text" id="business" name="business" autocomplete="organization" placeholder="اسم الشركة" data-en-ph="Business name" data-ar-ph="اسم الشركة" />
-              </div>
-              <div class="field">
-                <label for="city"><span data-en="City and country" data-ar="المدينة والبلد">المدينة والبلد</span> <span class="opt" data-en="optional" data-ar="اختياري">اختياري</span></label>
-                <input type="text" id="city" name="city" autocomplete="address-level2" placeholder="بيروت، لبنان" data-en-ph="Beirut, Lebanon" data-ar-ph="بيروت، لبنان" />
-              </div>
-            </div>
-            <div class="field">
-              <label for="website">
-                <span data-en="Your website now" data-ar="موقعك الحالي">موقعك الحالي</span>
-                <span class="opt" data-en="optional" data-ar="اختياري">اختياري</span>
-              </label>
-              <!-- text, not url: type="url" rejects "yoursite.com" for want of a scheme -->
-              <input type="text" id="website" name="website" inputmode="url" autocomplete="url" placeholder="yoursite.com — أو اتركه فارغًا" data-en-ph="yoursite.com — or leave blank" data-ar-ph="yoursite.com — أو اتركه فارغًا" />
-            </div>
-            <!-- the one thing that decides whether a Google Business Profile and
-                 local SEO are in scope. The address itself only matters later,
-                 at verification, so it is not asked for here -->
-            <label class="step-check">
-              <input type="checkbox" id="physical" name="physical" value="yes" />
-              <span data-en="I have a physical location" data-ar="لديّ موقع فعلي">لديّ موقع فعلي</span>
-            </label>
-          </fieldset>
-          <div class="step-nav">
-            <button type="button" class="btn btn-ghost" id="stepBack" hidden><span data-en="Back" data-ar="رجوع">رجوع</span></button>
-            <button type="submit" class="btn btn-primary"><span data-en="Next" data-ar="التالي">التالي</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></button>
-          </div>
-          <!-- submit failed: say so, keep the answers, and offer an explicit way out -->
-          <div class="form-error" id="formError" hidden>
-            <p class="form-error-msg" data-en="We couldn't reach our server, so nothing has been sent yet." data-ar="تعذّر الوصول إلى الخادم، ولم يُرسل شيء بعد.">تعذّر الوصول إلى الخادم، ولم يُرسل شيء بعد.</p>
-            <div class="form-error-acts">
-              <button type="button" class="btn btn-primary" id="formRetry"><span data-en="Try again" data-ar="حاول مرة أخرى">حاول مرة أخرى</span></button>
-              <a class="form-error-mail" id="formErrorMail" href="mailto:info@kaprera.com" data-en="Send it as an email instead" data-ar="أرسلها عبر البريد الإلكتروني بدلًا من ذلك">أرسلها عبر البريد الإلكتروني بدلًا من ذلك</a>
-            </div>
-          </div>
-        </form>
-
-        <!-- outside the form on purpose: the form is hidden on success, and a live
-             region inside a hidden subtree is never announced -->
-        <p class="form-status sr-only" id="formStatus" role="status" aria-live="polite"></p>
-
-        <!-- the confirmation stays on screen instead of a button label that clears itself -->
-        <div class="contact-card form-sent reveal" id="formSent" hidden>
-          <span class="form-sent-tick" aria-hidden="true">
-            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
-          </span>
-          <h3 data-en="Thank you — your enquiry is on its way" data-ar="شكرًا لك — طلبك في طريقه إلينا">شكرًا لك — طلبك في طريقه إلينا</h3>
-          <p data-en="We read every message and reply within one business day, Beirut time. If it's urgent, WhatsApp us and we'll pick it up faster." data-ar="نقرأ كل رسالة ونردّ خلال يوم عمل واحد بتوقيت بيروت. وإذا كان الأمر عاجلًا، راسلنا على واتساب وسنتابعه أسرع.">نقرأ كل رسالة ونردّ خلال يوم عمل واحد بتوقيت بيروت. وإذا كان الأمر عاجلًا، راسلنا على واتساب وسنتابعه أسرع.</p>
-          <dl class="form-sent-recap" id="formSentRecap"></dl>
-          <button type="button" class="btn btn-ghost" id="formAgain"><span data-en="Send another enquiry" data-ar="إرسال طلب آخر">إرسال طلب آخر</span></button>
-        </div>
-
-        <aside class="contact-card contact-aside reveal">
-          <div class="contact-item">
-            <div class="k"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg><span data-en="Book a call" data-ar="احجز مكالمة">احجز مكالمة</span></div>
-            <a class="v" href="https://calendar.app.google/KAV6SZzvmhtAHHpr7" target="_blank" rel="noopener" data-en="Pick a time →" data-ar="اختر موعدًا ←">اختر موعدًا ←</a>
-          </div>
-          <div class="contact-item">
-            <div class="k"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg><span data-en="Email" data-ar="البريد الإلكتروني">البريد الإلكتروني</span></div>
-            <a class="v" href="mailto:info@kaprera.com">info@kaprera.com</a>
-          </div>
-          <div class="contact-item">
-            <div class="k"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22h.01c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2Zm0 1.67c2.2 0 4.27.86 5.83 2.41a8.18 8.18 0 0 1 2.42 5.83c0 4.54-3.7 8.24-8.25 8.24a8.24 8.24 0 0 1-4.2-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.2 8.2 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.25-8.24Zm-4.5 4.43c-.16 0-.42.06-.64.3-.22.24-.85.83-.85 2.02s.87 2.34 1 2.5c.12.16 1.7 2.6 4.13 3.64.58.25 1.03.4 1.38.51.58.19 1.11.16 1.53.1.47-.07 1.44-.59 1.64-1.16.2-.57.2-1.05.14-1.16-.06-.1-.22-.16-.46-.28-.24-.12-1.44-.71-1.66-.79-.22-.08-.38-.12-.55.12-.16.24-.63.79-.77.95-.14.16-.28.18-.52.06-.24-.12-1.03-.38-1.96-1.21-.72-.65-1.21-1.44-1.35-1.68-.14-.24-.02-.37.1-.49.11-.11.24-.28.37-.42.12-.15.16-.25.24-.41.08-.16.04-.31-.02-.43-.06-.12-.54-1.33-.76-1.81-.18-.42-.37-.36-.51-.36l-.44-.01Z"/></svg><span data-en="WhatsApp" data-ar="واتساب">واتساب</span></div>
-            <a class="v" href="https://wa.me/9613816405" target="_blank" rel="noopener" data-en="Chat with us →" data-ar="تحدّث معنا ←">تحدّث معنا ←</a>
-          </div>
-          <div class="contact-item">
-            <div class="k"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg><span data-en="Location" data-ar="الموقع">الموقع</span></div>
-            <div class="v" data-en="Beirut, Lebanon" data-ar="بيروت، لبنان">بيروت، لبنان</div>
-          </div>
-        </aside>
+      <h2 id="bandH"><span data-en="Still running on spreadsheets?" data-ar="ما زلت تعمل على الجداول؟">ما زلت تعمل على الجداول؟</span> <em data-en="Replace them in 3 weeks" data-ar="استبدلها خلال 3 أسابيع">استبدلها خلال 3 أسابيع</em></h2>
+      <div class="band-ctas">
+        <a href="#review" class="btn btn-white"><span data-en="Free 20-minute review" data-ar="مراجعة مجانية في 20 دقيقة">مراجعة مجانية في 20 دقيقة</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a>
+        <a href="https://wa.me/9613816405" target="_blank" rel="noopener" class="btn btn-line"><svg class="wa-ic" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22h.01c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2Zm0 1.67c2.2 0 4.27.86 5.83 2.41a8.18 8.18 0 0 1 2.42 5.83c0 4.54-3.7 8.24-8.25 8.24a8.24 8.24 0 0 1-4.2-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.2 8.2 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.25-8.24Zm-4.5 4.43c-.16 0-.42.06-.64.3-.22.24-.85.83-.85 2.02s.87 2.34 1 2.5c.12.16 1.7 2.6 4.13 3.64.58.25 1.03.4 1.38.51.58.19 1.11.16 1.53.1.47-.07 1.44-.59 1.64-1.16.2-.57.2-1.05.14-1.16-.06-.1-.22-.16-.46-.28-.24-.12-1.44-.71-1.66-.79-.22-.08-.38-.12-.55.12-.16.24-.63.79-.77.95-.14.16-.28.18-.52.06-.24-.12-1.03-.38-1.96-1.21-.72-.65-1.21-1.44-1.35-1.68-.14-.24-.02-.37.1-.49.11-.11.24-.28.37-.42.12-.15.16-.25.24-.41.08-.16.04-.31-.02-.43-.06-.12-.54-1.33-.76-1.81-.18-.42-.37-.36-.51-.36l-.44-.01Z"/></svg><span data-en="Chat on WhatsApp" data-ar="تحدّث معنا على واتساب">تحدّث معنا على واتساب</span></a>
       </div>
+      <ul role="list">
+        <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="5 12.5 10 17 19 8"/></svg><span data-en="A 20-minute call" data-ar="مكالمة من 20 دقيقة">مكالمة من 20 دقيقة</span></li>
+        <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="5 12.5 10 17 19 8"/></svg><span data-en="Fixed quote before we start" data-ar="سعر ثابت قبل أن نبدأ">سعر ثابت قبل أن نبدأ</span></li>
+        <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="5 12.5 10 17 19 8"/></svg><span data-en="First version by day 7" data-ar="نسخة أولى في اليوم السابع">نسخة أولى في اليوم السابع</span></li>
+      </ul>
     </div>
   </section>
 </main>
@@ -3341,7 +2800,6 @@
       <div>
         <a href="#top" class="brand"><span class="brand-logo" role="img" aria-label="kaprera"></span></a>
         <p class="foot-tag" data-en="Custom business systems built around how you work." data-ar="أنظمة أعمال مخصّصة مبنية حول طريقة عملك.">أنظمة أعمال مخصّصة مبنية حول طريقة عملك.</p>
-        <a href="https://wa.me/9613816405" target="_blank" rel="noopener" class="btn btn-white foot-wa"><svg class="wa-ic" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22h.01c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2Zm0 1.67c2.2 0 4.27.86 5.83 2.41a8.18 8.18 0 0 1 2.42 5.83c0 4.54-3.7 8.24-8.25 8.24a8.24 8.24 0 0 1-4.2-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.2 8.2 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.25-8.24Zm-4.5 4.43c-.16 0-.42.06-.64.3-.22.24-.85.83-.85 2.02s.87 2.34 1 2.5c.12.16 1.7 2.6 4.13 3.64.58.25 1.03.4 1.38.51.58.19 1.11.16 1.53.1.47-.07 1.44-.59 1.64-1.16.2-.57.2-1.05.14-1.16-.06-.1-.22-.16-.46-.28-.24-.12-1.44-.71-1.66-.79-.22-.08-.38-.12-.55.12-.16.24-.63.79-.77.95-.14.16-.28.18-.52.06-.24-.12-1.03-.38-1.96-1.21-.72-.65-1.21-1.44-1.35-1.68-.14-.24-.02-.37.1-.49.11-.11.24-.28.37-.42.12-.15.16-.25.24-.41.08-.16.04-.31-.02-.43-.06-.12-.54-1.33-.76-1.81-.18-.42-.37-.36-.51-.36l-.44-.01Z"/></svg><span data-en="Chat on WhatsApp" data-ar="تحدّث معنا على واتساب">تحدّث معنا على واتساب</span></a>
       </div>
       <div class="foot-cols">
         <div class="foot-col">
@@ -3351,7 +2809,7 @@
           <a href="#testimonials" data-en="Testimonials" data-ar="آراء العملاء">آراء العملاء</a>
           <a href="/about/" data-en="About" data-ar="من نحن">من نحن</a>
           <a href="/faq/" data-en="FAQ" data-ar="الأسئلة الشائعة">الأسئلة الشائعة</a>
-          <a href="#contact" data-en="Contact" data-ar="تواصل">تواصل</a>
+          <a href="/contact/" data-en="Contact" data-ar="تواصل">تواصل</a>
           <a href="/careers" data-en="Careers" data-ar="وظائف">وظائف</a>
         </div>
         <div class="foot-col">
@@ -3862,10 +3320,6 @@
     const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     if (heroTypingUnlocked || still) heroTitle.classList.add('is-rising');
   };
-
-  // links to the landing-page checklist open it on arrival
-  document.querySelectorAll('a[href="#landing-standards"]').forEach((a) =>
-    a.addEventListener('click', () => { document.querySelector('.lp-more').open = true; }));
 
   // ── language toggle (en / ar rtl) ──
   const langToggle = document.getElementById('langToggle');
@@ -4481,160 +3935,51 @@
     if (modal.classList.contains('open') && !modal.contains(e.target)) trapTab(modal, e);
   });
 
-  // ── contact → Netlify Forms, falling back to the mail client when no
-  //    form backend answers (e.g. local preview) ──
-  const contactForm = document.getElementById('contactForm');
-  const submitBtn = contactForm.querySelector('button[type="submit"]');
-  const submitLabel = submitBtn.querySelector('span');
-  const backBtn = document.getElementById('stepBack');
-  const steps = [...contactForm.querySelectorAll('.form-step')];
-  const stepNum = document.getElementById('stepNum');
-  const stepBar = document.getElementById('stepBar');
-  let stepIndex = 0;
-  const setSubmitLabel = (en, arText) => {
-    submitLabel.setAttribute('data-en', en);
-    submitLabel.setAttribute('data-ar', arText);
-    submitLabel.textContent = currentLang === 'ar' ? arText : en;
-  };
-  const isLastStep = () => stepIndex === steps.length - 1;
-  const showStep = (i, focus = true) => {
-    stepIndex = i;
-    steps.forEach((s, n) => { s.hidden = n !== i; });
-    stepNum.textContent = i + 1;
-    stepBar.style.width = ((i + 1) / steps.length * 100) + '%';
-    backBtn.hidden = i === 0;
-    formError.hidden = true;   // it is about the last send, not this question
-    if (isLastStep()) { setSubmitLabel('Send', 'إرسال'); renderReview(); }
-    else setSubmitLabel('Next', 'التالي');
-    if (focus) {
-      const q = steps[i].querySelector(isLastStep() ? 'input' : '.step-q');
-      q.focus({ preventScroll: true });
-    }
-  };
-  // forward goes to the next unanswered question, or straight to the last step:
-  // after a "Change" from the review, one new answer brings the visitor back
-  const nextStep = () => {
-    const n = steps.findIndex((s, k) => k > stepIndex &&
-      s.querySelector('input[type="radio"]') && !s.querySelector('input[type="radio"]:checked'));
-    return n === -1 ? steps.length - 1 : n;
-  };
-  // the last step lists the earlier answers with a "Change" beside each. An
-  // answer picked by a stray click moves the form on at once, so this is the
-  // one place a slip can be seen before it is sent
-  const REVIEW = [
-    [0, 'service',  'Project',   'المشروع'],
-    [1, 'language', 'Languages', 'اللغات'],
-    [2, 'timeline', 'Launch',    'الإطلاق'],
-    [3, 'budget',   'Budget',    'الميزانية']
-  ];
-  const renderReview = () => {
-    const last = steps[steps.length - 1];
-    let box = last.querySelector(':scope > .step-review');
-    if (!box) {
-      box = document.createElement('dl');
-      box.className = 'step-review';
-      last.querySelector('.step-q').after(box);
-    }
-    box.textContent = '';
-    REVIEW.forEach(([k, name, en, arText]) => {
-      const r = contactForm.querySelector('input[name="' + name + '"]:checked');
-      const span = r && r.parentElement.querySelector('span');
-      if (!span) return;
-      const row = document.createElement('div');
-      const dt = document.createElement('dt');
-      const dd = document.createElement('dd');
-      const edit = document.createElement('button');
-      dt.append(bi(en, arText));
-      dd.append(bi(span.getAttribute('data-en') || span.textContent, span.getAttribute('data-ar') || span.textContent));
-      edit.type = 'button';
-      edit.className = 'review-edit';
-      const what = bi(' ' + en.toLowerCase(), ' ' + arText);
-      what.className = 'sr-only';
-      edit.append(bi('Change', 'تغيير'), what);
-      edit.addEventListener('click', () => showStep(k));
-      dd.append(edit);
-      row.append(dt, dd);
-      box.append(row);
-    });
-    box.hidden = !box.children.length;
-  };
-  // say what is wrong under the field itself, in the page's language, instead
-  // of the browser's own bubble ("Please match the requested format.")
-  const fieldMsg = (el) => {
-    if (el.type === 'radio') return ['Pick one to continue.', 'اختر إجابة للمتابعة.'];
-    if (el.validity.valueMissing) {
-      if (el.name === 'name') return ['Enter your name so we know who to reply to.', 'أدخل اسمك لنعرف لمن نردّ.'];
-      if (el.name === 'email') return ['Enter your email so we can reply.', 'أدخل بريدك الإلكتروني لنتمكّن من الرد.'];
-      return ['This field is required.', 'هذا الحقل مطلوب.'];
-    }
-    if (el.type === 'email') return ['Check the email address, e.g. you@company.com.', 'تحقّق من البريد الإلكتروني، مثل you@company.com.'];
-    if (el.type === 'tel') return ['Use 6 to 20 digits, spaces or dashes, e.g. 03 123 456.', 'استخدم من 6 إلى 20 رقمًا أو مسافة أو شرطة، مثل 03 123 456.'];
-    return ['Check this field.', 'تحقّق من هذا الحقل.'];
-  };
-  const setErr = (el, on) => {
-    const host = el.type === 'radio' ? el.closest('.form-step') : el.closest('.field');
-    if (!host) return;
-    let p = host.querySelector(':scope > .field-err');
-    if (!p) {
-      p = document.createElement('p');
-      p.className = 'field-err';
-      p.id = 'err-' + el.name;
-      p.hidden = true;
-      host.appendChild(p);
-    }
-    const group = el.type === 'radio' ? [...contactForm.querySelectorAll('input[name="' + el.name + '"]')] : [el];
-    if (on) {
-      const [en, arText] = fieldMsg(el);
-      p.setAttribute('data-en', en);
-      p.setAttribute('data-ar', arText);
-      p.textContent = currentLang === 'ar' ? arText : en;
-      p.hidden = false;
-      group.forEach(g => { g.setAttribute('aria-invalid', 'true'); g.setAttribute('aria-describedby', p.id); });
-    } else {
-      p.hidden = true;
-      group.forEach(g => { g.removeAttribute('aria-invalid'); g.removeAttribute('aria-describedby'); });
-    }
-  };
-  const checkField = (el) => { refine(el); const ok = el.checkValidity(); setErr(el, !ok); return ok; };
-  const stepValid = () => {
-    const seen = new Set();
-    let first = null;
-    steps[stepIndex].querySelectorAll('input, select').forEach(el => {
-      if (el.type === 'radio') { if (seen.has(el.name)) return; seen.add(el.name); }
-      if (!checkField(el) && !first) first = el;
-    });
-    if (first) { first.focus(); return false; }
-    return true;
-  };
-  // check a field as the visitor leaves it (only once they've typed something,
-  // so tabbing past doesn't nag), and clear the message the moment it's fixed
-  contactForm.addEventListener('focusout', (e) => {
-    if (e.target.matches('.field input') && e.target.value.trim()) checkField(e.target);
-  });
-  contactForm.addEventListener('input', (e) => {
-    shapeEmail(e.target);
-    if (e.target.getAttribute('aria-invalid') === 'true' && e.target.checkValidity()) setErr(e.target, false);
-  });
+  // ── the real system in the hero: a still everywhere, the demo on wide screens ──
+  (function heroDemo() {
+    const fig = document.getElementById('heroDemo');
+    const btn = document.getElementById('heroDemoToggle');
+    const saver = navigator.connection && navigator.connection.saveData;
+    if (saver || !('IntersectionObserver' in window) ||
+        !window.matchMedia('(min-width: 861px) and (prefers-reduced-motion: no-preference)').matches) return;
+    const label = btn.querySelector('span');
+    let video = null, userPaused = false;
+    const sync = () => {
+      label.setAttribute('data-en', video.paused ? 'Play demo' : 'Pause demo');
+      label.setAttribute('data-ar', video.paused ? 'تشغيل العرض' : 'إيقاف العرض');
+      label.textContent = label.getAttribute(currentLang === 'ar' ? 'data-ar' : 'data-en');
+    };
+    const play = () => { const p = video.play(); if (p) p.catch(() => {}); };
+    const load = () => {
+      video = document.createElement('video');
+      video.muted = true; video.loop = true; video.playsInline = true;
+      video.setAttribute('aria-hidden', 'true');
+      [['webm', 'video/webm'], ['mp4', 'video/mp4']].forEach(([ext, type]) => {
+        const src = document.createElement('source');
+        src.src = '/cases/takkoush/demo.' + ext; src.type = type;
+        video.append(src);
+      });
+      // the still stays up until there is a moving picture to replace it
+      video.addEventListener('playing', () => { btn.hidden = false; sync(); });
+      // the recording fades to white where it loops: show the still over that part
+      video.addEventListener('timeupdate', () => {
+        video.classList.toggle('is-on', video.currentTime > 0.8 && video.currentTime < video.duration - 0.9);
+      });
+      video.addEventListener('pause', sync);
+      fig.querySelector('.win-screen').append(video);
+    };
+    btn.addEventListener('click', () => { userPaused = !video.paused; if (userPaused) video.pause(); else play(); });
+    new IntersectionObserver(([e]) => {
+      if (e.isIntersecting && !userPaused) { if (!video) load(); play(); }
+      else if (!e.isIntersecting && video) video.pause();
+    }, { threshold: 0.25 }).observe(fig);
+  })();
 
-  // ── error prevention: stop the mistakes that cost a reply before they need
-  //    an error message ──
-  // an email needs a real domain: "you@company" passes the browser's own check
-  // but can never be answered
-  const EMAIL_RE = /^[^\s@]+@[^\s@.]+(\.[^\s@.]+)*\.[a-z]{2,}$/i;
-  const shapeEmail = (el) => {
-    if (el.type === 'email') el.setCustomValidity(!el.value || EMAIL_RE.test(el.value.trim()) ? '' : 'domain');
-  };
-  // trim before checking, so an answer of only spaces counts as empty
-  const refine = (el) => {
-    if (el.type === 'text' || el.type === 'email' || el.type === 'tel') {
-      const v = el.value.trim();
-      if (v !== el.value) el.value = v;
-    }
-    // "+961 3 123 456" sent with Enter never blurs the field, so mend it here
-    // too, before the digits-only pattern rejects the "+"
-    if (el.type === 'tel') phoneCode(el);
-    shapeEmail(el);
-  };
+  // the project form moved to its own page; old links to it still arrive
+  if (location.hash === '#contact') location.replace('/contact/');
+  if (location.hash === '#landing-standards') location.replace('/landing-pages/');
+
+  // ── form helpers ──
   const bi = (en, arText) => {
     const s = document.createElement('span');
     s.setAttribute('data-en', en);
@@ -4642,295 +3987,8 @@
     s.textContent = currentLang === 'ar' ? arText : en;
     return s;
   };
-  // a quiet hint under a field: a suggestion, never a blocker
-  const hintFor = (el) => {
-    const host = el.closest('.field');
-    let h = host.querySelector(':scope > .field-hint');
-    if (!h) {
-      h = document.createElement('p');
-      h.className = 'field-hint';
-      h.setAttribute('aria-live', 'polite');
-      h.hidden = true;
-      host.insertBefore(h, host.querySelector(':scope > .field-err'));
-    }
-    return h;
-  };
-  const clearHint = (el) => {
-    const h = el.closest('.field') && el.closest('.field').querySelector(':scope > .field-hint');
-    if (h) { h.textContent = ''; h.hidden = true; }
-  };
-
-  // "gmail.con", "hotmial.com": offer the likely address, one tap to accept
-  const MAIL_DOMAINS = ['gmail.com', 'hotmail.com', 'outlook.com', 'yahoo.com', 'icloud.com', 'protonmail.com'];
-  // real providers that sit one letter away from the list above: never "correct" these
-  const REAL_DOMAINS = ['mail.com', 'email.com', 'ymail.com', 'gmx.com', 'live.com', 'me.com', 'mac.com', 'msn.com', 'aol.com', 'proton.me', 'pm.me', 'zoho.com', 'yandex.com', 'hotmail.fr', 'yahoo.fr', 'outlook.fr'];
-  const TLD_FIX = { con: 'com', cmo: 'com', comm: 'com', ocm: 'com', vom: 'com', xom: 'com', cpm: 'com', coom: 'com', nte: 'net', nett: 'net', ogr: 'org', orgg: 'org' };
-  const editDist = (a, b) => {
-    const d = Array.from({ length: a.length + 1 }, (_, i) => [i]);
-    for (let j = 1; j <= b.length; j++) d[0][j] = j;
-    for (let i = 1; i <= a.length; i++) for (let j = 1; j <= b.length; j++) {
-      d[i][j] = Math.min(d[i - 1][j] + 1, d[i][j - 1] + 1, d[i - 1][j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
-      // two swapped letters ("gmial") are one slip, not two
-      if (i > 1 && j > 1 && a[i - 1] === b[j - 2] && a[i - 2] === b[j - 1]) d[i][j] = Math.min(d[i][j], d[i - 2][j - 2] + 1);
-    }
-    return d[a.length][b.length];
-  };
-  const suggestEmail = (v) => {
-    const at = v.lastIndexOf('@');
-    if (at < 1) return null;
-    const user = v.slice(0, at), typed = v.slice(at + 1).toLowerCase();
-    if (REAL_DOMAINS.includes(typed)) return null;
-    // mend the ending first ("x.con" → "x.com"), then look for a near-miss provider
-    const dot = typed.lastIndexOf('.');
-    const tld = dot > 0 ? TLD_FIX[typed.slice(dot + 1)] : null;
-    const dom = tld ? typed.slice(0, dot + 1) + tld : typed;
-    let best = null, bestD = 3;
-    MAIL_DOMAINS.forEach(c => { const dd = editDist(dom, c); if (dd < bestD) { bestD = dd; best = c; } });
-    const fixed = best || dom;
-    return fixed !== typed ? user + '@' + fixed : null;
-  };
-  const emailHint = (el, atSend) => {
-    const s = suggestEmail(el.value.trim());
-    if (!s) { clearHint(el); return false; }
-    const h = hintFor(el);
-    h.textContent = '';
-    const fix = document.createElement('button');
-    fix.type = 'button';
-    fix.className = 'hint-fix';
-    fix.dir = 'ltr';
-    fix.textContent = s;
-    fix.addEventListener('click', () => { el.value = s; clearHint(el); checkField(el); el.focus(); });
-    h.append(bi('Did you mean ', 'هل تقصد '), fix, bi('?', '؟'));
-    if (atSend) h.append(bi(' If yours is right, press Send again.', ' إذا كان بريدك صحيحًا، اضغط إرسال مرة أخرى.'));
-    h.hidden = false;
-    return true;
-  };
-  // the suggestion above appears on blur, but clicking Send blurs and sends in
-  // one move, so a likely typo would go out unseen. Hold the first Send for a
-  // suspect address; a second Send with the same address goes through
-  let emailAsked = '';
-  const emailNeedsLook = (el) => {
-    const v = el.value.trim();
-    if (!v || v === emailAsked || !suggestEmail(v)) return false;
-    emailAsked = v;
-    emailHint(el, true);
-    el.focus();
-    return true;
-  };
-
-  // the website box: an email pasted in, or words with no address, are slips
-  // worth a word; it stays optional, so this only hints and never blocks
-  const websiteHint = (el) => {
-    const v = el.value.trim();
-    clearHint(el);
-    if (!v || /^@/.test(v)) return;           // an "@handle" is a fair answer
-    let en = '', arText = '';
-    if (EMAIL_RE.test(v)) {
-      en = 'That looks like an email address. This box is for your website, e.g. yoursite.com.';
-      arText = 'يبدو هذا عنوان بريد إلكتروني. هذا الحقل لموقعك، مثل yoursite.com.';
-    } else if (/\s/.test(v) || !/\.[a-z]{2,}(?:[/:?#]|$)/i.test(v.replace(/^https?:\/\//i, ''))) {
-      en = 'Check the address, e.g. yoursite.com, or leave it blank.';
-      arText = 'تحقّق من العنوان، مثل yoursite.com، أو اتركه فارغًا.';
-    }
-    if (!en) return;
-    const h = hintFor(el);
-    h.append(bi(en, arText));
-    h.hidden = false;
-  };
-
-  // "+961 3 123 456" typed into the number: move the code into the code box,
-  // so it doesn't end up in the number twice
-  const codeSel = contactForm.querySelector('select[name="phone-code"]');
-  const phoneCode = (el) => {
-    if (!codeSel) return;
-    const m = el.value.trim().match(/^(?:\+|00)\s*(\d[\d\s\-()]*)$/);
-    if (!m) return;
-    const digits = m[1].replace(/\D/g, '');
-    const code = [...new Set([...codeSel.options].map(o => o.value))]
-      .filter(c => digits.startsWith(c.slice(1)))
-      .sort((a, b) => b.length - a.length)[0];
-    if (!code) return;
-    const opt = [...codeSel.options].find(o => o.value === code && (code !== '+1' || /^US/.test(o.text))) ||
-                [...codeSel.options].find(o => o.value === code);
-    opt.selected = true;
-    el.value = digits.slice(code.length - 1);
-    const h = hintFor(el);
-    h.textContent = '';
-    h.append(bi('Moved ' + code + ' to the country code.', 'نقلنا ' + code + ' إلى رمز البلد.'));
-    h.hidden = false;
-  };
-  contactForm.addEventListener('focusout', (e) => {
-    if (e.target.type === 'email') emailHint(e.target);
-    if (e.target.type === 'tel') phoneCode(e.target);
-    if (e.target.name === 'website') websiteHint(e.target);
-  });
-  contactForm.addEventListener('input', (e) => {
-    if (e.target.type === 'email' || e.target.type === 'tel' || e.target.name === 'website') clearHint(e.target);
-  });
-
-  // Enter in a field of the last step goes to the next empty required field
-  // rather than trying to send and flashing errors at fields not reached yet;
-  // once those are filled, Enter sends as usual
-  contactForm.addEventListener('keydown', (e) => {
-    if (e.key !== 'Enter' || !isLastStep() || !e.target.matches('.field input')) return;
-    const need = [...steps[stepIndex].querySelectorAll('.field input[required]')].find(i => i !== e.target && !i.value.trim());
-    if (need) { e.preventDefault(); need.focus(); }
-  });
-
-  // keep the answers through a reload or a trip to another page (this tab only,
-  // cleared once the enquiry is sent)
-  const DRAFT = 'kaprera-enquiry-draft';
-  const saveDraft = () => {
-    try {
-      const d = {};
-      new FormData(contactForm).forEach((v, k) => { if (k !== 'form-name' && k !== 'bot-field') d[k] = v; });
-      sessionStorage.setItem(DRAFT, JSON.stringify(d));
-    } catch (err) {}
-  };
-  const clearDraft = () => { try { sessionStorage.removeItem(DRAFT); } catch (err) {} };
-  contactForm.addEventListener('input', saveDraft);
-  contactForm.addEventListener('change', saveDraft);
-  backBtn.addEventListener('click', () => showStep(stepIndex - 1));
-  // a pointer click on an answer moves straight on; keyboard users confirm
-  // with Enter or the Next button so arrow keys can still move between answers
-  contactForm.addEventListener('click', (e) => {
-    const opt = e.target.closest('.step-opt input');
-    if (!opt || e.detail === 0) return;
-    setTimeout(() => { if (steps[stepIndex].contains(opt)) showStep(nextStep()); }, 180);
-  });
-  // each answer as it reads inside the enquiry email
-  const emailPhrases = {
-    service: {
-      'custom-system': 'a custom system to replace our spreadsheets and WhatsApp orders',
-      'website': 'a new website or landing page',
-      'ecommerce': 'an online store on Shopify'
-    },
-    timeline: {
-      'asap': "We'd like to launch as soon as possible",
-      '1-3-months': "We're aiming to launch in the next one to three months",
-      '3-plus-months': "We're planning to launch in three months or more",
-      'exploring': "We're still exploring, so the timing is open"
-    },
-    language: {
-      'en': 'in English',
-      'ar': 'in Arabic',
-      'both': 'in both English and Arabic'
-    },
-    budget: {
-      'under-2k': 'our budget is under $2,000',
-      '2k-5k': 'our budget is between $2,000 and $5,000',
-      '5k-15k': 'our budget is between $5,000 and $15,000',
-      '15k-plus': 'our budget is $15,000 or more',
-      'unsure': "we haven't settled on a budget yet"
-    }
-  };
-  const phrase = (f, name) => emailPhrases[name][f.elements[name].value] || '';
-  // the same enquiry as an email, for the manual fallback when the POST fails
-  const mailtoHref = (f) => {
-    const els = f.elements;
-    const name = els.name.value.trim();
-    const email = els.email.value.trim();
-    const tel = els.phone.value.trim();
-    const reach = tel
-      ? "You can reach me on " + els['phone-code'].value + ' ' + tel + " or at " + email + "."
-      : "You can reach me at " + email + ".";
-    const business = els.business.value.trim();
-    const city = els.city.value.trim();
-    const site = els.website.value.trim();
-    const context = (business ? " from " + business : "") + (city ? ", based in " + city : "");
-    const siteLine = site
-      ? "Our website at the moment is " + site + ". "
-      : "We don't have a website yet. ";
-    const visitLine = els.physical && els.physical.checked
-      ? "We have a physical location customers can visit. "
-      : "";
-    const body = "Hi kaprera,\n\n" +
-      "My name is " + name + context + ", and I'd like to work with you on " +
-      phrase(f, 'service') + " " + phrase(f, 'language') + ". " +
-      phrase(f, 'timeline') + ", and " + phrase(f, 'budget') + ".\n\n" +
-      siteLine + visitLine + "\n\n" +
-      reach + " I look forward to hearing from you.\n\n" +
-      "Best regards,\n" + name;
-    return "mailto:info@kaprera.com?subject=New%20project%20enquiry%20from%20" +
-      encodeURIComponent(name) + "&body=" + encodeURIComponent(body);
-  };
-
-  const formError = document.getElementById('formError');
-  const formErrorMail = document.getElementById('formErrorMail');
-  const formRetry = document.getElementById('formRetry');
-  const formSent = document.getElementById('formSent');
-  const formAgain = document.getElementById('formAgain');
-  const formStatus = document.getElementById('formStatus');
-  const say = (en, arText) => {
-    if (formStatus) formStatus.textContent = currentLang === 'ar' ? arText : en;
-  };
-
-  // what the visitor told us, echoed back so the confirmation is a receipt
-  const recapRows = (f) => {
-    const L = currentLang === 'ar' ? 'ar' : 'en';
-    const labels = {
-      service:  { en: 'Project',   ar: 'المشروع' },
-      language: { en: 'Languages', ar: 'اللغات' },
-      timeline: { en: 'Timeline',  ar: 'الجدول الزمني' },
-      budget:   { en: 'Budget',    ar: 'الميزانية' },
-      business: { en: 'Business',  ar: 'الشركة' },
-      city:     { en: 'Based in',  ar: 'المقر' },
-      website:  { en: 'Website',   ar: 'الموقع' },
-      contact:  { en: 'Reply to',  ar: 'الرد إلى' }
-    };
-    const chosen = (name) => {
-      const el = f.elements[name];
-      const opt = el && [...f.querySelectorAll('input[name="' + name + '"]')]
-        .find(r => r.checked);
-      const span = opt && opt.parentElement.querySelector('span');
-      return span ? span.getAttribute(L === 'ar' ? 'data-ar' : 'data-en') || span.textContent : '';
-    };
-    const tel = f.elements.phone.value.trim();
-    return [
-      [labels.service[L],  chosen('service')],
-      [labels.language[L], chosen('language')],
-      [labels.timeline[L], chosen('timeline')],
-      [labels.budget[L],   chosen('budget')],
-      [labels.business[L], f.elements.business.value.trim()],
-      [labels.city[L],     f.elements.city.value.trim()],
-      [labels.website[L],  f.elements.website.value.trim()],
-      [labels.contact[L],  f.elements.email.value.trim() +
-        (tel ? ' · ' + f.elements['phone-code'].value + ' ' + tel : '')]
-    ];
-  };
-
-  const showSent = (f) => {
-    const recap = document.getElementById('formSentRecap');
-    if (recap) {
-      recap.textContent = '';
-      recapRows(f).filter(r => r[1]).forEach(([k, v]) => {
-        const row = document.createElement('div');
-        const dt = document.createElement('dt');
-        const dd = document.createElement('dd');
-        dt.textContent = k; dd.textContent = v;      // textContent: never inject user input
-        row.append(dt, dd);
-        recap.appendChild(row);
-      });
-    }
-    clearDraft();
-    contactForm.hidden = true;
-    formSent.hidden = false;
-    formSent.classList.add('in');   // .reveal starts transparent; it never scrolled into view while hidden
-    say('Your enquiry has been sent. We reply within one business day.',
-        'تم إرسال طلبك. نردّ خلال يوم عمل واحد.');
-    // land the reader on the confirmation rather than leaving it below the fold
-    formSent.setAttribute('tabindex', '-1');
-    requestAnimationFrame(() => formSent.focus({ preventScroll: false }));
-  };
-
-  // while an enquiry is on its way the answers are locked, so what is on screen
-  // is what was sent
-  const setBusy = (on) => {
-    submitBtn.disabled = on;
-    backBtn.disabled = on;
-    steps.forEach((s) => { s.disabled = on; });
-  };
-
+  // "03 123 456" is dialled +961 3 123 456 from abroad; Italy (+39) keeps its 0
+  const fullPhone = (code, n) => code + ' ' + (code === '+39' ? n : n.replace(/^0+[\s-]*/, ''));
   // give up waiting after this long, so a stalled connection still gets a way out
   const SEND_LIMIT = 15000;
   const ERR_FAILED = ["We couldn't reach our server, so nothing has been sent yet.", 'تعذّر الوصول إلى الخادم، ولم يُرسل شيء بعد.'];
@@ -4943,113 +4001,6 @@
     p.textContent = currentLang === 'ar' ? arText : en;
   };
 
-  const showError = (f, timedOut) => {
-    setErrorMsg(formError, timedOut ? ERR_TIMEOUT : ERR_FAILED);
-    formErrorMail.href = mailtoHref(f);
-    formError.hidden = false;
-    // below the button, so often off-screen: bring it into view
-    formError.tabIndex = -1;
-    formError.focus({ preventScroll: true });
-    formError.scrollIntoView({ block: 'center', behavior: 'smooth' });
-    setSubmitLabel('Send', 'إرسال');
-    setBusy(false);
-    if (timedOut) say(...ERR_TIMEOUT);
-    else say("We couldn't send that — nothing has been submitted yet.",
-        'تعذّر الإرسال — لم يُرسل شيء بعد.');
-  };
-
-  // what the enquiry email says: plain English in a fixed order, whatever language
-  // the visitor used, with unanswered questions left out. Names match /forms.html
-  // "03 123 456" is dialled +961 3 123 456 from abroad; Italy (+39) keeps its 0
-  const fullPhone = (code, n) => code + ' ' + (code === '+39' ? n : n.replace(/^0+[\s-]*/, ''));
-  const emailFields = (f) => {
-    const val = (n) => f.elements[n].value.trim();
-    const pick = (n) => {
-      const r = f.querySelector('input[name="' + n + '"]:checked');
-      const t = r ? r.parentElement.querySelector('span').getAttribute('data-en') : '';
-      return t.replace(/ \(replace.*\)$/, '').replace(/^An? (.)/, (m, c) => c.toUpperCase());
-    };
-    const project = pick('service'), budget = pick('budget');
-    const out = {
-      'form-name': 'contact',
-      'bot-field': f.elements['bot-field'].value,
-      subject: ['New project: ' + (val('business') || val('name')), project, budget].filter(Boolean).join(' | '),
-      name: val('name'),
-      email: val('email'),
-      phone: val('phone') && fullPhone(val('phone-code'), val('phone')),
-      project: project,
-      budget: budget,
-      launch: pick('timeline'),
-      languages: pick('language'),
-      business: val('business'),
-      city: val('city'),
-      website: val('website'),
-      'physical-location': f.elements.physical.checked ? 'Yes' : ''
-    };
-    Object.keys(out).forEach((k) => { if (!out[k] && k !== 'bot-field') delete out[k]; });
-    return out;
-  };
-
-  const postForm = (f) => {
-    formError.hidden = true;
-    setBusy(true);
-    setSubmitLabel('Sending…', 'جارٍ الإرسال…');
-    say('Sending your enquiry…', 'جارٍ إرسال طلبك…');
-    const stop = new AbortController();
-    const timer = setTimeout(() => stop.abort(), SEND_LIMIT);
-    return fetch('/', {
-      method: 'POST',
-      signal: stop.signal,
-      headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
-      body: new URLSearchParams(emailFields(f)).toString()
-    }).then((res) => {
-      if (!res.ok) throw new Error('form endpoint unavailable');
-      showSent(f);
-    }).catch(() => showError(f, stop.signal.aborted)).finally(() => clearTimeout(timer));
-  };
-
-  if (formRetry) formRetry.addEventListener('click', () => postForm(contactForm));
-  if (formAgain) formAgain.addEventListener('click', () => {
-    contactForm.reset();
-    clearDraft();
-    formSent.hidden = true;
-    contactForm.hidden = false;
-    formError.hidden = true;
-    setBusy(false);
-    say('', '');
-    showStep(0);
-  });
-
-  // pick up a draft from earlier in this tab, at the first unanswered question
-  (function restoreDraft() {
-    let d = null;
-    try { d = JSON.parse(sessionStorage.getItem(DRAFT) || 'null'); } catch (err) {}
-    if (!d || typeof d !== 'object') return;
-    Object.keys(d).forEach((k) => {
-      contactForm.querySelectorAll('[name="' + k.replace(/"/g, '') + '"]').forEach((el) => {
-        if (el.type === 'radio' || el.type === 'checkbox') {
-          if (el.value === d[k]) { el.checked = true; el.dispatchEvent(new Event('change', { bubbles: true })); }
-        } else {
-          el.value = d[k];
-        }
-      });
-    });
-    const open = steps.findIndex(s => s.querySelector('input[type="radio"]') && !s.querySelector('input[type="radio"]:checked'));
-    showStep(open === -1 ? steps.length - 1 : open, false);
-  })();
-
-  contactForm.addEventListener('submit', (e) => {
-    e.preventDefault();
-    const f = e.target;
-    if (!stepValid()) return;
-    if (!isLastStep()) { showStep(nextStep()); return; }
-    if (emailNeedsLook(f.elements.email)) {
-      say('Check your email address, then press Send again.', 'تحقّق من بريدك الإلكتروني، ثم اضغط إرسال مرة أخرى.');
-      return;
-    }
-    postForm(f);
-  });
-
   // ── the short form in the hero: same Netlify Forms route as the full one,
   //    with WhatsApp as the way through when no backend answers ──
   (function quickReview() {
@@ -5060,8 +4011,6 @@
     const sent = document.getElementById('qSent');
     const { name, phone, 'runs-on-excel': excel } = form.elements;
     const code = form.elements['phone-code'];
-    // one list of country codes on the page: the full form's
-    code.innerHTML = codeSel.innerHTML;
 
     const MSG = {
       name: ['Enter your name so we know who to reply to.', 'أدخل اسمك لنعرف لمن نردّ.'],
