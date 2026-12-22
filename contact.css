@@ -81,7 +81,7 @@ html[lang="ar"] #contact form label { font-family: 'Cairo', system-ui, sans-seri
 }
 #contact .step-count { unicode-bidi: isolate; direction: ltr; }
 #contact .step-bar { flex: 1; height: 4px; border-radius: 4px; background: var(--hair); overflow: hidden; }
-#contact .step-bar span { display: block; height: 100%; width: 25%; background: var(--blue); border-radius: inherit; transition: width .35s cubic-bezier(.22,1,.36,1); }
+#contact .step-bar span { display: block; height: 100%; width: 20%; background: var(--blue); border-radius: inherit; transition: width .35s cubic-bezier(.22,1,.36,1); }
 /* screen-reader-only text: used for the step count and the submit status */
 #contact .sr-only {
   position: absolute; width: 1px; height: 1px;
@@ -293,3 +293,17 @@ form input:focus, form select:focus, form textarea:focus,
 @media (max-width: 860px) {
   #contact .contact-item a.v { padding: 10px 0; }
 }
+
+/* one answer per row: same width, same height, a mark that shows what is picked */
+#contact .step-options { grid-template-columns: 1fr; gap: 8px; margin-bottom: 24px; }
+#contact .step-opt span { min-height: 56px; padding: 12px 16px; gap: 12px; }
+#contact .step-opt span::before {
+  content: ""; flex: none; box-sizing: border-box; width: 20px; height: 20px;
+  border: 1.5px solid #7d8b95; border-radius: 50%; background: var(--c-card);
+  transition: border-color .2s, border-width .2s;
+}
+#contact .step-opt:hover span::before { border-color: var(--blue); }
+#contact .step-opt input:checked + span { color: var(--ink); background: #e6f4fa; }
+#contact .step-opt input:checked + span::before { border: 6px solid var(--blue); background: #fff; }
+#contact .step-progress { font-family: inherit; font-variant-numeric: tabular-nums; }
+html[data-theme="dark"] #contact .step-opt input:checked + span { background: #12304a; }
