@@ -91,14 +91,6 @@
   .btn-ghost { background: transparent; color: var(--ink); border-color: var(--hair); }
   .btn-ghost:hover { border-color: var(--blue); color: var(--blue-text); box-shadow: 0 10px 22px -10px rgba(0,0,0,0.18); }
 
-  .btn-shine { position: relative; overflow: hidden; }
-  .btn-shine::after {
-    content: ""; position: absolute; top: 0; left: -75%;
-    width: 50%; height: 100%; pointer-events: none;
-    background: linear-gradient(120deg, transparent, rgba(255,255,255,0.35), transparent);
-    transform: skewX(-20deg); transition: left .6s var(--ease);
-  }
-  .btn-shine:hover::after { left: 125%; }
 
   /* segmented theme / language switches: both options always visible,
      the active one highlighted; state driven by the html attributes */
@@ -195,7 +187,7 @@
   .back-link svg { transition: transform .3s var(--ease); }
   .back-link:hover { color: var(--blue-text); }
   .back-link:hover svg { transform: translateX(-3px); }
-  @media (max-width: 600px) { .back-link span { display: none; } }
+  @media (max-width: 600px) { .back-link { display: none; } }
 
   /* ── 404 hero ── */
   main.nf {
@@ -203,49 +195,16 @@
     min-height: 100svh;
     display: flex; align-items: center;
     overflow: hidden;
-    padding-top: 78px;
-    background:
-      radial-gradient(900px 520px at 12% -20%, rgba(0,140,193,0.05), transparent 60%),
-      radial-gradient(700px 480px at 100% 0%, rgba(70,196,236,0.045), transparent 56%),
-      var(--bg-soft);
   }
-  .nf-ghost {
-    position: absolute;
-    bottom: -6%;
-    inset-inline-end: clamp(-30px, 2vw, 80px);
-    font-family: 'JetBrains Mono', monospace;
-    font-size: clamp(180px, 30vw, 420px);
-    font-weight: 500;
-    line-height: 1;
-    color: rgba(0,140,193,0.08);
-    pointer-events: none;
-    user-select: none;
-  }
-  .nf-inner { position: relative; z-index: 1; padding: 80px 0; }
-  .eyebrow {
-    display: inline-flex; align-items: center; gap: 9px;
-    font-family: 'JetBrains Mono', monospace; font-size: 13px;
-    letter-spacing: 0.04em; color: var(--muted); margin-bottom: 18px;
-
-  }
-  .eyebrow .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--blue); display: inline-block; }
-  .nf h1 {
-    max-width: 16ch;
-    font-size: clamp(38px, 7vw, 72px);
-    font-weight: 900;
-    letter-spacing: -0.03em;
-    line-height: 1.04;
-
-    margin-bottom: 18px;
-  }
-  .nf-lead { color: var(--muted); font-size: 18px; max-width: 52ch; margin-bottom: 36px; }
+  .nf-inner { padding-block: 80px; }
+  .nf h1 { max-width: 16ch; font-size: clamp(38px, 7vw, 76px); }
+  .nf-lead { font-size: 18px; max-width: 52ch; margin-bottom: 36px; }
   .nf-actions { display: flex; flex-wrap: wrap; gap: 14px; }
 
   @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after { transition: none !important; animation: none !important; }
     html { scroll-behavior: auto; }
     .btn:hover, .btn:hover svg { transform: none; }
-    .btn-shine::after { display: none; }
   }
 </style>
 <script>
@@ -259,8 +218,10 @@
     document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
   })();
 </script>
-<link rel="stylesheet" href="/motion.css?v=7" />
-<script src="/motion.js?v=6" defer></script>
+<link rel="stylesheet" href="/motion.css?v=9" />
+<script src="/motion.js?v=9" defer></script>
+<link rel="preload" as="font" type="font/woff2" href="/fonts/montserrat-latin.woff2" crossorigin />
+<link rel="stylesheet" href="/brand.css?v=1" />
 </head>
 <body>
 
@@ -288,14 +249,12 @@
 </header>
 
 <!-- ───────────── 404 HERO ───────────── -->
-<main class="nf">
-  <span class="nf-ghost keep-mono" aria-hidden="true">404</span>
+<main class="nf band" data-m-still>
   <div class="wrap nf-inner">
-    <span class="eyebrow"><span class="dot"></span> <span><span class="keep-mono">404</span> <span data-en="/ Page not found" data-ar="/ الصفحة غير موجودة">/ Page not found</span></span></span>
-    <h1 data-en="This page doesn't exist." data-ar="هذه الصفحة غير موجودة.">This page doesn't exist.</h1>
+    <h1><span data-en="This page" data-ar="هذه الصفحة">This page</span> <em data-en="doesn't exist" data-ar="غير موجودة">doesn't exist</em></h1>
     <p class="nf-lead" data-en="The page you're looking for was moved, renamed, or never existed. The links below still work." data-ar="الصفحة التي تبحث عنها نُقلت أو أعيدت تسميتها أو لم تكن موجودة أصلًا. الروابط أدناه لا تزال تعمل.">The page you're looking for was moved, renamed, or never existed. The links below still work.</p>
     <div class="nf-actions">
-      <a href="/" class="btn btn-primary btn-shine"><span data-en="Back to home" data-ar="العودة إلى الرئيسية">Back to home</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a>
+      <a href="/" class="btn btn-primary"><span data-en="Back to home" data-ar="العودة إلى الرئيسية">Back to home</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a>
       <a href="/contact/" class="btn btn-ghost" data-en="Contact us" data-ar="تواصل معنا">Contact us</a>
     </div>
   </div>

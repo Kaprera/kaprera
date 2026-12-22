@@ -328,17 +328,6 @@
   contactForm.addEventListener('input', saveDraft);
   contactForm.addEventListener('change', saveDraft);
   backBtn.addEventListener('click', () => showStep(stepIndex - 1));
-  // the languages question reads differently when the job is search, not a build
-  const langQ = contactForm.querySelector('[data-step="2"] .step-q');
-  contactForm.addEventListener('change', (e) => {
-    if (e.target.name !== 'service' || !langQ) return;
-    const [en, arText] = e.target.value === 'seo'
-      ? ['Which languages do your customers search in?', 'بأي لغة يبحث عملاؤك؟']
-      : ['Which languages should it speak?', 'بأي لغة يجب أن يتحدث؟'];
-    langQ.setAttribute('data-en', en);
-    langQ.setAttribute('data-ar', arText);
-    langQ.textContent = lang() === 'ar' ? arText : en;
-  });
   // a pointer click on an answer moves straight on; keyboard users confirm
   // with Enter or the Next button so arrow keys can still move between answers
   contactForm.addEventListener('click', (e) => {
@@ -350,9 +339,8 @@
   const emailPhrases = {
     service: {
       'custom-system': 'a custom system to replace our spreadsheets and WhatsApp orders',
-      'website': 'a new website',
-      'ecommerce': 'an online store on Shopify',
-      'seo': 'SEO and growing our traffic'
+      'website': 'a new website or landing page',
+      'ecommerce': 'an online store on Shopify'
     },
     timeline: {
       'asap': "We'd like to launch as soon as possible",

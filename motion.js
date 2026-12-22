@@ -114,6 +114,47 @@
   /* links inside running copy get a drawn underline */
   $$('.legal .inner p a, .blk p a, .faq-a a').forEach(function (a) { a.classList.add('m-link'); });
 
+  /* ── in-page links glide ── the browser's own smooth scroll rushes long
+     distances and stops dead when focus moves, so this one takes its time
+     with the distance, follows the target if the page shifts, and lets go
+     the moment the visitor scrolls. */
+  var glideId = 0;
+  var glide = function (el, center, done) {
+    var id = ++glideId, from = window.scrollY, t0 = null;
+    var goal = function () {
+      var r = el.getBoundingClientRect(), vh = window.innerHeight;
+      var y = r.top + window.scrollY - (center && r.height < vh - 104 ? (vh - r.height) / 2 : 104);
+      return clamp(y, 0, root.scrollHeight - vh);
+    };
+    var dur = clamp(500 + Math.abs(goal() - from) * 0.16, 600, 1600);
+    var stop = function () { if (id === glideId) glideId++; };
+    var EV = ['wheel', 'touchstart', 'keydown', 'pointerdown'];
+    EV.forEach(function (n) { window.addEventListener(n, stop, { passive: true }); });
+    var end = function () { EV.forEach(function (n) { window.removeEventListener(n, stop); }); };
+    requestAnimationFrame(function step(t) {
+      if (id !== glideId) { end(); return; }
+      if (t0 === null) t0 = t;
+      var p = Math.min((t - t0) / dur, 1);
+      var e = p < .5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2;
+      window.scrollTo({ top: from + (goal() - from) * e, behavior: 'instant' });
+      if (p < 1) requestAnimationFrame(step); else { end(); if (done) done(); }
+    });
+  };
+  window.kapreraGlide = glide;
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a[href^="#"]');
+    if (!a || e.defaultPrevented || e.metaKey || e.ctrlKey || e.shiftKey || e.button) return;
+    var h = a.getAttribute('href'), el = h.length > 1 && document.getElementById(h.slice(1));
+    if (!el || h === '#review') return;
+    e.preventDefault();
+    if (location.hash !== h) history.pushState(null, '', h);
+    glide(el, false, function () {
+      if (!el.hasAttribute('tabindex')) el.setAttribute('tabindex', '-1');
+      el.style.outline = 'none';
+      el.focus({ preventScroll: true });
+    });
+  });
+
   /* ── reveals ── */
   var settle = function (el, ms) {
     setTimeout(function () {
@@ -282,7 +323,8 @@
   }, { passive: true });
 
   /* ── pointer effects: mouse and trackpad only ── */
-  if (!finePointer) return;
+  /* a page can opt out of the leaning buttons and tilting cards */
+  if (!finePointer || document.querySelector('[data-m-still]')) return;
 
   var track = function (el, set, k) {
     el.addEventListener('pointermove', function (e) {

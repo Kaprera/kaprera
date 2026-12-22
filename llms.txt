@@ -1,6 +1,6 @@
 # kaprera
 
-> kaprera is a custom software company in Beirut, Lebanon. It builds business systems that replace Excel sheets, WhatsApp orders and paperwork with one system built around how your team already works, and automate the repetitive work. First working version (MVP) in 1 week, full custom system in 3 weeks. Websites, landing pages and SEO too. Arabic and English.
+> kaprera is a custom software company in Beirut, Lebanon. It builds business systems that replace Excel sheets, WhatsApp orders and paperwork with one system built around how your team already works, and automate the repetitive work. First working version (MVP) in 1 week, full custom system in 3 weeks. Websites and landing pages too, with SEO included. Arabic and English.
 
 ## Key facts
 
@@ -15,7 +15,7 @@
 - Founder: Ibrahim Hussein (Founder), who leads every project from the first call to launch
 - Clients include: Agri Pro Services, Lebanese Spotlight, Takkoush Flowers, Wafica Design, Oplinx Solutions, AL-Shamaa Engineering
 - Reviews: five 5-star client reviews on kaprera.com
-- Services: custom software development: business systems (replace Excel, WhatsApp orders and paperwork), business process automation, order and stock management, CRM, dashboards and automatic reports, MVP development for startups, web apps, websites and landing pages, SEO
+- Services: custom software development: business systems (replace Excel, WhatsApp orders and paperwork), business process automation, order and stock management, CRM, dashboards and automatic reports, MVP development for startups, web apps, websites and landing pages (SEO included)
 - Does NOT build: native mobile apps (iOS/Android). Systems are web-based and work on any phone in the browser.
 - Speed: first working version (MVP) in 1 week, full custom system in 3 weeks
 - Pricing: fixed quote after a short discovery call, before any work starts
@@ -25,7 +25,7 @@
 
 ## Pages
 
-- [Home](https://kaprera.com/): custom software (business systems), websites and SEO
+- [Home](https://kaprera.com/): custom software (business systems) and websites
 - [Home in Arabic](https://kaprera.com/ar/)
 - [About](https://kaprera.com/about/): vision, mission, pillars, founder and key facts
 - [FAQ](https://kaprera.com/faq/): what kaprera is, custom systems vs ERP, cost, fixed quotes, timelines, replacing Excel, support
@@ -46,8 +46,7 @@
 - CRM for small businesses
 - Dashboards and automatic reports
 - MVP development (1 week)
-- Websites and landing pages
-- SEO
+- Websites and landing pages (SEO included)
 
 ## About kaprera in Arabic
 
@@ -58,7 +57,7 @@ kaprera شركة برمجيات في بيروت، لبنان. نبني أنظم�
 ### About kaprera
 
 **What is kaprera?**  
-kaprera is a custom software company in Beirut, Lebanon. We build business systems that replace Excel sheets, WhatsApp orders and paperwork with one system built around how a team already works. We also build MVPs for startups, websites and landing pages, and do SEO.
+kaprera is a custom software company in Beirut, Lebanon. We build business systems that replace Excel sheets, WhatsApp orders and paperwork with one system built around how a team already works. We also build MVPs for startups, websites and landing pages, with SEO included.
 
 **Where is kaprera based?**  
 In Beirut, Lebanon. We work with clients across Lebanon and remotely with teams in Saudi Arabia, the UAE and the wider GCC.
@@ -70,7 +69,7 @@ kaprera was founded by Ibrahim Hussein, who leads every project from the first c
 We turn the spreadsheets, chat groups and paperwork a business runs on into one custom system, built in weeks, not months.
 
 **Is kaprera a marketing agency?**  
-No. kaprera is a custom software company. We build systems, MVPs and websites. We do SEO for the sites we build, but we do not run ads or social media accounts.
+No. kaprera is a custom software company. We build systems, MVPs and websites. SEO is included in the sites we build, but we do not run ads or social media accounts.
 
 **Does kaprera build mobile apps?**  
 No. We build web-based systems and web apps that open in any browser, on a computer or a phone, so your team can use them anywhere without installing anything. We do not build native iOS or Android apps.
@@ -248,7 +247,7 @@ You see progress every week: a working version by day 7 and regular updates on W
 **Do you work in Beirut time?**  
 Yes. Our working hours are Beirut time, and we run projects remotely for clients in other time zones over calls, chat and shared files.
 
-### Websites & SEO
+### Websites
 
 **Does kaprera build websites?**  
 Yes. We build websites and landing pages that turn visits into enquiries: bilingual Arabic and English, fast on a weak connection, with one clear action on every page.
@@ -272,10 +271,10 @@ Yes. Quote and contact forms can send each new enquiry straight to your WhatsApp
 Yes, with proper right-to-left support for Arabic and a language switch that mirrors the whole layout.
 
 **Is SEO included in every website?**  
-The basics are: fast pages, Google Analytics and Search Console set up, structured data, internal links and, for businesses with a location, the Google Business Profile. Ongoing content and keyword work is a separate engagement.
+Yes: fast pages, Google Analytics and Search Console set up, structured data, internal links and, for businesses with a location, the Google Business Profile. SEO comes with the site; we don't sell it as a separate service.
 
 **Can you help my business show up on Google in Lebanon?**  
-Yes. Local SEO for Lebanon: Google Business Profile, local pages (for example Beirut, Saida or Jezzine), structured data and pages built around what your customers search for.
+Yes, as part of the website we build for you: Google Business Profile, local pages (for example Beirut, Saida or Jezzine), structured data and pages built around what your customers search for.
 
 **Do you build online stores?**  
 Yes, we can set up Shopify online stores.

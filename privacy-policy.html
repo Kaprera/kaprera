@@ -189,39 +189,17 @@
   @media (max-width: 600px) { .back-link span { display: none; } }
 
   /* ── legal content ── */
-  main { padding-top: 78px; }
-  .legal-hero {
-    padding: 70px 0 40px;
-    background:
-      radial-gradient(900px 520px at 12% -20%, rgba(0,140,193,0.05), transparent 60%),
-      radial-gradient(700px 480px at 100% 0%, rgba(70,196,236,0.045), transparent 56%),
-      var(--bg-soft);
-    border-bottom: 1px solid var(--hair);
-  }
-  .eyebrow {
-    display: inline-flex; align-items: center; gap: 9px;
-    font-family: 'JetBrains Mono', monospace; font-size: 13px;
-    letter-spacing: 0.04em; color: var(--muted); margin-bottom: 18px;
+  .legal-lead { font-size: 18px; max-width: var(--readw); }
+  .legal-meta { margin-top: 24px; font-size: 14px; }
+  .legal-meta b { font-weight: 600; }
 
-  }
-  .eyebrow .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--blue); display: inline-block; }
-  .legal-hero h1 {
-    font-size: clamp(34px, 6vw, 56px); font-weight: 800;
-    letter-spacing: -0.02em; line-height: 1.05; margin-bottom: 18px;
-  }
-  .legal-lead { color: var(--muted); font-size: 18px; max-width: var(--readw); }
-  .legal-meta {
-    margin-top: 22px; font-family: 'JetBrains Mono', monospace;
-    font-size: 13px; color: var(--muted);
-  }
-  .legal-meta b { color: var(--ink); font-weight: 500; }
-
-  .legal { padding: 56px 0 90px; }
-  .legal .inner { max-width: var(--readw); margin: 0 auto; }
+  .legal .split { padding-top: 40px; }
+  .toc a { min-height: 40px; }
+  .legal .inner { max-width: var(--readw); }
   .legal section { padding: 26px 0; border-top: 1px solid var(--hair); }
   .legal section:first-child { border-top: 0; }
   .legal h2 {
-    font-size: clamp(21px, 3vw, 26px); font-weight: 700;
+    font-size: 22px; font-weight: 600;
     letter-spacing: -0.01em; margin-bottom: 16px;
     display: flex; align-items: baseline; gap: 12px;
   }
@@ -351,14 +329,7 @@
 body.no-scroll{ overflow:hidden; }
 
 /* the nav CTA's button base, which these pages don't otherwise load */
-.nav-cta{display:inline-flex; align-items:center; justify-content:center; font-weight:600; text-decoration:none; border:1px solid transparent}
-.btn-shine{position:relative; overflow:hidden}
-.btn-shine::after{
-  content:""; position:absolute; top:0; left:-75%; width:50%; height:100%; pointer-events:none;
-  background:linear-gradient(120deg, transparent, rgba(255,255,255,0.35), transparent);
-  transform:skewX(-20deg); transition:left .6s var(--ease);
-}
-.btn-shine:hover::after{left:125%}
+.btn{display:inline-flex; align-items:center; gap:8px; font-size:15px; justify-content:center; font-weight:600; text-decoration:none; border:1px solid transparent}
 /* nav CTA — identical to the landing navbar's book-a-call (blue pill + sheen) */
 .nav-cta{
   padding:10px 22px; font-size:15px; gap:8px; border-radius:999px;
@@ -422,9 +393,11 @@ body.no-scroll{ overflow:hidden; }
     document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
   })();
 </script>
-<link rel="stylesheet" href="/contact.css?v=3" />
-<link rel="stylesheet" href="/motion.css?v=7" />
-<script src="/motion.js?v=6" defer></script>
+<link rel="stylesheet" href="/contact.css?v=5" />
+<link rel="stylesheet" href="/motion.css?v=9" />
+<script src="/motion.js?v=9" defer></script>
+<link rel="preload" as="font" type="font/woff2" href="/fonts/montserrat-latin.woff2" crossorigin />
+<link rel="stylesheet" href="/brand.css?v=1" />
 </head>
 <body>
 
@@ -439,6 +412,7 @@ body.no-scroll{ overflow:hidden; }
       <div class="nav-panel" role="document">
       <a href="/work/" class="link" data-en="Case Studies" data-ar="دراسات الحالة">Case Studies</a>
       <a href="/#services" class="link" data-en="Services" data-ar="خدماتنا">Services</a>
+      <a href="/#process" class="link link-wide" data-en="How it works" data-ar="كيف نعمل">How it works</a>
       <a href="/about/" class="link" data-en="About" data-ar="من نحن">About</a>
       <a href="#contact" class="link" data-en="Contact" data-ar="تواصل">Contact</a>
       <div class="nav-utils">
@@ -451,7 +425,8 @@ body.no-scroll{ overflow:hidden; }
         <span class="seg moon" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg></span>
       </button>
       </div>
-      <a class="btn btn-shine nav-cta" href="https://calendar.app.google/KAV6SZzvmhtAHHpr7" target="_blank" rel="noopener" aria-label="book a call"><svg class="cta-cal" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg><span class="cta-txt" data-en="Book a call" data-ar="احجز مكالمة">Book a call</span> <svg class="cta-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a>
+      <a href="https://wa.me/9613816405" target="_blank" rel="noopener" class="btn btn-ghost nav-wa" aria-label="WhatsApp" title="Chat on WhatsApp"><svg class="wa-ic" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22h.01c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2Zm0 1.67c2.2 0 4.27.86 5.83 2.41a8.18 8.18 0 0 1 2.42 5.83c0 4.54-3.7 8.24-8.25 8.24a8.24 8.24 0 0 1-4.2-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.2 8.2 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.25-8.24Zm-4.5 4.43c-.16 0-.42.06-.64.3-.22.24-.85.83-.85 2.02s.87 2.34 1 2.5c.12.16 1.7 2.6 4.13 3.64.58.25 1.03.4 1.38.51.58.19 1.11.16 1.53.1.47-.07 1.44-.59 1.64-1.16.2-.57.2-1.05.14-1.16-.06-.1-.22-.16-.46-.28-.24-.12-1.44-.71-1.66-.79-.22-.08-.38-.12-.55.12-.16.24-.63.79-.77.95-.14.16-.28.18-.52.06-.24-.12-1.03-.38-1.96-1.21-.72-.65-1.21-1.44-1.35-1.68-.14-.24-.02-.37.1-.49.11-.11.24-.28.37-.42.12-.15.16-.25.24-.41.08-.16.04-.31-.02-.43-.06-.12-.54-1.33-.76-1.81-.18-.42-.37-.36-.51-.36l-.44-.01Z"/></svg><span class="nav-wa-t" aria-hidden="true">WhatsApp</span></a>
+      <a class="btn btn-primary nav-cta" href="/#review"><span data-en="Free 20-minute review" data-ar="مراجعة مجانية في 20 دقيقة">Free 20-minute review</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a>
       </div>
     </nav>
 
@@ -461,12 +436,12 @@ body.no-scroll{ overflow:hidden; }
   </div>
 </header>
 
-<main>
+<main data-m-still>
   <!-- ───────────── HERO ───────────── -->
-  <section class="legal-hero">
+  <section class="legal-hero band">
     <div class="wrap">
-      <span class="eyebrow"><span class="dot"></span> <span data-en="Legal" data-ar="قانوني">Legal</span></span>
-      <h1 data-en="Privacy Policy" data-ar="سياسة الخصوصية">Privacy Policy</h1>
+      <nav class="crumb" aria-label="breadcrumb"><a href="/" data-en="Home" data-ar="الرئيسية">Home</a><span class="sep">/</span><span aria-current="page" data-en="Privacy policy" data-ar="سياسة الخصوصية">Privacy policy</span></nav>
+      <h1><span data-en="Privacy" data-ar="سياسة">Privacy</span> <em data-en="policy" data-ar="الخصوصية">policy</em></h1>
       <p class="legal-lead" data-en="This Privacy Policy explains how kaprera collects, uses, safeguards, and discloses information when you visit kaprera.com or engage our services." data-ar="توضّح سياسة الخصوصية هذه كيف تقوم كابريرا بجمع المعلومات واستخدامها وحمايتها والإفصاح عنها عند زيارتك لموقع kaprera.com أو الاستعانة بخدماتنا.">This Privacy Policy explains how kaprera collects, uses, safeguards, and discloses information when you visit kaprera.com or engage our services.</p>
       <p class="legal-meta"><span data-en="Effective date:" data-ar="تاريخ السريان:">Effective date:</span> <b data-en="28 June 2026" data-ar="28 حزيران 2026">28 June 2026</b></p>
     </div>
@@ -474,16 +449,30 @@ body.no-scroll{ overflow:hidden; }
 
   <!-- ───────────── BODY ───────────── -->
   <div class="legal">
-    <div class="wrap">
+    <div class="wrap split">
+      <nav class="toc" aria-label="sections">
+        <a href="#s01" data-en="Introduction" data-ar="مقدمة">Introduction</a>
+        <a href="#s02" data-en="Information we collect" data-ar="المعلومات التي نجمعها">Information we collect</a>
+        <a href="#s03" data-en="How we use your information" data-ar="كيف نستخدم معلوماتك">How we use your information</a>
+        <a href="#s04" data-en="Sharing &amp; third parties" data-ar="المشاركة والأطراف الثالثة">Sharing &amp; third parties</a>
+        <a href="#s05" data-en="Data retention" data-ar="الاحتفاظ بالبيانات">Data retention</a>
+        <a href="#s06" data-en="Data security" data-ar="أمن البيانات">Data security</a>
+        <a href="#s07" data-en="Your rights" data-ar="حقوقك">Your rights</a>
+        <a href="#s08" data-en="International transfers" data-ar="عمليات النقل الدولية">International transfers</a>
+        <a href="#s09" data-en="Children's privacy" data-ar="خصوصية الأطفال">Children's privacy</a>
+        <a href="#s10" data-en="Links to other sites" data-ar="روابط إلى مواقع أخرى">Links to other sites</a>
+        <a href="#s11" data-en="Changes to this policy" data-ar="التغييرات على هذه السياسة">Changes to this policy</a>
+        <a href="#s12" data-en="Contact us" data-ar="تواصل معنا">Contact us</a>
+      </nav>
       <div class="inner">
 
-        <section>
+        <section id="s01">
           <h2><span class="num">01</span> <span data-en="Introduction" data-ar="مقدمة">Introduction</span></h2>
           <p data-en="kaprera (&quot;we&quot;, &quot;us&quot;, or &quot;our&quot;) is a software agency based in Beirut, Lebanon, operating the website kaprera.com (the &quot;Service&quot;). This page sets out what we collect, why we collect it, and how to ask us to delete it." data-ar="كابريرا (&laquo;نحن&raquo; أو &laquo;لنا&raquo;) هي وكالة رقمية مقرّها بيروت، لبنان، وتُشغّل موقع kaprera.com (&laquo;الخدمة&raquo;). تبيّن هذه الصفحة ما نجمعه، ولماذا نجمعه، وكيف تطلب منّا حذفه.">kaprera ("we", "us", or "our") is a software agency based in Beirut, Lebanon, operating the website kaprera.com (the "Service"). This page sets out what we collect, why we collect it, and how to ask us to delete it.</p>
           <p data-en="By using the Service, you agree to the collection and use of information in accordance with this policy. If you do not agree, please discontinue use of the Service." data-ar="باستخدامك للخدمة، فإنك توافق على جمع المعلومات واستخدامها وفقًا لهذه السياسة. إذا كنت لا توافق، يُرجى التوقف عن استخدام الخدمة.">By using the Service, you agree to the collection and use of information in accordance with this policy. If you do not agree, please discontinue use of the Service.</p>
         </section>
 
-        <section>
+        <section id="s02">
           <h2><span class="num">02</span> <span data-en="Information we collect" data-ar="المعلومات التي نجمعها">Information we collect</span></h2>
           <h3 data-en="Personal data" data-ar="البيانات الشخصية">Personal data</h3>
           <p data-en="When you contact us or request a service, we may ask you to provide personally identifiable information, such as:" data-ar="عند تواصلك معنا أو طلبك لخدمة، قد نطلب منك تقديم معلومات تعرّف عنك شخصيًا، مثل:">When you contact us or request a service, we may ask you to provide personally identifiable information, such as:</p>
@@ -499,7 +488,7 @@ body.no-scroll{ overflow:hidden; }
           <p data-en="We use cookies and similar technologies to operate and improve the Service. Cookies are small files stored on your device. You can instruct your browser to refuse cookies, but some parts of the Service may not function properly as a result." data-ar="نستخدم ملفات تعريف الارتباط (الكوكيز) وتقنيات مشابهة لتشغيل الخدمة وتحسينها. الكوكيز ملفات صغيرة تُخزَّن على جهازك. يمكنك ضبط متصفّحك لرفض الكوكيز، لكن قد لا تعمل بعض أجزاء الخدمة بشكل صحيح نتيجة لذلك.">We use cookies and similar technologies to operate and improve the Service. Cookies are small files stored on your device. You can instruct your browser to refuse cookies, but some parts of the Service may not function properly as a result.</p>
         </section>
 
-        <section>
+        <section id="s03">
           <h2><span class="num">03</span> <span data-en="How we use your information" data-ar="كيف نستخدم معلوماتك">How we use your information</span></h2>
           <p data-en="We use the information we collect to:" data-ar="نستخدم المعلومات التي نجمعها من أجل:">We use the information we collect to:</p>
           <ul>
@@ -512,54 +501,54 @@ body.no-scroll{ overflow:hidden; }
           </ul>
         </section>
 
-        <section>
+        <section id="s04">
           <h2><span class="num">04</span> <span data-en="Sharing &amp; third parties" data-ar="المشاركة والأطراف الثالثة">Sharing &amp; third parties</span></h2>
           <p data-en="We do not sell your personal data. We may share information with third-party service providers (for example, hosting, analytics, and email tools) who process it solely on our behalf and only to the extent necessary to perform their tasks. They are obligated not to disclose or use it for any other purpose." data-ar="نحن لا نبيع بياناتك الشخصية. قد نشارك المعلومات مع مزوّدي خدمات خارجيين (مثل الاستضافة والتحليلات وأدوات البريد الإلكتروني) يعالجونها نيابةً عنا فقط وبالقدر اللازم لأداء مهامهم. وهم ملزمون بعدم الإفصاح عنها أو استخدامها لأي غرض آخر.">We do not sell your personal data. We may share information with third-party service providers (for example, hosting, analytics, and email tools) who process it solely on our behalf and only to the extent necessary to perform their tasks. They are obligated not to disclose or use it for any other purpose.</p>
           <p data-en="We may also disclose information where required by law, to enforce our rights, or to protect the safety of our users and the public." data-ar="قد نفصح أيضًا عن المعلومات عندما يقتضي القانون ذلك، أو لإنفاذ حقوقنا، أو لحماية سلامة مستخدمينا والعامة.">We may also disclose information where required by law, to enforce our rights, or to protect the safety of our users and the public.</p>
         </section>
 
-        <section>
+        <section id="s05">
           <h2><span class="num">05</span> <span data-en="Data retention" data-ar="الاحتفاظ بالبيانات">Data retention</span></h2>
           <p data-en="We retain personal data only for as long as is necessary for the purposes set out in this policy, and to comply with our legal obligations, resolve disputes, and enforce our agreements. Usage data is generally retained for a shorter period, except where it is used to strengthen security or improve the Service, or where we are legally required to retain it longer." data-ar="نحتفظ بالبيانات الشخصية فقط للمدة اللازمة للأغراض المبيّنة في هذه السياسة، وللامتثال لالتزاماتنا القانونية وحلّ النزاعات وإنفاذ اتفاقياتنا. يُحتفظ ببيانات الاستخدام عادةً لمدة أقصر، إلا عند استخدامها لتعزيز الأمان أو تحسين الخدمة، أو عندما نكون ملزمين قانونيًا بالاحتفاظ بها لمدة أطول.">We retain personal data only for as long as is necessary for the purposes set out in this policy, and to comply with our legal obligations, resolve disputes, and enforce our agreements. Usage data is generally retained for a shorter period, except where it is used to strengthen security or improve the Service, or where we are legally required to retain it longer.</p>
         </section>
 
-        <section>
+        <section id="s06">
           <h2><span class="num">06</span> <span data-en="Data security" data-ar="أمن البيانات">Data security</span></h2>
           <p data-en="We use commercially acceptable measures to protect your personal data. However, no method of transmission over the internet or method of electronic storage is 100% secure, and we cannot guarantee its absolute security." data-ar="نستخدم وسائل مقبولة تجاريًا لحماية بياناتك الشخصية. ومع ذلك، لا توجد وسيلة نقل عبر الإنترنت أو وسيلة تخزين إلكتروني آمنة بنسبة 100%، ولا يمكننا ضمان أمنها المطلق.">We use commercially acceptable measures to protect your personal data. However, no method of transmission over the internet or method of electronic storage is 100% secure, and we cannot guarantee its absolute security.</p>
         </section>
 
-        <section>
+        <section id="s07">
           <h2><span class="num">07</span> <span data-en="Your rights" data-ar="حقوقك">Your rights</span></h2>
           <p data-en="Depending on your location, you may have the right to access, correct, update, or request deletion of your personal data, to object to or restrict its processing, and to data portability. Residents of the EU/EEA (under GDPR) and California (under CCPA) may have additional rights." data-ar="بحسب موقعك، قد يكون لديك الحق في الوصول إلى بياناتك الشخصية أو تصحيحها أو تحديثها أو طلب حذفها، والاعتراض على معالجتها أو تقييدها، والحق في نقل البيانات. وقد يتمتّع المقيمون في الاتحاد الأوروبي/المنطقة الاقتصادية الأوروبية (بموجب اللائحة العامة لحماية البيانات GDPR) وفي كاليفورنيا (بموجب قانون CCPA) بحقوق إضافية.">Depending on your location, you may have the right to access, correct, update, or request deletion of your personal data, to object to or restrict its processing, and to data portability. Residents of the EU/EEA (under GDPR) and California (under CCPA) may have additional rights.</p>
           <p data-en="To exercise any of these rights, please contact us using the details below." data-ar="لممارسة أيٍّ من هذه الحقوق، يُرجى التواصل معنا عبر التفاصيل أدناه.">To exercise any of these rights, please contact us using the details below.</p>
         </section>
 
-        <section>
+        <section id="s08">
           <h2><span class="num">08</span> <span data-en="International transfers" data-ar="عمليات النقل الدولية">International transfers</span></h2>
           <p data-en="Your information, including personal data, may be processed and stored on servers located outside your country, where data protection laws may differ. By using the Service, you consent to this transfer where applicable." data-ar="قد تُعالَج معلوماتك، بما في ذلك البيانات الشخصية، وتُخزَّن على خوادم موجودة خارج بلدك، حيث قد تختلف قوانين حماية البيانات. باستخدامك للخدمة، فإنك توافق على هذا النقل حيثما ينطبق.">Your information, including personal data, may be processed and stored on servers located outside your country, where data protection laws may differ. By using the Service, you consent to this transfer where applicable.</p>
         </section>
 
-        <section>
+        <section id="s09">
           <h2><span class="num">09</span> <span data-en="Children's privacy" data-ar="خصوصية الأطفال">Children's privacy</span></h2>
           <p data-en="The Service is not directed to anyone under the age of 16. We do not knowingly collect personal data from children. If you believe a child has provided us with personal data, please contact us and we will take steps to remove it." data-ar="الخدمة ليست موجَّهة لأي شخص دون سنّ 16 عامًا. ولا نجمع عمدًا بيانات شخصية من الأطفال. إذا كنت تعتقد أن طفلًا قد زوّدنا ببيانات شخصية، فيُرجى التواصل معنا وسنتّخذ خطوات لإزالتها.">The Service is not directed to anyone under the age of 16. We do not knowingly collect personal data from children. If you believe a child has provided us with personal data, please contact us and we will take steps to remove it.</p>
         </section>
 
-        <section>
+        <section id="s10">
           <h2><span class="num">10</span> <span data-en="Links to other sites" data-ar="روابط إلى مواقع أخرى">Links to other sites</span></h2>
           <p data-en="The Service may contain links to websites we do not operate. We are not responsible for the privacy practices or content of those third-party sites and encourage you to review their policies." data-ar="قد تحتوي الخدمة على روابط لمواقع لا نُشغّلها. نحن لسنا مسؤولين عن ممارسات الخصوصية أو محتوى تلك المواقع الخارجية، وننصحك بمراجعة سياساتها.">The Service may contain links to websites we do not operate. We are not responsible for the privacy practices or content of those third-party sites and encourage you to review their policies.</p>
         </section>
 
-        <section>
+        <section id="s11">
           <h2><span class="num">11</span> <span data-en="Changes to this policy" data-ar="التغييرات على هذه السياسة">Changes to this policy</span></h2>
           <p data-en="We may update this Privacy Policy from time to time. We will post any changes on this page and update the effective date above. We encourage you to review this policy periodically." data-ar="قد نحدّث سياسة الخصوصية هذه من حينٍ لآخر. سننشر أي تغييرات على هذه الصفحة ونحدّث تاريخ السريان أعلاه. ونشجّعك على مراجعة هذه السياسة بشكل دوري.">We may update this Privacy Policy from time to time. We will post any changes on this page and update the effective date above. We encourage you to review this policy periodically.</p>
         </section>
 
-        <section>
+        <section id="s12">
           <h2><span class="num">12</span> <span data-en="Contact us" data-ar="تواصل معنا">Contact us</span></h2>
           <p data-en="If you have any questions about this Privacy Policy or your data, you can reach us at:" data-ar="إذا كان لديك أي أسئلة حول سياسة الخصوصية هذه أو بياناتك، يمكنك التواصل معنا عبر:">If you have any questions about this Privacy Policy or your data, you can reach us at:</p>
           <div class="contact-card">
             <p><strong>kaprera</strong></p>
-            <p><span data-en="Email:" data-ar="البريد الإلكتروني:">Email:</span> <a class="inline" target="_blank" rel="noopener" href="mailto:info@kaprera.com">info@kaprera.com</a></p>
+            <p><span data-en="Email:" data-ar="البريد الإلكتروني:">Email:</span> <a class="inline" href="mailto:info@kaprera.com">info@kaprera.com</a></p>
             <p><span data-en="Location:" data-ar="الموقع:">Location:</span> <span data-en="Beirut, Lebanon" data-ar="بيروت، لبنان">Beirut, Lebanon</span></p>
           </div>
         </section>
@@ -573,7 +562,7 @@ body.no-scroll{ overflow:hidden; }
 <!-- ───────────── CONTACT ───────────── -->
       <section id="contact" aria-label="contact">
     <div class="wrap">
-      <h2 class="title" data-en="Tell us about your project." data-ar="أخبرنا عن مشروعك.">Tell us about your project.</h2>
+      <h2 class="title"><span data-en="Tell us about" data-ar="أخبرنا عن">Tell us about</span> <em data-en="your project" data-ar="مشروعك">your project</em></h2>
 
       <div class="contact-grid">
         <form id="contactForm" name="contact" method="POST" data-netlify="true" data-netlify-honeypot="bot-field" class="contact-card step-form" novalidate>
@@ -589,9 +578,8 @@ body.no-scroll{ overflow:hidden; }
             <legend class="step-q" tabindex="-1" data-en="What do you need?" data-ar="ما الذي تحتاج إليه؟">What do you need?</legend>
             <div class="step-options">
               <label class="step-opt"><input type="radio" name="service" value="custom-system" required /><span data-en="A custom system or web app (replace Excel or WhatsApp)" data-ar="نظام مخصّص أو تطبيق ويب (بديل الإكسل أو واتساب)">A custom system or web app (replace Excel or WhatsApp)</span></label>
-              <label class="step-opt"><input type="radio" name="service" value="website" required /><span data-en="A website" data-ar="موقع إلكتروني">A website</span></label>
+              <label class="step-opt"><input type="radio" name="service" value="website" required /><span data-en="A website or landing page" data-ar="موقع أو صفحة هبوط">A website or landing page</span></label>
               <label class="step-opt"><input type="radio" name="service" value="ecommerce" required /><span data-en="An online store (Shopify)" data-ar="متجر إلكتروني (Shopify)">An online store (Shopify)</span></label>
-              <label class="step-opt"><input type="radio" name="service" value="seo" required /><span data-en="SEO &amp; growth" data-ar="تحسين محركات البحث والنمو">SEO & growth</span></label>
             </div>
           </fieldset>
           <fieldset class="form-step" data-step="2" hidden>
@@ -737,7 +725,7 @@ body.no-scroll{ overflow:hidden; }
           </fieldset>
           <div class="step-nav">
             <button type="button" class="btn btn-ghost" id="stepBack" hidden><span data-en="Back" data-ar="رجوع">Back</span></button>
-            <button type="submit" class="btn btn-primary btn-shine"><span data-en="Next" data-ar="التالي">Next</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></button>
+            <button type="submit" class="btn btn-primary"><span data-en="Next" data-ar="التالي">Next</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></button>
           </div>
           <!-- submit failed: say so, keep the answers, and offer an explicit way out -->
           <div class="form-error" id="formError" hidden>
@@ -786,17 +774,17 @@ body.no-scroll{ overflow:hidden; }
     </div>
   </section>
 
-<footer id="footer">
+<footer>
   <div class="wrap">
     <div class="foot-top">
       <div>
-        <a href="/" class="brand"><span class="brand-logo" role="img" aria-label="kaprera"></span></a>
+        <a href="/" class="brand" aria-label="kaprera home"><span class="brand-logo" role="img" aria-label="kaprera"></span></a>
         <p class="foot-tag" data-en="Custom business systems built around how you work." data-ar="أنظمة أعمال مخصّصة مبنية حول طريقة عملك.">Custom business systems built around how you work.</p>
       </div>
       <div class="foot-cols">
         <div class="foot-col">
           <div class="fc-h" data-en="Explore" data-ar="استكشف">Explore</div>
-          <a href="/#work" data-en="Case Studies" data-ar="دراسات الحالة">Case Studies</a>
+          <a href="/work/" data-en="Case Studies" data-ar="دراسات الحالة">Case Studies</a>
           <a href="/#services" data-en="Services" data-ar="خدماتنا">Services</a>
           <a href="/#testimonials" data-en="Testimonials" data-ar="آراء العملاء">Testimonials</a>
           <a href="/about/" data-en="About" data-ar="من نحن">About</a>
@@ -810,21 +798,21 @@ body.no-scroll{ overflow:hidden; }
         </div>
         <div class="foot-col">
           <div class="fc-h" data-en="Social" data-ar="تواصل اجتماعي">Social</div>
-          <a href="https://www.linkedin.com/company/kaprera/" target="_blank" rel="noopener" data-en="LinkedIn" data-ar="لينكدإن">LinkedIn</a>
-          <a href="https://www.instagram.com/kaprera_agency/" target="_blank" rel="noopener" data-en="Instagram" data-ar="إنستغرام">Instagram</a>
-          <a href="https://www.facebook.com/share/1MnMbT8nhp/" target="_blank" rel="noopener" data-en="Facebook" data-ar="فيسبوك">Facebook</a>
-          <a href="https://www.threads.com/@kaprera_agency" target="_blank" rel="noopener" data-en="Threads" data-ar="ثريدز">Threads</a>
-          <a href="https://x.com/kaprera_agency" target="_blank" rel="noopener" data-en="X" data-ar="إكس">X</a>
-          <a href="https://wa.me/9613816405" target="_blank" rel="noopener" data-en="WhatsApp" data-ar="واتساب">WhatsApp</a>
+          <a class="social-link" href="https://www.linkedin.com/company/kaprera/" target="_blank" rel="noopener" aria-label="LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.98 3.5A2.5 2.5 0 1 1 0 3.5a2.5 2.5 0 0 1 4.98 0ZM.25 8.25h4.5V24h-4.5V8.25Zm7.25 0h4.31v2.15h.06c.6-1.14 2.07-2.34 4.26-2.34 4.56 0 5.4 3 5.4 6.9V24h-4.5v-6.9c0-1.64-.03-3.75-2.29-3.75-2.29 0-2.64 1.79-2.64 3.63V24h-4.5V8.25Z"/></svg><span data-en="LinkedIn" data-ar="لينكدإن">LinkedIn</span></a>
+          <a class="social-link" href="https://www.instagram.com/kaprera_agency/" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg><span data-en="Instagram" data-ar="إنستغرام">Instagram</span></a>
+          <a class="social-link" href="https://www.facebook.com/share/1MnMbT8nhp/" target="_blank" rel="noopener" aria-label="Facebook"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M24 12.07C24 5.4 18.63 0 12 0S0 5.4 0 12.07C0 18.1 4.39 23.09 10.13 24v-8.44H7.08v-3.49h3.05V9.41c0-3.02 1.79-4.69 4.53-4.69 1.31 0 2.69.23 2.69.23v2.97h-1.52c-1.49 0-1.96.93-1.96 1.89v2.26h3.33l-.53 3.49h-2.8V24C19.61 23.09 24 18.1 24 12.07Z"/></svg><span data-en="Facebook" data-ar="فيسبوك">Facebook</span></a>
+          <a class="social-link" href="https://www.threads.com/@kaprera_agency" target="_blank" rel="noopener" aria-label="Threads"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.19 24h-.01c-3.58-.02-6.33-1.2-8.18-3.51C2.35 18.44 1.5 15.59 1.47 12.01v-.02c.03-3.58.88-6.43 2.53-8.48C5.85 1.2 8.6.02 12.18 0h.01c2.75.02 5.04.73 6.83 2.1 1.68 1.29 2.86 3.13 3.51 5.47l-2.04.57c-1.1-3.96-3.9-5.98-8.3-6.02-2.91.02-5.11.94-6.54 2.72C4.31 6.5 3.62 8.91 3.59 12c.03 3.09.72 5.5 2.06 7.16 1.43 1.78 3.63 2.7 6.54 2.72 2.62-.02 4.36-.63 5.8-2.05 1.65-1.61 1.62-3.59 1.09-4.8-.31-.71-.87-1.3-1.63-1.75-.19 1.35-.62 2.45-1.28 3.27-.89 1.1-2.14 1.7-3.73 1.79-1.2.07-2.36-.22-3.26-.8-1.06-.69-1.69-1.74-1.75-2.96-.07-1.19.41-2.29 1.33-3.08.88-.76 2.12-1.21 3.58-1.29a13.85 13.85 0 0 1 3.02.14c-.13-.74-.38-1.33-.75-1.76-.51-.59-1.31-.88-2.36-.89h-.03c-.84 0-1.99.23-2.72 1.32L7.73 7.85c.98-1.45 2.57-2.26 4.48-2.26h.04c3.2.02 5.1 1.98 5.29 5.39l.32.14c1.49.7 2.58 1.76 3.15 3.07.8 1.82.87 4.79-1.55 7.16-1.85 1.81-4.09 2.63-7.27 2.65Zm1-11.69c-.24 0-.49.01-.74.02-1.84.1-2.98.95-2.92 2.14.07 1.26 1.45 1.84 2.78 1.77 1.23-.07 2.82-.54 3.09-3.71a10.5 10.5 0 0 0-2.21-.22Z"/></svg><span data-en="Threads" data-ar="ثريدز">Threads</span></a>
+          <a class="social-link" href="https://x.com/kaprera_agency" target="_blank" rel="noopener" aria-label="X"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.24 2.25h3.31l-7.23 8.26 8.5 11.24h-6.65l-5.21-6.82-5.97 6.82H1.68l7.73-8.84L1.25 2.25h6.83l4.71 6.23 5.45-6.23Zm-1.16 17.52h1.83L7.08 4.13H5.12l11.96 15.64Z"/></svg><span data-en="X" data-ar="إكس">X</span></a>
+          <a class="social-link" href="https://wa.me/9613816405" target="_blank" rel="noopener" aria-label="WhatsApp"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22h.01c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2Zm0 1.67c2.2 0 4.27.86 5.83 2.41a8.18 8.18 0 0 1 2.42 5.83c0 4.54-3.7 8.24-8.25 8.24a8.24 8.24 0 0 1-4.2-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.2 8.2 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.25-8.24Zm-4.5 4.43c-.16 0-.42.06-.64.3-.22.24-.85.83-.85 2.02s.87 2.34 1 2.5c.12.16 1.7 2.6 4.13 3.64.58.25 1.03.4 1.38.51.58.19 1.11.16 1.53.1.47-.07 1.44-.59 1.64-1.16.2-.57.2-1.05.14-1.16-.06-.1-.22-.16-.46-.28-.24-.12-1.44-.71-1.66-.79-.22-.08-.38-.12-.55.12-.16.24-.63.79-.77.95-.14.16-.28.18-.52.06-.24-.12-1.03-.38-1.96-1.21-.72-.65-1.21-1.44-1.35-1.68-.14-.24-.02-.37.1-.49.11-.11.24-.28.37-.42.12-.15.16-.25.24-.41.08-.16.04-.31-.02-.43-.06-.12-.54-1.33-.76-1.81-.18-.42-.37-.36-.51-.36l-.44-.01Z"/></svg><span data-en="WhatsApp" data-ar="واتساب">WhatsApp</span></a>
         </div>
       </div>
     </div>
     <div class="foot-bottom">
       <span data-en="© 2026 kaprera. All rights reserved." data-ar="© 2026 kaprera. جميع الحقوق محفوظة.">© 2026 kaprera. All rights reserved.</span>
       <span><span data-en="Made in Lebanon ·" data-ar="صُنع في لبنان ·">Made in Lebanon ·</span> <span class="accent">&gt;_</span></span>
-      <span class="foot-theme"><span data-en="Dark mode" data-ar="الوضع الداكن">Dark mode</span> <button class="theme-toggle" id="themeToggle" type="button" role="switch" aria-checked="false" aria-label="dark mode">
-        <span class="seg sun" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg></span>
-        <span class="seg moon" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg></span>
+      <span class="foot-theme"><span data-en="Dark mode" data-ar="الوضع الداكن">Dark mode</span> <button class="theme-toggle" id="themeToggle" type="button" role="switch" aria-checked="false" aria-label="toggle dark mode">
+        <span class="seg sun" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg></span>
+        <span class="seg moon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg></span>
       </button></span>
     </div>
   </div>
@@ -922,6 +910,6 @@ body.no-scroll{ overflow:hidden; }
   }
 </script>
 <script src="/cookies.js" defer></script>
-<script src="/contact.js?v=3" defer></script>
+<script src="/contact.js?v=4" defer></script>
 </body>
 </html>

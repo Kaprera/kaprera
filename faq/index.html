@@ -46,8 +46,8 @@
 <meta name="twitter:image" content="https://kaprera.com/branding/og-cover.png" />
 
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link rel="stylesheet" href="/cases/case.css?v=11" />
-<link rel="stylesheet" href="/contact.css?v=3" />
+<link rel="stylesheet" href="/cases/case.css?v=12" />
+<link rel="stylesheet" href="/contact.css?v=5" />
 <script src="/cases/case.js?v=4" defer></script>
 
 <script type="application/ld+json">
@@ -68,7 +68,7 @@
       {
         "@type": "Question",
         "name": "What is kaprera?",
-        "acceptedAnswer": { "@type": "Answer", "text": "kaprera is a software agency in Beirut, Lebanon, founded by Ibrahim Hussein, who leads every project from the first call to launch. We build custom business systems that replace Excel sheets, WhatsApp orders and paperwork with one system built around how your team already works. We also build MVPs for startups, websites and landing pages, and do SEO." }
+        "acceptedAnswer": { "@type": "Answer", "text": "kaprera is a custom software company in Beirut, Lebanon, founded by Ibrahim Hussein, who leads every project from the first call to launch. We build custom business systems that replace Excel sheets, WhatsApp orders and paperwork with one system built around how your team already works. We also build MVPs for startups, websites and landing pages, with SEO included." }
       },
       {
         "@type": "Question",
@@ -193,7 +193,7 @@
       {
         "@type": "Question",
         "name": "Who can build a custom system for my business in Lebanon?",
-        "acceptedAnswer": { "@type": "Answer", "text": "kaprera, a software agency in Beirut, builds custom business systems that replace Excel, WhatsApp orders and paperwork: a first version in 1 week and the full system in 3. WhatsApp or call +961 3 816 405, or book a call on kaprera.com." }
+        "acceptedAnswer": { "@type": "Answer", "text": "kaprera, a custom software company in Beirut, builds custom business systems that replace Excel, WhatsApp orders and paperwork: a first version in 1 week and the full system in 3. WhatsApp or call +961 3 816 405, or book a call on kaprera.com." }
       },
       {
         "@type": "Question",
@@ -218,12 +218,12 @@
       {
         "@type": "Question",
         "name": "What SEO is included in every site you build?",
-        "acceptedAnswer": { "@type": "Answer", "text": "Every build ships with the basics rather than charging for them separately. Compressed images, fonts and code so the pages load fast. Google Analytics and Search Console set up and verified, so you can see your traffic and see how Google reads the site. Internal links, so no page ends up orphaned. And link foundations at launch: the directory and profile listings a new site should have. For businesses with a physical location we set up or claim the Google Business Profile as well. Ongoing content and keyword work is a separate engagement." }
+        "acceptedAnswer": { "@type": "Answer", "text": "Every build ships with the basics rather than charging for them separately. Compressed images, fonts and code so the pages load fast. Google Analytics and Search Console set up and verified, so you can see your traffic and see how Google reads the site. Internal links, so no page ends up orphaned. And link foundations at launch: the directory and profile listings a new site should have. For businesses with a physical location we set up or claim the Google Business Profile as well. SEO comes with the site; we don't sell it as a separate service." }
       },
       {
         "@type": "Question",
-        "name": "Do you do SEO after the site is live?",
-        "acceptedAnswer": { "@type": "Answer", "text": "Technical SEO, structured data and Core Web Vitals are part of the build rather than something bolted on later, and we take on ongoing SEO once the site is live. Search results move slowly, so most of the gain comes from that second part." }
+        "name": "Do you offer SEO as a separate service?",
+        "acceptedAnswer": { "@type": "Answer", "text": "SEO is part of every site we build, not a separate service. Technical SEO, structured data and Core Web Vitals are done before launch, so Google can read the site from day one. Search results move slowly, so expect them in months, not weeks." }
       },
       {
         "@type": "Question",
@@ -240,29 +240,24 @@
   </script>
 
 <style>
-  /* ── faq ───────────────────────────────────────────────────────────────
-     /cases/case.css carries the tokens, nav, footer and buttons, /contact.css
-     the enquiry band. Only the list is page-local, and it is the same list the
-     home page shows four of. */
-  .hero{ padding:22px 0 2px; }
-  .hero h1{ margin:0 0 12px; font-size:clamp(30px,4vw,44px); }
-  .hero .lede{ max-width:62ch; margin:0; }
-  .faq-wrap{ padding:10px 0 10px; }
-  .faq-list { max-width: 840px; margin-top: 10px; border-top: 1px solid var(--hair); }
-  .faq-item { border-bottom: 1px solid var(--hair); }
-  .faq-item > summary { list-style: none; cursor: pointer; display: flex; align-items: center; justify-content: space-between; gap: 20px; padding: 22px 4px; font-size: 18px; font-weight: 600; letter-spacing: -0.01em; color: var(--ink); }
-  .faq-item > summary::-webkit-details-marker { display: none; }
-  .faq-item > summary:focus-visible { outline: 2px solid var(--blue); outline-offset: 3px; border-radius: 6px; }
-  .faq-ic { flex: none; width: 22px; height: 22px; color: var(--blue); transition: transform 0.25s var(--ease); }
-  .faq-item[open] .faq-ic { transform: rotate(45deg); }
-  .faq-a { padding: 0 4px 24px; margin: 0; color: var(--muted); max-width: 72ch; line-height: 1.65; }
-  html[lang="ar"] .faq-item > summary,
-  html[lang="ar"] .faq-a { text-align: right; }
-  .faq-list{ margin-top:22px; max-width:900px; }
-  .faq-item > summary{ font-size:clamp(16px,1.6vw,18px); }
+  /* ── faq ── brand.css carries the band and the topic list, /cases/case.css
+     the tokens and footer; only the questions are page-local */
+  .faq-group + .faq-group{ margin-top:56px; }
+  .faq-group h2{ margin:0 0 16px; font-size:22px; font-weight:600; letter-spacing:-.01em; }
+  html[lang="ar"] .faq-group h2{ letter-spacing:0; }
+  .faq-list{ border-top:1px solid var(--hair); }
+  .faq-item{ border-bottom:1px solid var(--hair); }
+  .faq-item > summary{ list-style:none; cursor:pointer; display:flex; align-items:center; justify-content:space-between; gap:20px; padding:20px 0; font-size:17px; font-weight:500; }
+  .faq-item > summary::-webkit-details-marker{ display:none; }
+  .faq-item > summary:focus-visible{ outline:2px solid var(--blue); outline-offset:4px; border-radius:4px; }
+  .faq-ic{ flex:none; width:20px; height:20px; color:var(--blue-text); }
+  .faq-item[open] .faq-ic{ transform:rotate(45deg); }
+  .faq-a{ padding:0 0 24px; margin:0; color:var(--muted); max-width:68ch; }
 </style>
-<link rel="stylesheet" href="/motion.css?v=7" />
-<script src="/motion.js?v=6" defer></script>
+<link rel="stylesheet" href="/motion.css?v=9" />
+<script src="/motion.js?v=9" defer></script>
+<link rel="preload" as="font" type="font/woff2" href="/fonts/montserrat-latin.woff2" crossorigin />
+<link rel="stylesheet" href="/brand.css?v=1" />
 </head>
 <body>
 
@@ -274,6 +269,7 @@
       <div class="nav-panel" role="document">
       <a href="/work/" class="link" data-en="Case Studies" data-ar="دراسات الحالة">Case Studies</a>
       <a href="/#services" class="link" data-en="Services" data-ar="خدماتنا">Services</a>
+      <a href="/#process" class="link link-wide" data-en="How it works" data-ar="كيف نعمل">How it works</a>
       <a href="/about/" class="link" data-en="About" data-ar="من نحن">About</a>
       <a href="#contact" class="link" data-en="Contact" data-ar="تواصل">Contact</a>
       <div class="nav-utils">
@@ -286,7 +282,8 @@
         <span class="seg moon" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg></span>
       </button>
       </div>
-      <a class="btn btn-shine nav-cta" href="https://calendar.app.google/KAV6SZzvmhtAHHpr7" target="_blank" rel="noopener" aria-label="book a call"><svg class="cta-cal" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg><span class="cta-txt" data-en="Book a call" data-ar="احجز مكالمة">Book a call</span> <svg class="cta-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a>
+      <a href="https://wa.me/9613816405" target="_blank" rel="noopener" class="btn btn-ghost nav-wa" aria-label="WhatsApp" title="Chat on WhatsApp"><svg class="wa-ic" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22h.01c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2Zm0 1.67c2.2 0 4.27.86 5.83 2.41a8.18 8.18 0 0 1 2.42 5.83c0 4.54-3.7 8.24-8.25 8.24a8.24 8.24 0 0 1-4.2-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.2 8.2 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.25-8.24Zm-4.5 4.43c-.16 0-.42.06-.64.3-.22.24-.85.83-.85 2.02s.87 2.34 1 2.5c.12.16 1.7 2.6 4.13 3.64.58.25 1.03.4 1.38.51.58.19 1.11.16 1.53.1.47-.07 1.44-.59 1.64-1.16.2-.57.2-1.05.14-1.16-.06-.1-.22-.16-.46-.28-.24-.12-1.44-.71-1.66-.79-.22-.08-.38-.12-.55.12-.16.24-.63.79-.77.95-.14.16-.28.18-.52.06-.24-.12-1.03-.38-1.96-1.21-.72-.65-1.21-1.44-1.35-1.68-.14-.24-.02-.37.1-.49.11-.11.24-.28.37-.42.12-.15.16-.25.24-.41.08-.16.04-.31-.02-.43-.06-.12-.54-1.33-.76-1.81-.18-.42-.37-.36-.51-.36l-.44-.01Z"/></svg><span class="nav-wa-t" aria-hidden="true">WhatsApp</span></a>
+      <a class="btn btn-primary nav-cta" href="/#review"><span data-en="Free 20-minute review" data-ar="مراجعة مجانية في 20 دقيقة">Free 20-minute review</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a>
       </div>
     </nav>
 
@@ -296,24 +293,63 @@
   </div>
 </header>
 
+
+<main data-m-still>
+  <div class="band">
 <nav class="crumb" aria-label="breadcrumb">
   <div class="wrap"><a href="/" data-en="Home" data-ar="الرئيسية">Home</a><span class="sep">/</span><span data-en="FAQ" data-ar="الأسئلة الشائعة">FAQ</span></div>
 </nav>
-
-<main>
   <section class="hero">
     <div class="wrap">
-      <h1 data-en="Questions, answered." data-ar="أسئلة وأجوبة.">Questions, answered.</h1>
+      <h1><span data-en="Questions," data-ar="أسئلة">Questions,</span> <em data-en="answered" data-ar="وأجوبة">answered</em></h1>
       <p class="lede" data-en="Replacing Excel and WhatsApp with one system, what it costs, how long it takes, and how we build and support websites." data-ar="استبدال الإكسل وواتساب بنظام واحد، وكم يكلّف، وكم يستغرق، وكيف نبني المواقع وندعمها.">Replacing Excel and WhatsApp with one system, what it costs, how long it takes, and how we build and support websites.</p>
     </div>
   </section>
+  </div>
 
-  <div class="wrap faq-wrap">
-      <div class="faq-list">
+  <div class="wrap split">
+      <nav class="toc" aria-label="topics">
+        <a href="#about" data-en="About kaprera" data-ar="عن kaprera">About kaprera</a>
+        <a href="#systems" data-en="Is a system right for you?" data-ar="هل تحتاج إلى نظام؟">Is a system right for you?</a>
+        <a href="#cost" data-en="Cost and timing" data-ar="التكلفة والمدة">Cost and timing</a>
+        <a href="#moving" data-en="Moving from Excel and WhatsApp" data-ar="الانتقال من الإكسل وواتساب">Moving from Excel and WhatsApp</a>
+        <a href="#features" data-en="What the system does" data-ar="ما يفعله النظام">What the system does</a>
+        <a href="#websites" data-en="Websites and SEO" data-ar="المواقع وتحسين محركات البحث">Websites and SEO</a>
+        <a href="#support" data-en="Support" data-ar="الدعم">Support</a>
+      </nav>
+      <div>
+        <section class="faq-group" id="about" aria-labelledby="about-h">
+          <h2 id="about-h" data-en="About kaprera" data-ar="عن kaprera">About kaprera</h2>
+          <div class="faq-list">
         <details class="faq-item">
           <summary><span data-en="What is kaprera?" data-ar="ما هي kaprera؟">What is kaprera?</span><svg class="faq-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></summary>
-          <p class="faq-a" data-en="kaprera is a software agency in Beirut, Lebanon, founded by Ibrahim Hussein, who leads every project from the first call to launch. We build custom business systems that replace Excel sheets, WhatsApp orders and paperwork with one system built around how your team already works. We also build MVPs for startups, websites and landing pages, and do SEO." data-ar="kaprera شركة برمجيات في بيروت، لبنان، أسّسها إبراهيم حسين الذي يقود كل مشروع من أول اتصال حتى الإطلاق. نبني أنظمة أعمال مخصّصة تحلّ محلّ ملفات الإكسل وطلبات واتساب والأوراق بنظام واحد مبني حول طريقة عمل فريقك الحالية. ونبني أيضًا نسخًا أولى (MVP) للشركات الناشئة، ومواقع وصفحات هبوط، ونتولّى تحسين محركات البحث.">kaprera is a software agency in Beirut, Lebanon, founded by Ibrahim Hussein, who leads every project from the first call to launch. We build custom business systems that replace Excel sheets, WhatsApp orders and paperwork with one system built around how your team already works. We also build MVPs for startups, websites and landing pages, and do SEO.</p>
+          <p class="faq-a" data-en="kaprera is a custom software company in Beirut, Lebanon, founded by Ibrahim Hussein, who leads every project from the first call to launch. We build custom business systems that replace Excel sheets, WhatsApp orders and paperwork with one system built around how your team already works. We also build MVPs for startups, websites and landing pages, with SEO included." data-ar="kaprera شركة برمجيات في بيروت، لبنان، أسّسها إبراهيم حسين الذي يقود كل مشروع من أول اتصال حتى الإطلاق. نبني أنظمة أعمال مخصّصة تحلّ محلّ ملفات الإكسل وطلبات واتساب والأوراق بنظام واحد مبني حول طريقة عمل فريقك الحالية. ونبني أيضًا نسخًا أولى (MVP) للشركات الناشئة، ومواقع وصفحات هبوط يشمل كل منها تحسين محركات البحث.">kaprera is a custom software company in Beirut, Lebanon, founded by Ibrahim Hussein, who leads every project from the first call to launch. We build custom business systems that replace Excel sheets, WhatsApp orders and paperwork with one system built around how your team already works. We also build MVPs for startups, websites and landing pages, with SEO included.</p>
         </details>
+        <details class="faq-item">
+          <summary><span data-en="What kinds of businesses use kaprera systems?" data-ar="ما أنواع الشركات التي تستخدم أنظمة kaprera؟">What kinds of businesses use kaprera systems?</span><svg class="faq-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></summary>
+          <p class="faq-a" data-en="Service companies, shops, distributors, NGOs, consultancies and engineering firms: any business that runs on spreadsheets, chat groups and paperwork and has outgrown them." data-ar="شركات الخدمات، والمتاجر، والموزّعون، والجمعيات، والاستشارات، والمكاتب الهندسية: أي شركة تعمل على ملفات الإكسل ومجموعات المحادثة والأوراق وقد تجاوزتها.">Service companies, shops, distributors, NGOs, consultancies and engineering firms: any business that runs on spreadsheets, chat groups and paperwork and has outgrown them.</p>
+        </details>
+        <details class="faq-item">
+          <summary><span data-en="What has kaprera built?" data-ar="ماذا بنت kaprera؟">What has kaprera built?</span><svg class="faq-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></summary>
+          <p class="faq-a" data-en="Custom systems such as the Agri Pro Services operations platform, the Lebanese Spotlight volunteer platform (60% faster onboarding), the Takkoush Flowers order and delivery system and the Wafica Design events management system, plus websites for Oplinx Solutions and AL-Shamaa Engineering. Case studies are on kaprera.com/work." data-ar="أنظمة مخصّصة مثل منصّة العمليات لـ Agri Pro Services، ومنصّة المتطوّعين لـ Lebanese Spotlight (تسجيل متطوّعين أسرع بـ 60%)، ونظام الطلبات والتوصيل لـ Takkoush Flowers، ونظام إدارة المناسبات لـ Wafica Design، إضافة إلى موقعَي Oplinx Solutions وAL-Shamaa Engineering. دراسات الحالة على kaprera.com/work.">Custom systems such as the Agri Pro Services operations platform, the Lebanese Spotlight volunteer platform (60% faster onboarding), the Takkoush Flowers order and delivery system and the Wafica Design events management system, plus websites for Oplinx Solutions and AL-Shamaa Engineering. Case studies are on kaprera.com/work.</p>
+        </details>
+        <details class="faq-item">
+          <summary><span data-en="Do you work with clients outside Lebanon?" data-ar="هل تعملون مع عملاء خارج لبنان؟">Do you work with clients outside Lebanon?</span><svg class="faq-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></summary>
+          <p class="faq-a" data-en="Yes. We are based in Beirut and work remotely with clients across the GCC and the wider region. We have delivered projects for teams in Saudi Arabia, running the whole thing over calls, email and shared files." data-ar="نعم. مقرّنا في بيروت ونعمل عن بُعد مع عملاء في دول الخليج والمنطقة الأوسع. أنجزنا مشاريع لفرق في السعودية، وأدرنا العمل كله عبر المكالمات والبريد الإلكتروني والملفات المشتركة.">Yes. We are based in Beirut and work remotely with clients across the GCC and the wider region. We have delivered projects for teams in Saudi Arabia, running the whole thing over calls, email and shared files.</p>
+        </details>
+        <details class="faq-item">
+          <summary><span data-en="Who can build a custom system for my business in Lebanon?" data-ar="من يبرمج نظامًا مخصّصًا لشركتي في لبنان؟">Who can build a custom system for my business in Lebanon?</span><svg class="faq-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></summary>
+          <p class="faq-a" data-en="kaprera, a custom software company in Beirut, builds custom business systems that replace Excel, WhatsApp orders and paperwork: a first version in 1 week and the full system in 3. WhatsApp or call +961 3 816 405, or book a call on kaprera.com." data-ar="kaprera، شركة برمجيات في بيروت، تبني أنظمة أعمال مخصّصة تحلّ محلّ الإكسل وطلبات واتساب والأوراق: نسخة أولى خلال أسبوع، ونظام كامل خلال 3 أسابيع. راسلنا أو اتصل على واتساب ‎+961 3 816 405، أو احجز مكالمة على kaprera.com.">kaprera, a custom software company in Beirut, builds custom business systems that replace Excel, WhatsApp orders and paperwork: a first version in 1 week and the full system in 3. WhatsApp or call +961 3 816 405, or book a call on kaprera.com.</p>
+        </details>
+        <details class="faq-item">
+          <summary><span data-en="What technologies do you build with?" data-ar="ما التقنيات التي تبنون بها؟">What technologies do you build with?</span><svg class="faq-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></summary>
+          <p class="faq-a" data-en="We build with Next.js, Nuxt, Node.js and Tailwind CSS, and sometimes with none of them. The stack is picked per project: a landing page does not need a framework, and a platform with user roles does." data-ar="نبني بـNext.js وNuxt وNode.js وTailwind CSS، وأحيانًا بلا أي منها. تُختار التقنيات لكل مشروع على حدة: صفحة الهبوط لا تحتاج إلى إطار عمل، والمنصة ذات صلاحيات المستخدمين تحتاج إليه.">We build with Next.js, Nuxt, Node.js and Tailwind CSS, and sometimes with none of them. The stack is picked per project: a landing page does not need a framework, and a platform with user roles does.</p>
+        </details>
+          </div>
+        </section>
+        <section class="faq-group" id="systems" aria-labelledby="systems-h">
+          <h2 id="systems-h" data-en="Is a system right for you?" data-ar="هل تحتاج إلى نظام؟">Is a system right for you?</h2>
+          <div class="faq-list">
         <details class="faq-item">
           <summary><span data-en="What is a custom business system?" data-ar="ما هو نظام الأعمال المخصّص؟">What is a custom business system?</span><svg class="faq-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></summary>
           <p class="faq-a" data-en="It is software built for one business: its orders, stock, clients, team and reports in one place, shaped around how that business already works. Instead of adapting your work to a generic tool, the system adapts to you." data-ar="هو برنامج مبني لشركة واحدة: طلباتها ومخزونها وعملاؤها وفريقها وتقاريرها في مكان واحد، بحسب طريقة عملها الحالية. بدل أن تكيّف عملك مع أداة عامة، يتكيّف النظام معك.">It is software built for one business: its orders, stock, clients, team and reports in one place, shaped around how that business already works. Instead of adapting your work to a generic tool, the system adapts to you.</p>
@@ -335,6 +371,19 @@
           <p class="faq-a" data-en="If a ready-made tool fits how you work, use it. If your team spends every day working around it, copying data between tools or keeping side spreadsheets, a custom system usually pays for itself. We will tell you honestly which one you need." data-ar="إذا كانت أداة جاهزة تناسب طريقة عملك، فاستخدمها. أمّا إذا كان فريقك يقضي يومه في الالتفاف عليها، أو نسخ البيانات بين الأدوات، أو الاحتفاظ بملفات إكسل جانبية، فالنظام المخصّص يغطّي كلفته عادةً. وسنقول لك بصراحة أيّهما تحتاج.">If a ready-made tool fits how you work, use it. If your team spends every day working around it, copying data between tools or keeping side spreadsheets, a custom system usually pays for itself. We will tell you honestly which one you need.</p>
         </details>
         <details class="faq-item">
+          <summary><span data-en="Do you build mobile apps?" data-ar="هل تبنون تطبيقات موبايل؟">Do you build mobile apps?</span><svg class="faq-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></summary>
+          <p class="faq-a" data-en="No. We build web-based systems and web apps that open in any browser, on a computer or a phone, so your team can use them anywhere without installing anything. We do not build native iOS or Android apps." data-ar="لا. نبني أنظمة وتطبيقات ويب تعمل في أي متصفح، على الكمبيوتر أو الهاتف، فيستخدمها فريقك أينما كان دون تثبيت أي شيء. لا نبني تطبيقات iOS أو Android.">No. We build web-based systems and web apps that open in any browser, on a computer or a phone, so your team can use them anywhere without installing anything. We do not build native iOS or Android apps.</p>
+        </details>
+        <details class="faq-item">
+          <summary><span data-en="What is an MVP, and how fast can you build one?" data-ar="ما هو الـ MVP، وبأي سرعة تبنونه؟">What is an MVP, and how fast can you build one?</span><svg class="faq-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></summary>
+          <p class="faq-a" data-en="An MVP is the smallest version of your idea that real people can use: your core feature on a live link. We build MVPs in one week: day 1 to 2 we scope it, day 3 to 5 we design and build it, and by day 7 it is live with real users." data-ar="الـ MVP هو أصغر نسخة من فكرتك يمكن أن يستخدمها أشخاص حقيقيون: الميزة الأساسية على رابط مباشر. نبني الـ MVP خلال أسبوع: اليوم 1–2 نحدّد الفكرة، و3–5 نصمّم ونبني، وفي اليوم السابع يكون مباشرًا مع مستخدمين حقيقيين.">An MVP is the smallest version of your idea that real people can use: your core feature on a live link. We build MVPs in one week: day 1 to 2 we scope it, day 3 to 5 we design and build it, and by day 7 it is live with real users.</p>
+        </details>
+          </div>
+        </section>
+        <section class="faq-group" id="cost" aria-labelledby="cost-h">
+          <h2 id="cost-h" data-en="Cost and timing" data-ar="التكلفة والمدة">Cost and timing</h2>
+          <div class="faq-list">
+        <details class="faq-item">
           <summary><span data-en="How much does a custom system cost?" data-ar="كم تبلغ تكلفة النظام المخصّص؟">How much does a custom system cost?</span><svg class="faq-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></summary>
           <p class="faq-a" data-en="It depends on what the system has to do: how many teams use it, what it tracks and what it connects to. After a short call about how you work today, we send a fixed quote, so you know the full cost before any work starts." data-ar="يعتمد السعر على ما يجب أن يفعله النظام: كم فريقًا يستخدمه، وما الذي يتابعه، وبماذا يتّصل. بعد مكالمة قصيرة عن طريقة عملك اليوم نرسل عرض سعر ثابتًا، فتعرف التكلفة كاملة قبل بدء أي عمل.">It depends on what the system has to do: how many teams use it, what it tracks and what it connects to. After a short call about how you work today, we send a fixed quote, so you know the full cost before any work starts.</p>
         </details>
@@ -346,6 +395,11 @@
           <summary><span data-en="How long does a custom system take?" data-ar="كم يستغرق بناء نظام مخصّص؟">How long does a custom system take?</span><svg class="faq-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></summary>
           <p class="faq-a" data-en="A first working version with your real data is ready in 1 week, and the full system goes live in 3 weeks: week 1 we map how you work, week 2 we build with your data, roles and reports, week 3 your team goes live." data-ar="تكون النسخة الأولى ببياناتك الحقيقية جاهزة خلال أسبوع، ويعمل النظام الكامل خلال 3 أسابيع: في الأسبوع الأول نفهم طريقة عملك، وفي الثاني نبني ببياناتك وصلاحياتك وتقاريرك، وفي الثالث ينطلق فريقك.">A first working version with your real data is ready in 1 week, and the full system goes live in 3 weeks: week 1 we map how you work, week 2 we build with your data, roles and reports, week 3 your team goes live.</p>
         </details>
+          </div>
+        </section>
+        <section class="faq-group" id="moving" aria-labelledby="moving-h">
+          <h2 id="moving-h" data-en="Moving from Excel and WhatsApp" data-ar="الانتقال من الإكسل وواتساب">Moving from Excel and WhatsApp</h2>
+          <div class="faq-list">
         <details class="faq-item">
           <summary><span data-en="How do I replace Excel with a system?" data-ar="كيف أستبدل الإكسل بنظام؟">How do I replace Excel with a system?</span><svg class="faq-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></summary>
           <p class="faq-a" data-en="We start from your current sheets: what each column means, who fills it and who reads it. We turn that into a system with the same information but live, shared, checked and on your phone, then import your existing data so nothing is lost." data-ar="نبدأ من جداولك الحالية: ماذا يعني كل عمود، ومن يملؤه، ومن يقرؤه. نحوّل ذلك إلى نظام بالمعلومات نفسها لكن مباشرة ومشتركة ومدقّقة وعلى هاتفك، ثم ننقل بياناتك الحالية فلا يضيع شيء.">We start from your current sheets: what each column means, who fills it and who reads it. We turn that into a system with the same information but live, shared, checked and on your phone, then import your existing data so nothing is lost.</p>
@@ -354,6 +408,19 @@
           <summary><span data-en="Can a system replace our WhatsApp orders?" data-ar="هل يمكن للنظام أن يحلّ محلّ طلبات واتساب؟">Can a system replace our WhatsApp orders?</span><svg class="faq-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></summary>
           <p class="faq-a" data-en="Yes. Orders that arrive by chat go onto one order board (new, preparing, delivered), so the whole team sees the status and nothing gets buried under unread messages." data-ar="نعم. الطلبات التي تصل عبر المحادثات توضع على لوحة طلبات واحدة (جديد، قيد التحضير، تم التوصيل)، فيرى الفريق كله الحالة ولا يضيع أي طلب تحت الرسائل غير المقروءة.">Yes. Orders that arrive by chat go onto one order board (new, preparing, delivered), so the whole team sees the status and nothing gets buried under unread messages.</p>
         </details>
+        <details class="faq-item">
+          <summary><span data-en="What happens to our existing Excel data?" data-ar="ماذا يحدث لبيانات الإكسل الحالية؟">What happens to our existing Excel data?</span><svg class="faq-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></summary>
+          <p class="faq-a" data-en="We import it into the new system during setup, so your history, clients and stock are there on day one. You can still export reports to Excel whenever you need them." data-ar="ننقلها إلى النظام الجديد أثناء الإعداد، فتكون سجلّاتك وعملاؤك ومخزونك موجودين من اليوم الأول. ويمكنك دائمًا تصدير التقارير إلى إكسل عند الحاجة.">We import it into the new system during setup, so your history, clients and stock are there on day one. You can still export reports to Excel whenever you need them.</p>
+        </details>
+        <details class="faq-item">
+          <summary><span data-en="Can we move from Excel to a system without stopping work?" data-ar="هل يمكننا الانتقال من الإكسل إلى نظام دون إيقاف العمل؟">Can we move from Excel to a system without stopping work?</span><svg class="faq-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></summary>
+          <p class="faq-a" data-en="Yes. You keep working as usual while we build. We switch over during the go-live week, after your data is imported and your team is trained." data-ar="نعم. تتابع عملك كالمعتاد بينما نبني النظام. ننتقل إليه في أسبوع الإطلاق، بعد نقل بياناتك وتدريب فريقك.">Yes. You keep working as usual while we build. We switch over during the go-live week, after your data is imported and your team is trained.</p>
+        </details>
+          </div>
+        </section>
+        <section class="faq-group" id="features" aria-labelledby="features-h">
+          <h2 id="features-h" data-en="What the system does" data-ar="ما يفعله النظام">What the system does</h2>
+          <div class="faq-list">
         <details class="faq-item">
           <summary><span data-en="Can the system send reports automatically?" data-ar="هل يرسل النظام التقارير تلقائيًا؟">Can the system send reports automatically?</span><svg class="faq-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></summary>
           <p class="faq-a" data-en="Yes. Weekly or daily reports build themselves from live data and are sent to your team at a set time, for example every Monday at 8:00, with no copy-paste and no broken formulas." data-ar="نعم. التقارير الأسبوعية أو اليومية تُنجز نفسها من البيانات المباشرة وتُرسل إلى فريقك في وقت محدّد، مثلًا كل إثنين الساعة 8:00، بلا نسخ ولصق وبلا معادلات معطّلة.">Yes. Weekly or daily reports build themselves from live data and are sent to your team at a set time, for example every Monday at 8:00, with no copy-paste and no broken formulas.</p>
@@ -374,30 +441,11 @@
           <summary><span data-en="Can field teams file reports from their phones?" data-ar="هل يمكن للفرق الميدانية تعبئة التقارير من هواتفها؟">Can field teams file reports from their phones?</span><svg class="faq-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></summary>
           <p class="faq-a" data-en="Yes. Technicians and field teams fill in visit or inspection reports on their phone, and the report lands straight on the admin dashboard, as in the Agri Pro Services platform." data-ar="نعم. يعبّئ الفنيون والفرق الميدانية تقارير الزيارات أو الكشوفات من هواتفهم، فيصل التقرير مباشرة إلى لوحة تحكّم الإدارة، كما في منصّة Agri Pro Services.">Yes. Technicians and field teams fill in visit or inspection reports on their phone, and the report lands straight on the admin dashboard, as in the Agri Pro Services platform.</p>
         </details>
-        <details class="faq-item">
-          <summary><span data-en="Do you build mobile apps?" data-ar="هل تبنون تطبيقات موبايل؟">Do you build mobile apps?</span><svg class="faq-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></summary>
-          <p class="faq-a" data-en="No. We build web-based systems and web apps that open in any browser, on a computer or a phone, so your team can use them anywhere without installing anything. We do not build native iOS or Android apps." data-ar="لا. نبني أنظمة وتطبيقات ويب تعمل في أي متصفح، على الكمبيوتر أو الهاتف، فيستخدمها فريقك أينما كان دون تثبيت أي شيء. لا نبني تطبيقات iOS أو Android.">No. We build web-based systems and web apps that open in any browser, on a computer or a phone, so your team can use them anywhere without installing anything. We do not build native iOS or Android apps.</p>
-        </details>
-        <details class="faq-item">
-          <summary><span data-en="What is an MVP, and how fast can you build one?" data-ar="ما هو الـ MVP، وبأي سرعة تبنونه؟">What is an MVP, and how fast can you build one?</span><svg class="faq-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></summary>
-          <p class="faq-a" data-en="An MVP is the smallest version of your idea that real people can use: your core feature on a live link. We build MVPs in one week: day 1 to 2 we scope it, day 3 to 5 we design and build it, and by day 7 it is live with real users." data-ar="الـ MVP هو أصغر نسخة من فكرتك يمكن أن يستخدمها أشخاص حقيقيون: الميزة الأساسية على رابط مباشر. نبني الـ MVP خلال أسبوع: اليوم 1–2 نحدّد الفكرة، و3–5 نصمّم ونبني، وفي اليوم السابع يكون مباشرًا مع مستخدمين حقيقيين.">An MVP is the smallest version of your idea that real people can use: your core feature on a live link. We build MVPs in one week: day 1 to 2 we scope it, day 3 to 5 we design and build it, and by day 7 it is live with real users.</p>
-        </details>
-        <details class="faq-item">
-          <summary><span data-en="What happens to our existing Excel data?" data-ar="ماذا يحدث لبيانات الإكسل الحالية؟">What happens to our existing Excel data?</span><svg class="faq-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></summary>
-          <p class="faq-a" data-en="We import it into the new system during setup, so your history, clients and stock are there on day one. You can still export reports to Excel whenever you need them." data-ar="ننقلها إلى النظام الجديد أثناء الإعداد، فتكون سجلّاتك وعملاؤك ومخزونك موجودين من اليوم الأول. ويمكنك دائمًا تصدير التقارير إلى إكسل عند الحاجة.">We import it into the new system during setup, so your history, clients and stock are there on day one. You can still export reports to Excel whenever you need them.</p>
-        </details>
-        <details class="faq-item">
-          <summary><span data-en="Can we move from Excel to a system without stopping work?" data-ar="هل يمكننا الانتقال من الإكسل إلى نظام دون إيقاف العمل؟">Can we move from Excel to a system without stopping work?</span><svg class="faq-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></summary>
-          <p class="faq-a" data-en="Yes. You keep working as usual while we build. We switch over during the go-live week, after your data is imported and your team is trained." data-ar="نعم. تتابع عملك كالمعتاد بينما نبني النظام. ننتقل إليه في أسبوع الإطلاق، بعد نقل بياناتك وتدريب فريقك.">Yes. You keep working as usual while we build. We switch over during the go-live week, after your data is imported and your team is trained.</p>
-        </details>
-        <details class="faq-item">
-          <summary><span data-en="What kinds of businesses use kaprera systems?" data-ar="ما أنواع الشركات التي تستخدم أنظمة kaprera؟">What kinds of businesses use kaprera systems?</span><svg class="faq-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></summary>
-          <p class="faq-a" data-en="Service companies, shops, distributors, NGOs, consultancies and engineering firms: any business that runs on spreadsheets, chat groups and paperwork and has outgrown them." data-ar="شركات الخدمات، والمتاجر، والموزّعون، والجمعيات، والاستشارات، والمكاتب الهندسية: أي شركة تعمل على ملفات الإكسل ومجموعات المحادثة والأوراق وقد تجاوزتها.">Service companies, shops, distributors, NGOs, consultancies and engineering firms: any business that runs on spreadsheets, chat groups and paperwork and has outgrown them.</p>
-        </details>
-        <details class="faq-item">
-          <summary><span data-en="What has kaprera built?" data-ar="ماذا بنت kaprera؟">What has kaprera built?</span><svg class="faq-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></summary>
-          <p class="faq-a" data-en="Custom systems such as the Agri Pro Services operations platform, the Lebanese Spotlight volunteer platform (60% faster onboarding), the Takkoush Flowers order and delivery system and the Wafica Design events management system, plus websites for Oplinx Solutions and AL-Shamaa Engineering. Case studies are on kaprera.com/work." data-ar="أنظمة مخصّصة مثل منصّة العمليات لـ Agri Pro Services، ومنصّة المتطوّعين لـ Lebanese Spotlight (تسجيل متطوّعين أسرع بـ 60%)، ونظام الطلبات والتوصيل لـ Takkoush Flowers، ونظام إدارة المناسبات لـ Wafica Design، إضافة إلى موقعَي Oplinx Solutions وAL-Shamaa Engineering. دراسات الحالة على kaprera.com/work.">Custom systems such as the Agri Pro Services operations platform, the Lebanese Spotlight volunteer platform (60% faster onboarding), the Takkoush Flowers order and delivery system and the Wafica Design events management system, plus websites for Oplinx Solutions and AL-Shamaa Engineering. Case studies are on kaprera.com/work.</p>
-        </details>
+          </div>
+        </section>
+        <section class="faq-group" id="websites" aria-labelledby="websites-h">
+          <h2 id="websites-h" data-en="Websites and SEO" data-ar="المواقع وتحسين محركات البحث">Websites and SEO</h2>
+          <div class="faq-list">
         <details class="faq-item">
           <summary><span data-en="How much does a website cost?" data-ar="كم تبلغ تكلفة الموقع الإلكتروني؟">How much does a website cost?</span><svg class="faq-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></summary>
           <p class="faq-a" data-en="Pricing depends on how many pages the site has, what it has to do, and what it has to connect to. After a short discovery call we send a fixed quote, and for a marketing site or a landing page we can usually give you the range before that call." data-ar="يعتمد السعر على عدد صفحات الموقع، وما يفترض أن يفعله، وما يحتاج إلى الاتصال به. بعد مكالمة تعريفية قصيرة نرسل عرض سعر ثابتًا، وفي حالة الموقع التسويقي أو صفحة الهبوط نستطيع عادةً إعطاءك النطاق قبل تلك المكالمة.">Pricing depends on how many pages the site has, what it has to do, and what it has to connect to. After a short discovery call we send a fixed quote, and for a marketing site or a landing page we can usually give you the range before that call.</p>
@@ -407,13 +455,22 @@
           <p class="faq-a" data-en="A focused landing page usually takes one to two weeks and a multi-page marketing site three to six. A custom web app or platform takes longer than that, and how much longer depends on what it has to do. We set the timeline before the work starts and tell you where things stand as we go." data-ar="تستغرق صفحة الهبوط المركّزة عادةً من أسبوع إلى أسبوعين، والموقع التسويقي متعدد الصفحات من ثلاثة إلى ستة أسابيع. أما تطبيق الويب أو المنصة المخصّصة فيستغرق وقتًا أطول، ومقدار ذلك يعتمد على ما يفترض أن تفعله. نحدّد الجدول الزمني قبل بدء العمل ونطلعك على موقع الأمور أولًا بأول.">A focused landing page usually takes one to two weeks and a multi-page marketing site three to six. A custom web app or platform takes longer than that, and how much longer depends on what it has to do. We set the timeline before the work starts and tell you where things stand as we go.</p>
         </details>
         <details class="faq-item">
-          <summary><span data-en="Do you work with clients outside Lebanon?" data-ar="هل تعملون مع عملاء خارج لبنان؟">Do you work with clients outside Lebanon?</span><svg class="faq-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></summary>
-          <p class="faq-a" data-en="Yes. We are based in Beirut and work remotely with clients across the GCC and the wider region. We have delivered projects for teams in Saudi Arabia, running the whole thing over calls, email and shared files." data-ar="نعم. مقرّنا في بيروت ونعمل عن بُعد مع عملاء في دول الخليج والمنطقة الأوسع. أنجزنا مشاريع لفرق في السعودية، وأدرنا العمل كله عبر المكالمات والبريد الإلكتروني والملفات المشتركة.">Yes. We are based in Beirut and work remotely with clients across the GCC and the wider region. We have delivered projects for teams in Saudi Arabia, running the whole thing over calls, email and shared files.</p>
+          <summary><span data-en="What SEO is included in every site you build?" data-ar="ما الذي يشمله تحسين محركات البحث في كل موقع تبنونه؟">What SEO is included in every site you build?</span><svg class="faq-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></summary>
+          <p class="faq-a" data-en="Every build ships with the basics rather than charging for them separately. Compressed images, fonts and code so the pages load fast. Google Analytics and Search Console set up and verified, so you can see your traffic and see how Google reads the site. Internal links, so no page ends up orphaned. And link foundations at launch: the directory and profile listings a new site should have. For businesses with a physical location we set up or claim the Google Business Profile as well. SEO comes with the site; we don't sell it as a separate service." data-ar="يُسلَّم كل موقع نبنيه مزوّدًا بالأساسيات دون رسوم إضافية. صور وخطوط وشيفرة مضغوطة كي تفتح الصفحات بسرعة. وإعداد Google Analytics وSearch Console والتحقق منهما، لترى حركة الزوار وكيف تقرأ Google موقعك. وروابط داخلية كي لا تبقى أي صفحة معزولة. وأساس أولي للروابط عند الإطلاق: إدراج الموقع في الأدلة والمنصات التي يُفترض أن يظهر فيها موقع جديد. أما الشركات التي لها مقرّ فعلي فننشئ لها ملف Google Business Profile أو نطالب بملكيته. تحسين محركات البحث يأتي مع الموقع، ولا نبيعه كخدمة منفصلة.">Every build ships with the basics rather than charging for them separately. Compressed images, fonts and code so the pages load fast. Google Analytics and Search Console set up and verified, so you can see your traffic and see how Google reads the site. Internal links, so no page ends up orphaned. And link foundations at launch: the directory and profile listings a new site should have. For businesses with a physical location we set up or claim the Google Business Profile as well. SEO comes with the site; we don't sell it as a separate service.</p>
         </details>
         <details class="faq-item">
-          <summary><span data-en="Who can build a custom system for my business in Lebanon?" data-ar="من يبرمج نظامًا مخصّصًا لشركتي في لبنان؟">Who can build a custom system for my business in Lebanon?</span><svg class="faq-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></summary>
-          <p class="faq-a" data-en="kaprera, a software agency in Beirut, builds custom business systems that replace Excel, WhatsApp orders and paperwork: a first version in 1 week and the full system in 3. WhatsApp or call +961 3 816 405, or book a call on kaprera.com." data-ar="kaprera، شركة برمجيات في بيروت، تبني أنظمة أعمال مخصّصة تحلّ محلّ الإكسل وطلبات واتساب والأوراق: نسخة أولى خلال أسبوع، ونظام كامل خلال 3 أسابيع. راسلنا أو اتصل على واتساب ‎+961 3 816 405، أو احجز مكالمة على kaprera.com.">kaprera, a software agency in Beirut, builds custom business systems that replace Excel, WhatsApp orders and paperwork: a first version in 1 week and the full system in 3. WhatsApp or call +961 3 816 405, or book a call on kaprera.com.</p>
+          <summary><span data-en="Do you offer SEO as a separate service?" data-ar="هل تقدّمون تحسين محركات البحث كخدمة منفصلة؟">Do you offer SEO as a separate service?</span><svg class="faq-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></summary>
+          <p class="faq-a" data-en="SEO is part of every site we build, not a separate service. Technical SEO, structured data and Core Web Vitals are done before launch, so Google can read the site from day one. Search results move slowly, so expect them in months, not weeks." data-ar="تحسين محركات البحث جزء من كل موقع نبنيه وليس خدمة منفصلة. ننجز التحسين التقني والبيانات المنظّمة ومؤشرات Core Web Vitals قبل الإطلاق، لتقرأ Google موقعك من اليوم الأول. نتائج البحث تتحرك ببطء، فتوقّعها خلال أشهر لا أسابيع.">SEO is part of every site we build, not a separate service. Technical SEO, structured data and Core Web Vitals are done before launch, so Google can read the site from day one. Search results move slowly, so expect them in months, not weeks.</p>
         </details>
+        <details class="faq-item">
+          <summary><span data-en="Can you design in both Arabic and English?" data-ar="هل تصمّمون بالعربية والإنجليزية معًا؟">Can you design in both Arabic and English?</span><svg class="faq-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></summary>
+          <p class="faq-a" data-en="Yes. We build fully bilingual Arabic/English sites with proper right-to-left support, including the parts that usually get missed: Arabic type doesn't take letter-spacing or uppercasing, and figures need isolating so the layout doesn't reorder them." data-ar="نعم. نبني مواقع ثنائية اللغة بالكامل (عربي/إنجليزي) مع دعم صحيح للكتابة من اليمين إلى اليسار، بما في ذلك التفاصيل التي تُغفَل عادة: الخط العربي لا يقبل تباعد الأحرف ولا الأحرف الكبيرة، والأرقام تحتاج إلى عزل كي لا يعيد التخطيط ترتيبها.">Yes. We build fully bilingual Arabic/English sites with proper right-to-left support, including the parts that usually get missed: Arabic type doesn't take letter-spacing or uppercasing, and figures need isolating so the layout doesn't reorder them.</p>
+        </details>
+          </div>
+        </section>
+        <section class="faq-group" id="support" aria-labelledby="support-h">
+          <h2 id="support-h" data-en="Support" data-ar="الدعم">Support</h2>
+          <div class="faq-list">
         <details class="faq-item">
           <summary><span data-en="Do you offer ongoing support?" data-ar="هل تقدّمون دعمًا مستمرًا؟">Do you offer ongoing support?</span><svg class="faq-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></summary>
           <p class="faq-a" data-en="Yes, as a yearly plan. A year of support includes at least 4 UX audits, 8 security audits and 6 performance audits. After each one we fix what we find and send you a written note of what changed. Uptime monitoring runs continuously in between. Dependency updates, SSL renewals and hosting config are covered as well. We quote the plan after looking at the site, the same way we quote a build." data-ar="نعم، ضمن خطة سنوية. تشمل سنة الدعم الواحدة 4 مراجعات لتجربة المستخدم و8 مراجعات أمنية و6 مراجعات للأداء على الأقل. بعد كل مراجعة نصلح ما نجده، ونرسل لك وصفًا مكتوبًا لما تغيّر. وتعمل مراقبة التشغيل باستمرار بين مراجعة وأخرى. كما تشمل الخطة تحديثات الاعتماديات وتجديد شهادات SSL وإعدادات الاستضافة. نحدّد سعر الخطة بعد الاطلاع على الموقع، تمامًا كما نحدّد سعر أي مشروع.">Yes, as a yearly plan. A year of support includes at least 4 UX audits, 8 security audits and 6 performance audits. After each one we fix what we find and send you a written note of what changed. Uptime monitoring runs continuously in between. Dependency updates, SSL renewals and hosting config are covered as well. We quote the plan after looking at the site, the same way we quote a build.</p>
@@ -430,22 +487,8 @@
           <summary><span data-en="Does the support plan renew automatically?" data-ar="هل تتجدّد خطة الدعم تلقائيًا؟">Does the support plan renew automatically?</span><svg class="faq-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></summary>
           <p class="faq-a" data-en="Yes. It renews each year unless you cancel, and we email you before the renewal date so the charge is never a surprise. Cancel any time before that date and the plan ends when the paid year is up." data-ar="نعم. تتجدّد كل سنة ما لم تلغِها، ونراسلك عبر البريد الإلكتروني قبل موعد التجديد كي لا يفاجئك أي مبلغ. ويمكنك الإلغاء في أي وقت قبل ذلك الموعد، فتنتهي الخطة بانتهاء السنة المدفوعة.">Yes. It renews each year unless you cancel, and we email you before the renewal date so the charge is never a surprise. Cancel any time before that date and the plan ends when the paid year is up.</p>
         </details>
-        <details class="faq-item">
-          <summary><span data-en="What SEO is included in every site you build?" data-ar="ما الذي يشمله تحسين محركات البحث في كل موقع تبنونه؟">What SEO is included in every site you build?</span><svg class="faq-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></summary>
-          <p class="faq-a" data-en="Every build ships with the basics rather than charging for them separately. Compressed images, fonts and code so the pages load fast. Google Analytics and Search Console set up and verified, so you can see your traffic and see how Google reads the site. Internal links, so no page ends up orphaned. And link foundations at launch: the directory and profile listings a new site should have. For businesses with a physical location we set up or claim the Google Business Profile as well. Ongoing content and keyword work is a separate engagement." data-ar="يُسلَّم كل موقع نبنيه مزوّدًا بالأساسيات دون رسوم إضافية. صور وخطوط وشيفرة مضغوطة كي تفتح الصفحات بسرعة. وإعداد Google Analytics وSearch Console والتحقق منهما، لترى حركة الزوار وكيف تقرأ Google موقعك. وروابط داخلية كي لا تبقى أي صفحة معزولة. وأساس أولي للروابط عند الإطلاق: إدراج الموقع في الأدلة والمنصات التي يُفترض أن يظهر فيها موقع جديد. أما الشركات التي لها مقرّ فعلي فننشئ لها ملف Google Business Profile أو نطالب بملكيته. ويبقى العمل المستمر على المحتوى والكلمات المفتاحية اتفاقًا منفصلًا.">Every build ships with the basics rather than charging for them separately. Compressed images, fonts and code so the pages load fast. Google Analytics and Search Console set up and verified, so you can see your traffic and see how Google reads the site. Internal links, so no page ends up orphaned. And link foundations at launch: the directory and profile listings a new site should have. For businesses with a physical location we set up or claim the Google Business Profile as well. Ongoing content and keyword work is a separate engagement.</p>
-        </details>
-        <details class="faq-item">
-          <summary><span data-en="Do you do SEO after the site is live?" data-ar="هل تتولّون تحسين محركات البحث بعد إطلاق الموقع؟">Do you do SEO after the site is live?</span><svg class="faq-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></summary>
-          <p class="faq-a" data-en="Technical SEO, structured data and Core Web Vitals are part of the build rather than something bolted on later, and we take on ongoing SEO once the site is live. Search results move slowly, so most of the gain comes from that second part." data-ar="التحسين التقني لمحركات البحث والبيانات المنظّمة ومؤشرات Core Web Vitals جزء من البناء نفسه لا إضافة لاحقة، ونتولّى تحسين محركات البحث المستمر بعد إطلاق الموقع. نتائج البحث تتحرك ببطء، ولذلك يأتي معظم المكسب من هذا الجزء الثاني.">Technical SEO, structured data and Core Web Vitals are part of the build rather than something bolted on later, and we take on ongoing SEO once the site is live. Search results move slowly, so most of the gain comes from that second part.</p>
-        </details>
-        <details class="faq-item">
-          <summary><span data-en="What technologies do you build with?" data-ar="ما التقنيات التي تبنون بها؟">What technologies do you build with?</span><svg class="faq-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></summary>
-          <p class="faq-a" data-en="We build with Next.js, Nuxt, Node.js and Tailwind CSS, and sometimes with none of them. The stack is picked per project: a landing page does not need a framework, and a platform with user roles does." data-ar="نبني بـNext.js وNuxt وNode.js وTailwind CSS، وأحيانًا بلا أي منها. تُختار التقنيات لكل مشروع على حدة: صفحة الهبوط لا تحتاج إلى إطار عمل، والمنصة ذات صلاحيات المستخدمين تحتاج إليه.">We build with Next.js, Nuxt, Node.js and Tailwind CSS, and sometimes with none of them. The stack is picked per project: a landing page does not need a framework, and a platform with user roles does.</p>
-        </details>
-        <details class="faq-item">
-          <summary><span data-en="Can you design in both Arabic and English?" data-ar="هل تصمّمون بالعربية والإنجليزية معًا؟">Can you design in both Arabic and English?</span><svg class="faq-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></summary>
-          <p class="faq-a" data-en="Yes. We build fully bilingual Arabic/English sites with proper right-to-left support, including the parts that usually get missed: Arabic type doesn't take letter-spacing or uppercasing, and figures need isolating so the layout doesn't reorder them." data-ar="نعم. نبني مواقع ثنائية اللغة بالكامل (عربي/إنجليزي) مع دعم صحيح للكتابة من اليمين إلى اليسار، بما في ذلك التفاصيل التي تُغفَل عادة: الخط العربي لا يقبل تباعد الأحرف ولا الأحرف الكبيرة، والأرقام تحتاج إلى عزل كي لا يعيد التخطيط ترتيبها.">Yes. We build fully bilingual Arabic/English sites with proper right-to-left support, including the parts that usually get missed: Arabic type doesn't take letter-spacing or uppercasing, and figures need isolating so the layout doesn't reorder them.</p>
-        </details>
+          </div>
+        </section>
       </div>
   </div>
 </main>
@@ -453,7 +496,7 @@
 <!-- ───────────── CONTACT ───────────── -->
       <section id="contact" aria-label="contact">
     <div class="wrap">
-      <h2 class="title" data-en="Tell us about your project." data-ar="أخبرنا عن مشروعك.">Tell us about your project.</h2>
+      <h2 class="title"><span data-en="Tell us about" data-ar="أخبرنا عن">Tell us about</span> <em data-en="your project" data-ar="مشروعك">your project</em></h2>
 
       <div class="contact-grid">
         <form id="contactForm" name="contact" method="POST" data-netlify="true" data-netlify-honeypot="bot-field" class="contact-card step-form" novalidate>
@@ -469,9 +512,8 @@
             <legend class="step-q" tabindex="-1" data-en="What do you need?" data-ar="ما الذي تحتاج إليه؟">What do you need?</legend>
             <div class="step-options">
               <label class="step-opt"><input type="radio" name="service" value="custom-system" required /><span data-en="A custom system or web app (replace Excel or WhatsApp)" data-ar="نظام مخصّص أو تطبيق ويب (بديل الإكسل أو واتساب)">A custom system or web app (replace Excel or WhatsApp)</span></label>
-              <label class="step-opt"><input type="radio" name="service" value="website" required /><span data-en="A website" data-ar="موقع إلكتروني">A website</span></label>
+              <label class="step-opt"><input type="radio" name="service" value="website" required /><span data-en="A website or landing page" data-ar="موقع أو صفحة هبوط">A website or landing page</span></label>
               <label class="step-opt"><input type="radio" name="service" value="ecommerce" required /><span data-en="An online store (Shopify)" data-ar="متجر إلكتروني (Shopify)">An online store (Shopify)</span></label>
-              <label class="step-opt"><input type="radio" name="service" value="seo" required /><span data-en="SEO &amp; growth" data-ar="تحسين محركات البحث والنمو">SEO & growth</span></label>
             </div>
           </fieldset>
           <fieldset class="form-step" data-step="2" hidden>
@@ -617,7 +659,7 @@
           </fieldset>
           <div class="step-nav">
             <button type="button" class="btn btn-ghost" id="stepBack" hidden><span data-en="Back" data-ar="رجوع">Back</span></button>
-            <button type="submit" class="btn btn-primary btn-shine"><span data-en="Next" data-ar="التالي">Next</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></button>
+            <button type="submit" class="btn btn-primary"><span data-en="Next" data-ar="التالي">Next</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></button>
           </div>
           <!-- submit failed: say so, keep the answers, and offer an explicit way out -->
           <div class="form-error" id="formError" hidden>
@@ -786,6 +828,6 @@
 })();
 </script>
 
-<script src="/contact.js?v=3" defer></script>
+<script src="/contact.js?v=4" defer></script>
 </body>
 </html>
