@@ -4,64 +4,25 @@
    visitor hasn't asked for reduced motion, so a failed script or a
    reduce preference always leaves a complete, static page.
 
-   Uses the individual `translate` / `rotate` / `scale` properties rather
-   than `transform`, so parallax, magnetic pull and tilt compose with the
-   hover lifts and keyframe drifts the pages already run on `transform`. */
+   Uses the individual `translate` / `scale` properties rather than
+   `transform`, so reveals and the pressed state compose with each other. */
 
-:root { --m-ease: cubic-bezier(0.22, 1, 0.36, 1); --m-dur: .8s; --m-step: 80ms; }
-
-/* side-entering reveals start outside the column; clip (not hidden) so no
-   scroll container appears and sticky children keep working */
-html.motion main { overflow-x: clip; }
+:root { --m-ease: cubic-bezier(0.22, 1, 0.36, 1); --m-dur: .5s; --m-step: 50ms; }
 
 /* ── scroll reveals ──
-   [data-m="up|fade|scale|start|end|blur|mask"] reveals one element;
-   [data-m-stagger="<variant>"] reveals its children one after another.
+   [data-m] reveals one element: always the same short fade and rise;
+   [data-m-stagger] reveals its children one after another.
    motion.js adds .m-in on entry and .m-done once settled, which drops
    these rules so the element's own transitions (hover etc.) take over. */
 html.motion [data-m]:not(.m-done),
 html.motion [data-m-stagger]:not(.m-done) > * {
   transition:
     opacity var(--m-dur) var(--m-ease),
-    translate var(--m-dur) var(--m-ease),
-    scale var(--m-dur) var(--m-ease),
-    filter var(--m-dur) var(--m-ease);
+    translate var(--m-dur) var(--m-ease);
   transition-delay: calc(var(--m-i, 0) * var(--m-step) + var(--m-d, 0ms));
 }
 html.motion [data-m]:not(.m-in):not(.m-done),
-html.motion [data-m-stagger]:not(.m-in):not(.m-done) > * { opacity: 0; translate: 0 26px; }
-
-html.motion [data-m="fade"]:not(.m-in):not(.m-done),
-html.motion [data-m-stagger="fade"]:not(.m-in):not(.m-done) > * { translate: none; }
-
-html.motion [data-m="scale"]:not(.m-in):not(.m-done),
-html.motion [data-m-stagger="scale"]:not(.m-in):not(.m-done) > * { translate: 0 18px; scale: .94; }
-
-/* start/end follow the reading direction, so Arabic slides from the right */
-html.motion [data-m="start"]:not(.m-in):not(.m-done),
-html.motion [data-m-stagger="start"]:not(.m-in):not(.m-done) > * { translate: -34px 0; }
-html.motion [data-m="end"]:not(.m-in):not(.m-done),
-html.motion [data-m-stagger="end"]:not(.m-in):not(.m-done) > * { translate: 34px 0; }
-html.motion[dir="rtl"] [data-m="start"]:not(.m-in):not(.m-done),
-html.motion[dir="rtl"] [data-m-stagger="start"]:not(.m-in):not(.m-done) > * { translate: 34px 0; }
-html.motion[dir="rtl"] [data-m="end"]:not(.m-in):not(.m-done),
-html.motion[dir="rtl"] [data-m-stagger="end"]:not(.m-in):not(.m-done) > * { translate: -34px 0; }
-
-html.motion [data-m="blur"]:not(.m-in):not(.m-done),
-html.motion [data-m-stagger="blur"]:not(.m-in):not(.m-done) > * { translate: 0 14px; filter: blur(10px); }
-
-/* mask: the block rises out of a soft wipe, like type coming up from a
-   baseline. A gradient mask rather than clip-path, because a fully clipped
-   element never reports as intersecting and so would never be revealed */
-html.motion [data-m="mask"]:not(.m-done) {
-  -webkit-mask: linear-gradient(to bottom, #000 45%, transparent 55%) 0 100% / 100% 220% no-repeat;
-  mask: linear-gradient(to bottom, #000 45%, transparent 55%) 0 100% / 100% 220% no-repeat;
-  transition: opacity var(--m-dur) var(--m-ease), translate var(--m-dur) var(--m-ease),
-    -webkit-mask-position 1s var(--m-ease), mask-position 1s var(--m-ease);
-  transition-delay: var(--m-d, 0ms);
-}
-html.motion [data-m="mask"]:not(.m-in):not(.m-done) { opacity: 1; translate: 0 .35em; }
-html.motion [data-m="mask"].m-in:not(.m-done) { -webkit-mask-position: 0 0; mask-position: 0 0; }
+html.motion [data-m-stagger]:not(.m-in):not(.m-done) > * { opacity: 0; translate: 0 10px; }
 
 /* ── reading progress (long pages) ── */
 .m-progress {
@@ -72,21 +33,9 @@ html.motion [data-m="mask"].m-in:not(.m-done) { -webkit-mask-position: 0 0; mask
 }
 html[dir="rtl"] .m-progress { transform-origin: 100% 50%; }
 
-/* ── parallax + tilt + magnetic are driven from JS through these props ── */
-html.motion [data-m-parallax] { will-change: translate; }
-
 /* ── process rail (home): fills in as the steps scroll past ── */
 html.motion .steps .step::before {
-  background: linear-gradient(to right, var(--blue) calc(var(--m-rail, 0) * 100%), var(--hair) 0);
-}
-html.motion[dir="rtl"] .steps .step::before {
-  background: linear-gradient(to left, var(--blue) calc(var(--m-rail, 0) * 100%), var(--hair) 0);
-}
-@media (max-width: 960px) {
-  html.motion .steps .step::before,
-  html.motion[dir="rtl"] .steps .step::before {
-    background: linear-gradient(to bottom, var(--blue) calc(var(--m-rail, 0) * 100%), var(--hair) 0);
-  }
+  background: linear-gradient(to bottom, var(--blue) calc(var(--m-rail, 0) * 100%), var(--hair) 0);
 }
 
 /* ── FAQ: open/close eases its height where the browser can animate it
@@ -111,10 +60,6 @@ html.motion[dir="rtl"] .steps .step::before {
 }
 html[dir="rtl"] .m-link { background-position: 100% 100%, 100% 100%; }
 .m-link:hover, .m-link:focus-visible { background-size: 100% 1px, 100% 1px; }
-
-/* the case-study hero shot is oversized so its parallax drift never shows an edge */
-html.motion .shot picture { display: block; overflow: hidden; }
-html.motion .shot img[data-m-parallax] { scale: 1.08; }
 
 @media (prefers-reduced-motion: reduce) {
   .faq-item::details-content { transition: none; }
@@ -176,13 +121,6 @@ input[type="checkbox"]:checked, input[type="radio"]:checked { animation: m-pop .
 /* FAQ questions answer to the pointer before they're opened */
 .faq-item > summary { transition: color .2s; }
 .faq-item > summary:hover, .faq-item[open] > summary { color: var(--blue-text, #0079a8); }
-.faq-item > summary:hover .faq-ic { scale: 1.15; }
-.faq-ic { transition: transform .25s var(--m-ease), scale .25s var(--m-ease); }
-
-/* footer links slide a touch toward where they lead */
-.foot-col a { transition: opacity .2s, translate .25s var(--m-ease); }
-.foot-col a:hover { translate: 3px 0; }
-html[dir="rtl"] .foot-col a:hover { translate: -3px 0; }
 
 /* ── page-to-page: same-origin navigations cross-fade where the browser
       supports it (Chrome, Edge, Safari 18.2+); the header stays put ── */
@@ -200,8 +138,6 @@ html[dir="rtl"] .foot-col a:hover { translate: -3px 0; }
   form input:user-invalid:focus, form select:user-invalid:focus,
   input[type="checkbox"]:checked, input[type="radio"]:checked { animation: none; }
   form button[type="submit"]:disabled > span::after { animation-duration: 2s; }
-  .foot-col a:hover, html[dir="rtl"] .foot-col a:hover { translate: none; }
-  .faq-item > summary:hover .faq-ic { scale: none; }
 }
 
 /* ── theme + language switches (motion.js wraps them in a view transition) ── */

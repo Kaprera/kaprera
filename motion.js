@@ -1,7 +1,7 @@
 /* ── kaprera · shared motion layer ───────────────────────────────────────
-   Scroll reveals (single + staggered), parallax, a reading-progress bar,
-   the home page's process rail, count-up metrics, magnetic buttons and
-   card tilt. Pages opt in with data attributes; pages without them get
+   One scroll reveal (a short fade and rise, single or staggered), a
+   reading-progress bar, the home page's process rail, count-up metrics and
+   the pressed state. Pages opt in with data attributes; pages without them get
    sensible defaults from AUTO below, so the case studies and legal pages
    need no markup of their own.
 
@@ -70,7 +70,6 @@
     }, true);
   }
 
-  var finePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
   var $$ = function (sel, ctx) { return [].slice.call((ctx || document).querySelectorAll(sel)); };
   var clamp = function (v, a, b) { return Math.min(b, Math.max(a, v)); };
 
@@ -108,9 +107,6 @@
     });
   });
 
-  /* case-study hero shot drifts inside its frame; motion.css oversizes it */
-  $$('main .shot img').forEach(function (img) { img.setAttribute('data-m-parallax', '-0.06'); });
-
   /* links inside running copy get a drawn underline */
   $$('.legal .inner p a, .blk p a, .faq-a a').forEach(function (a) { a.classList.add('m-link'); });
 
@@ -121,7 +117,7 @@
       if (el.hasAttribute('data-m-stagger')) $$(':scope > *', el).forEach(function (c) { c.classList.add('m-done'); });
     }, ms);
   };
-  var DUR = 1000, STEP = 80;
+  var DUR = 500, STEP = 50;
   var io = new IntersectionObserver(function (entries) {
     entries.forEach(function (e) {
       if (!e.isIntersecting) return;
@@ -170,8 +166,7 @@
     cio.observe(el);
   });
 
-  /* ── scroll-linked: parallax, reading progress, process rail ── */
-  var parallax = $$('[data-m-parallax]');
+  /* ── scroll-linked: reading progress, process rail ── */
   var rail = document.querySelector('.steps');
   var railSteps = rail ? $$('.step', rail) : [];
   var progress = null;
@@ -188,19 +183,8 @@
     var vh = window.innerHeight;
 
     /* measure everything before writing anything, so layout runs once */
-    var rects = parallax.map(function (el) { return el.getBoundingClientRect(); });
     var max = progress ? document.documentElement.scrollHeight - vh : 0;
     var rr = railSteps.length > 1 ? rail.getBoundingClientRect() : null;
-
-    parallax.forEach(function (el, i) {
-      var r = rects[i];
-      if (r.bottom < -200 || r.top > vh + 200) return;
-      var f = parseFloat(el.getAttribute('data-m-parallax')) || 0.12;
-      var off = (r.top + r.height / 2 - vh / 2) * f;
-      /* an image drifting inside a frame stops before it would show an edge */
-      if (el.tagName === 'IMG') off = clamp(off, -r.height * 0.035, r.height * 0.035);
-      el.style.translate = '0 ' + off.toFixed(1) + 'px';
-    });
 
     if (progress) {
       progress.style.setProperty('--m-p', max > 0 ? clamp(window.scrollY / max, 0, 1).toFixed(4) : 0);
@@ -213,13 +197,14 @@
       var segs = railSteps.length - 1;
       railSteps.forEach(function (s, i) {
         s.style.setProperty('--m-rail', clamp(p * segs - i, 0, 1).toFixed(3));
+        s.classList.toggle('is-now', i === Math.floor(p * segs + 0.001));
       });
     }
   };
   var onScroll = function () {
     if (!ticking) { ticking = true; requestAnimationFrame(update); }
   };
-  if (parallax.length || progress || railSteps.length) {
+  if (progress || railSteps.length) {
     window.addEventListener('scroll', onScroll, { passive: true });
     window.addEventListener('resize', onScroll, { passive: true });
     /* the first measure waits for layout rather than forcing one mid-load */
@@ -247,9 +232,9 @@
   /* [selector, depth in %]; the nearest pressable ancestor wins, so a
      button inside a card presses the button, not the card */
   var PRESS = [
-    ['.case-shot, .more-card, .role-card, .case-row, .contact-card, .svc-panel', 1.5],
-    ['.btn, .nav-cta, .svc-cta, .fbtn, .step-opt, summary', 3.5],
-    ['button, [role="button"], .theme-toggle, .lang-toggle, .menu-btn, .social-link, .brand', 7]
+    ['.case-shot, .more-card, .role-card, .case-row', 1],
+    ['.btn, .nav-cta, .fbtn, .step-opt, summary', 2],
+    ['button, [role="button"], .theme-toggle, .lang-toggle, .menu-btn, .social-link, .brand', 3]
   ];
   var presses = new WeakMap(), held = null;
   var pressTarget = function (node) {
@@ -280,32 +265,4 @@
   document.addEventListener('pointerout', function (e) {
     if (held && e.target === held && !held.contains(e.relatedTarget)) release();
   }, { passive: true });
-
-  /* ── pointer effects: mouse and trackpad only ── */
-  if (!finePointer) return;
-
-  var track = function (el, set, k) {
-    el.addEventListener('pointermove', function (e) {
-      var r = el.getBoundingClientRect();
-      set(((e.clientX - r.left) / r.width - 0.5) * k[0], ((e.clientY - r.top) / r.height - 0.5) * k[1]);
-    });
-    el.addEventListener('pointerleave', function () { set(0, 0); });
-  };
-
-  /* magnetic: buttons lean a few px toward the cursor */
-  $$('.btn-primary, .nav-cta, [data-m-magnet]').forEach(function (el) {
-    track(el, spring(el, 'translate', function (x, y) { return x.toFixed(2) + 'px ' + y.toFixed(2) + 'px'; }), [10, 8]);
-  });
-
-  /* tilt: cards turn slightly toward the cursor. rotateX + rotateY folded
-     into one axis-angle `rotate`, which is exact enough at a few degrees */
-  $$('.case-shot, .more-card, .role-card, .c-shot, [data-m-tilt]').forEach(function (el) {
-    if (el.parentElement) el.parentElement.style.perspective = '1000px';
-    var max = el.classList.contains('case-shot') ? 10 : 8;
-    track(el, spring(el, 'rotate', function (x, y) {
-      var ax = -y, ay = x, mag = Math.sqrt(ax * ax + ay * ay);
-      if (mag < 0.001) return 'none';
-      return (ax / mag).toFixed(3) + ' ' + (ay / mag).toFixed(3) + ' 0 ' + mag.toFixed(2) + 'deg';
-    }), [max, max]);
-  });
 })();
