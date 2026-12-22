@@ -53,7 +53,7 @@
   "@context": "https://schema.org",
   "@type": "ProfessionalService",
   "name": "kaprera",
-  "description": "kaprera is a custom software company in Beirut, Lebanon. We replace Excel sheets, WhatsApp orders and paperwork with one system built around how a team already works, and automate the repetitive work: dashboards, order and stock management, client records and automatic reports. First version in 1 week, full system in 3 weeks. We also build websites and landing pages and do SEO.",
+  "description": "kaprera is a custom software company in Beirut, Lebanon. We replace Excel sheets, WhatsApp orders and paperwork with one system built around how a team already works, and automate the repetitive work: dashboards, order and stock management, client records and automatic reports. First version in 1 week, full system in 3 weeks. We also build websites and landing pages, with SEO included.",
   "url": "https://kaprera.com/",
   "logo": "https://kaprera.com/branding/logos/kaprera-logo.png",
   "image": "https://kaprera.com/branding/logos/kaprera-logo.png",
@@ -90,8 +90,7 @@
   "makesOffer": [
     { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Custom software development", "description": "One system that replaces Excel sheets, WhatsApp orders and paperwork and automates the repetitive work: dashboards, order and stock management, client records, field reports and automatic reports, built around how the team works. First version in 1 week, full system in 3 weeks.", "areaServed": "Lebanon" } },
     { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "MVP development", "description": "A working first version of a startup idea, live with real users in one week." } },
-    { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Websites and landing pages", "description": "Bilingual Arabic and English websites and landing pages that send every enquiry to WhatsApp or the business system." } },
-    { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "SEO", "description": "Technical SEO, structured data and local search for businesses in Lebanon." } }
+    { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Websites and landing pages", "description": "Bilingual Arabic and English websites and landing pages that send every enquiry to WhatsApp or the business system, with technical SEO and structured data included." } }
   ],
   "hasOfferCatalog": {
     "@type": "OfferCatalog",
@@ -99,8 +98,7 @@
     "itemListElement": [
       { "@type": "OfferCatalog", "name": "Custom software" },
       { "@type": "OfferCatalog", "name": "MVP development" },
-      { "@type": "OfferCatalog", "name": "Websites and landing pages" },
-      { "@type": "OfferCatalog", "name": "SEO" }
+      { "@type": "OfferCatalog", "name": "Websites and landing pages" }
     ]
   },
   "aggregateRating": {
@@ -279,12 +277,15 @@
 
 <!-- Latin UI fonts: self-hosted variable woff2 (no third-party request chain). Arabic (Cairo) is self-hosted too; its files are only fetched when Arabic text is on the page. -->
 <link rel="preload" as="font" type="font/woff2" href="/fonts/inter-latin.woff2" crossorigin />
-<link rel="preload" as="font" type="font/woff2" href="/fonts/jbm-latin.woff2" crossorigin />
+<link rel="preload" as="font" type="font/woff2" href="/fonts/montserrat-latin.woff2" crossorigin />
+<link rel="preload" as="font" type="font/woff2" href="/fonts/montserrat-latin-italic.woff2" crossorigin />
 <style>
   @font-face { font-family: 'Inter'; font-style: normal; font-weight: 400 900; font-display: swap; src: url('/fonts/inter-latin.woff2') format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
   @font-face { font-family: 'Inter'; font-style: normal; font-weight: 400 900; font-display: swap; src: url('/fonts/inter-latin-ext.woff2') format('woff2'); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF; }
   @font-face { font-family: 'JetBrains Mono'; font-style: normal; font-weight: 400 500; font-display: swap; src: url('/fonts/jbm-latin.woff2') format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
   @font-face { font-family: 'JetBrains Mono'; font-style: normal; font-weight: 400 500; font-display: swap; src: url('/fonts/jbm-latin-ext.woff2') format('woff2'); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+  @font-face { font-family: 'Montserrat'; font-style: normal; font-weight: 600 800; font-display: swap; src: url('/fonts/montserrat-latin.woff2') format('woff2'); }
+  @font-face { font-family: 'Montserrat'; font-style: italic; font-weight: 300; font-display: swap; src: url('/fonts/montserrat-latin-italic.woff2') format('woff2'); }
   @font-face { font-family: 'Cairo'; font-style: normal; font-weight: 400 900; font-display: swap; src: url('/fonts/cairo-arabic.woff2') format('woff2'); unicode-range: U+0600-06FF, U+0750-077F, U+0870-0891, U+0897-08E1, U+08E3-08FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FE74, U+FE76-FEFC, U+102E0-102FB, U+10E60-10E7E, U+10EC2-10EC7, U+10EC9-10EEE, U+10EF0-10EFF, U+1EE00-1EE03, U+1EE05-1EE1F, U+1EE21-1EE22, U+1EE24, U+1EE27, U+1EE29-1EE32, U+1EE34-1EE37, U+1EE39, U+1EE3B, U+1EE42, U+1EE47, U+1EE49, U+1EE4B, U+1EE4D-1EE4F, U+1EE51-1EE52, U+1EE54, U+1EE57, U+1EE59, U+1EE5B, U+1EE5D, U+1EE5F, U+1EE61-1EE62, U+1EE64, U+1EE67-1EE6A, U+1EE6C-1EE72, U+1EE74-1EE77, U+1EE79-1EE7C, U+1EE7E, U+1EE80-1EE89, U+1EE8B-1EE9B, U+1EEA1-1EEA3, U+1EEA5-1EEA9, U+1EEAB-1EEBB, U+1EEF0-1EEF1; }
   @font-face { font-family: 'Cairo'; font-style: normal; font-weight: 400 900; font-display: swap; src: url('/fonts/cairo-latin.woff2') format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
   @font-face { font-family: 'Cairo'; font-style: normal; font-weight: 400 900; font-display: swap; src: url('/fonts/cairo-latin-ext.woff2') format('woff2'); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
@@ -297,10 +298,16 @@
     --blue-text: var(--blue-dark); /* small-text accessible blue: 4.5:1 on light bg */
     --blue-fill: #0079a8; /* brand blue for surfaces under white text: 4.88:1 (WCAG 1.4.3) */
     --white: #ffffff;
-    --ink: #0a0a0a;
-    --muted: #5b5b5b;
-    --hair: #e6e6e6;
-    --bg-soft: #fafafa;
+    --ink: #0b1220;
+    --muted: #58595b;
+    --hair: #dfe7ec;
+    --bg-soft: #f3f9fc;
+    --sky: #14a6de;
+    --mist: #e6f4fa;
+    --navy: #0b1220;       /* brand Ink: the same in both themes */
+    --accent-type: var(--blue); /* the light-italic accent word, large type only */
+    --display: 'Montserrat', 'Inter', system-ui, sans-serif;
+    --mark: url('/branding/logos/kaprera-icon-mark.webp') center / contain no-repeat;
     --err-ink: #8d2f2f;   /* 4.5:1 on --err-bg */
     --err-bg: #fdf4f4;
     --err-line: #e4b4b4;
@@ -310,12 +317,14 @@
   }
 
   html[data-theme="dark"] {
-    --blue-text: var(--blue); /* on dark bg the brand blue itself passes 4.5:1 */
-    --white: #0d1117;
-    --ink: #e8eaed;
-    --muted: #9aa4ad;
-    --hair: #232a31;
-    --bg-soft: #161b22;
+    --blue-text: var(--sky); /* on dark bg the brand blue itself passes 4.5:1 */
+    --accent-type: var(--sky);
+    --mist: #14243a;
+    --white: #0b1220;
+    --ink: #eaf0f5;
+    --muted: #9fadba;
+    --hair: #22304a;
+    --bg-soft: #101a2c;
     --err-ink: #ff9d9d;   /* 4.5:1 on --err-bg in dark */
     --err-bg: #2a1618;
     --err-line: #5c2b2f;
@@ -366,93 +375,43 @@
 
   /* ── section label ── */
   .label {
-    display: inline-flex;
-    align-items: center;
-    gap: 10px;
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 13px;
-    letter-spacing: 0.04em;
-    color: var(--muted);
-    margin-bottom: 22px;
+    display: block;
+    font-family: var(--display); font-weight: 600;
+    font-size: 13px; line-height: 1.4;
+    letter-spacing: 0.14em; text-transform: uppercase;
+    color: var(--blue-text);
+    margin-bottom: 16px;
   }
-  .label .num { color: var(--blue-text); }
-  .label::before {
-    content: "";
-    width: 26px; height: 1px;
-    background: var(--blue);
-    display: inline-block;
-  }
+  html[lang="ar"] .label { letter-spacing: 0; font-size: 15px; }
 
   /* hidden means hidden: without this, any component rule that sets display
      (.form-sent is display:flex) overrides the attribute — which is how the
      "Thank you" confirmation ended up showing before anything was sent */
   [hidden] { display: none !important; }
 
-  .section { padding: 110px 0; border-top: 1px solid var(--hair); }
+  .section { padding: 112px 0; border-top: 1px solid var(--hair); }
 
   /* ── tinted, alive section backgrounds ── */
   #services, #testimonials { position: relative; overflow: hidden; }
   #services .wrap, #testimonials .wrap { position: relative; z-index: 1; }
 
-  /* services: soft grey base with a cool blue wash */
-  #services {
-    background:
-      radial-gradient(900px 520px at 10% -10%, rgba(0,140,193,0.038), transparent 60%),
-      radial-gradient(760px 520px at 100% 112%, rgba(70,196,236,0.032), transparent 56%),
-      var(--bg-soft);
-  }
-  /* testimonials: soft base; the slider stage carries the kaprera blue */
-  #testimonials {
-    background:
-      radial-gradient(900px 520px at 90% -10%, rgba(0,140,193,0.04), transparent 60%),
-      radial-gradient(760px 520px at 0% 112%, rgba(70,196,236,0.035), transparent 56%),
-      var(--bg-soft);
-  }
-  html[data-theme="dark"] #services,
-  html[data-theme="dark"] #testimonials {
-    background:
-      radial-gradient(900px 520px at 10% -10%, rgba(0,140,193,0.10), transparent 60%),
-      radial-gradient(760px 520px at 100% 112%, rgba(70,196,236,0.06), transparent 56%),
-      var(--bg-soft);
-  }
+  #testimonials { background: var(--bg-soft); }
 
-  /* slow drifting colour blobs for life */
-  #services::before, #testimonials::before {
-    content: "";
-    position: absolute; z-index: 0;
-    width: 460px; height: 460px;
-    border-radius: 50%;
-    filter: blur(90px);
-    opacity: .35;
-    pointer-events: none;
+  /* headlines, from the brand book: Montserrat ExtraBold capitals, with the
+     accent words in Light Italic. Arabic uses Cairo 800, and marks the accent
+     with weight and colour: Arabic is never slanted, spaced or capitalised. */
+  h2.title, .hero h1, .cta-band h2, .lp-std-head h3 {
+    font-family: var(--display); font-weight: 800; text-transform: uppercase;
+    letter-spacing: -0.015em; line-height: 1.08; text-wrap: balance;
   }
-  #services::before {
-    top: -130px; inset-inline-start: -110px;
-    background: radial-gradient(circle, rgba(0,140,193,0.12), transparent 70%);
-    animation: blobDriftA 18s ease-in-out infinite;
+  h2.title { font-size: clamp(28px, 4vw, 44px); margin-bottom: 20px; }
+  h2.title em, .hero h1 em, .cta-band h2 em, .lp-std-head h3 em {
+    font-style: italic; font-weight: 300; color: var(--accent-type);
   }
-  #testimonials::before {
-    top: -150px; inset-inline-end: -130px;
-    background: radial-gradient(circle, rgba(70,196,236,0.11), transparent 70%);
-    animation: blobDriftB 21s ease-in-out infinite;
+  html[lang="ar"] :is(h2.title, .hero h1, .cta-band h2, .lp-std-head h3) {
+    font-family: 'Cairo', system-ui, sans-serif; letter-spacing: 0; line-height: 1.35; text-transform: none;
   }
-  @keyframes blobDriftA {
-    0%, 100% { transform: translate(0, 0) scale(1); }
-    50%      { transform: translate(46px, 32px) scale(1.08); }
-  }
-  @keyframes blobDriftB {
-    0%, 100% { transform: translate(0, 0) scale(1); }
-    50%      { transform: translate(-44px, 36px) scale(1.07); }
-  }
-
-  h2.title {
-    font-size: clamp(30px, 5vw, 48px);
-    font-weight: 800;
-    letter-spacing: -0.02em;
-    line-height: 1.05;
-
-    margin-bottom: 16px;
-  }
+  html[lang="ar"] :is(h2.title, .hero h1, .cta-band h2, .lp-std-head h3) em { font-style: normal; font-weight: 400; }
 
   .lede { color: var(--muted); font-size: 18px; max-width: 560px; }
 
@@ -465,7 +424,7 @@
     font-family: inherit;
     font-weight: 600;
     font-size: 15px;
-    padding: 13px 24px;
+    padding: 12px 24px;
     border-radius: 999px;
     border: 1px solid transparent;
     cursor: pointer;
@@ -474,28 +433,17 @@
     white-space: nowrap;
   }
   .btn svg { transition: transform .3s var(--ease); }
-  .btn:hover { transform: translateY(-2px); }
-  .btn:hover svg { transform: translateX(4px); }            /* icon nudges forward */
+    .btn:hover svg { transform: translateX(4px); }            /* icon nudges forward */
   html[lang="ar"] .btn svg { transform: scaleX(-1); }       /* arrow points the rtl way */
   html[lang="ar"] .btn:hover svg { transform: scaleX(-1) translateX(4px); }
   .btn-primary { background: var(--blue-fill); color: #fff; }
-  .btn-primary:hover { background: #006a93; box-shadow: 0 12px 24px -8px rgba(0,140,193,0.55); }
+  .btn-primary:hover { background: #006a93; }
   .btn-ghost { background: transparent; color: var(--ink); border-color: var(--hair); }
-  .btn-ghost:hover { border-color: var(--blue); color: var(--blue); box-shadow: 0 10px 22px -10px rgba(0,0,0,0.18); }
+  .btn-ghost:hover { border-color: var(--blue); color: var(--blue); }
 
-  /* sheen sweep: reserved for the main conversion CTAs (.btn-shine) */
-  .btn-shine { position: relative; overflow: hidden; }
-  .btn-shine::after {
-    content: ""; position: absolute; top: 0; left: -75%;
-    width: 50%; height: 100%; pointer-events: none;
-    background: linear-gradient(120deg, transparent, rgba(255,255,255,0.35), transparent);
-    transform: skewX(-20deg); transition: left .6s var(--ease);
-  }
-  .btn-shine:hover::after { left: 125%; }
   .btn[disabled] { opacity: .7; pointer-events: none; }
   @media (prefers-reduced-motion: reduce) {
     .btn:hover, .btn:hover svg { transform: none; }
-    .btn-shine::after { display: none; }
   }
 
   /* ── segmented theme / language switches: both options always visible,
@@ -515,7 +463,7 @@
     font-family: 'Inter', system-ui, sans-serif;
     transition: border-color .25s, transform .25s var(--ease);
   }
-  .theme-toggle:hover, .lang-toggle:hover { border-color: var(--blue); transform: translateY(-2px); }
+  .theme-toggle:hover, .lang-toggle:hover { border-color: var(--blue-text); }
   .theme-toggle .seg, .lang-toggle .seg {
     display: flex;
     align-items: center;
@@ -558,7 +506,7 @@
   html[lang="ar"] .svc-chips span { font-family: 'Cairo', system-ui, sans-serif; letter-spacing: 0; }
   /* arabic service names run longer than english, so scale them down and tighten
      line-height so the panel matches the english height instead of growing tall */
-  html[lang="ar"] .svc-headline { letter-spacing: -0.01em; font-size: clamp(34px, 4.2vw, 56px); line-height: 1.15; }
+  html[lang="ar"] .svc-headline { font-family: 'Cairo', system-ui, sans-serif; letter-spacing: 0; line-height: 1.35; }
   /* flip directional arrows for rtl */
   html[lang="ar"] .slider .nav.prev { left: auto; right: 12px; }
   html[lang="ar"] .slider .nav.next { right: auto; left: 12px; }
@@ -574,7 +522,7 @@
     position: relative;
     display: flex; align-items: center; justify-content: space-between;
     width: 100%; max-width: var(--maxw); margin: 0 auto;
-    height: 64px; padding: 0 9px 0 24px;
+    height: 64px; padding: 0 8px 0 24px;
     border-radius: 999px;
     /* the fill and the edge sit on the pill itself, and it carries no
        backdrop-filter: a fixed bar with one behaves badly in Safari, which is
@@ -589,7 +537,7 @@
   }
   html[lang="ar"] .nav-inner { padding: 0 24px 0 9px; }
   html[data-theme="dark"] .nav-inner {
-    background: rgba(13,17,23,0.94);
+    background: rgba(11,18,32,0.96);
     box-shadow:
       inset 0 1px 0 rgba(255,255,255,0.06),
       0 0 0 1px rgba(255,255,255,0.1),
@@ -603,7 +551,7 @@
       0 0 0 1px rgba(10,10,10,0.1),
       0 18px 40px -24px rgba(10,10,10,0.55);
   }
-  html[data-theme="dark"] header.nav.scrolled .nav-inner { background: #0d1117; }
+  html[data-theme="dark"] header.nav.scrolled .nav-inner { background: #0b1220; }
   /* the CTA sits 9px inside the pill on every edge, so the two rounded ends
      stay concentric instead of the button crowding the right cap */
   .nav-inner .btn { padding: 10px 20px; }
@@ -612,8 +560,8 @@
     display: inline-flex;
     align-items: baseline;
     gap: 6px;
-    font-weight: 800;
-    font-size: 21px;
+    font-weight: 600;
+    font-size: 20px;
     letter-spacing: -0.02em;
   }
   .brand .mark {
@@ -638,7 +586,7 @@
     display: flex;
     align-items: center;
     /* tighter on small laptops, so five links still sit on one line */
-    gap: clamp(18px, 2.4vw, 34px);
+    gap: clamp(16px, 2.4vw, 32px);
   }
   /* on desktop the panel is invisible to layout, so links sit straight in the bar */
   .nav-panel { display: contents; }
@@ -668,7 +616,7 @@
   .menu-btn {
     display: none;
     flex-direction: column;
-    gap: 5px;
+    gap: 4px;
     background: none;
     border: none;
     cursor: pointer;
@@ -687,89 +635,62 @@
 
   /* ── hero ── */
   .hero { padding: 180px 0 40px; position: relative; overflow: hidden; }
-  /* the first screen is the hero alone; no empty strip of the work band below it */
-  @media (min-width: 961px) {
-    .hero:not(.work-band) { min-height: calc(100svh - 104px); padding: 116px 0 44px; display: flex; flex-direction: column; justify-content: center; }
-  }
+  /* the product window rises from the bottom edge of the first screen */
+  @media (min-width: 961px) { .hero:not(.work-band) { padding: 136px 0 0; } }
   .hero .wrap { position: relative; z-index: 1; }
-  .hero-mark {
-    position: absolute;
-    top: 96px;
-    right: -40px;
-    width: min(600px, 58vw);
-    aspect-ratio: 913 / 793;
-    background-color: var(--blue);
-    -webkit-mask-image: url('branding/logos/kaprera-icon-mark.webp');
-            mask-image: url('branding/logos/kaprera-icon-mark.webp');
-    -webkit-mask-repeat: no-repeat;
-            mask-repeat: no-repeat;
-    -webkit-mask-position: center;
-            mask-position: center;
-    -webkit-mask-size: contain;
-            mask-size: contain;
-    opacity: 0.14;
-    pointer-events: none;
-    z-index: 0;
-    animation: heroMarkFloat 14s ease-in-out infinite;
-  }
-  html[data-theme="dark"] .hero-mark { opacity: 0.2; }
-  html[lang="ar"] .hero-mark { right: auto; left: -40px; }
-  @keyframes heroMarkFloat {
-    0%, 100% { transform: translateY(0) rotate(0deg); }
-    50%      { transform: translateY(-22px) rotate(3deg); }
-  }
   .hero h1 {
-    font-size: clamp(40px, 8vw, 84px);
-    line-height: 1.02;
-    font-weight: 900;
-    letter-spacing: -0.03em;
-
-    max-width: 13ch;
-    margin-bottom: 26px;
-    position: relative;
+    font-size: clamp(34px, 5vw, 66px); line-height: 1.04;
+    margin-bottom: 24px;
   }
-  /* headline entrance: each word rises out of its own mask, staggered, once
-     the preloader clears. The hero script wraps the words; without JS or
-     under reduced motion the h1 is plain text. The words keep their real
-     spaces and line boxes, so wrapping and height match the plain headline. */
-  .hero h1 .hw {
-    display: inline-block; overflow: hidden; vertical-align: top;
-    /* room inside the mask for descenders and Arabic marks */
-    padding: 0.04em 0.03em 0.16em; margin: -0.04em -0.03em -0.16em;
+  .hero h1 .ln { display: block; }
+  .hero h1 em { color: inherit; }
+  /* the brand's strike through Excel, drawn once as the headline lands */
+  .struck { position: relative; display: inline-block; white-space: nowrap; }
+  .struck::after {
+    content: ""; position: absolute; inset-inline: -0.1em; top: 46%; height: 0.1em;
+    border-radius: 1em; background: #e5484d; rotate: -5deg;
+    transform-origin: 0 50%; transition: transform .5s var(--ease) .55s;
   }
-  .hero h1 .hw > span { display: inline-block; transform: translate3d(0, 112%, 0); }
-  .hero h1.is-rising .hw > span {
-    animation: heroWordRise 1.05s cubic-bezier(0.16, 1, 0.3, 1) both;
-    animation-delay: calc(var(--i) * 85ms);
-  }
-  @keyframes heroWordRise { from { transform: translate3d(0, 112%, 0); } to { transform: none; } }
+  html[dir="rtl"] .struck::after { rotate: 5deg; transform-origin: 100% 50%; top: 56%; }
+  html.js #heroTitle { transition: opacity .5s var(--ease), transform .5s var(--ease); }
+  html.js #heroTitle:not(.is-rising) { opacity: 0; transform: translateY(16px); }
+  html.js #heroTitle:not(.is-rising) .struck::after { transform: scaleX(0); }
   /* the rest of the hero follows the headline instead of racing it */
   html.js #heroTitle:not(.is-rising) ~ .reveal { opacity: 0; transform: translateY(28px); }
-  html.js #heroTitle.is-rising ~ .subline { transition-delay: .4s; }
-  html.js #heroTitle.is-rising ~ .hero-ctas { transition-delay: .55s; }
-  html.js #heroTitle.is-rising ~ .hero-facts { transition-delay: .68s; }
+  html.js #heroTitle.is-rising ~ .subline { transition-delay: .1s; }
+  html.js #heroTitle.is-rising ~ .hero-ctas { transition-delay: .18s; }
+  html.js #heroTitle.is-rising ~ .hero-facts { transition-delay: .26s; }
   .hero .subline {
-    font-size: clamp(17px, 2.4vw, 21px);
-    color: var(--muted);
-    max-width: 560px;
-    margin-bottom: 38px;
+    font-size: clamp(18px, 1.5vw, 20px); line-height: 1.55; text-wrap: pretty;
+    max-width: 52ch;
+    margin-bottom: 32px;
   }
-  .hero-ctas { display: flex; flex-wrap: wrap; gap: 14px; }
+  .hero-ctas { display: flex; flex-wrap: wrap; gap: 16px; }
   /* the hero stands alone; the case studies get their own band below it */
-  .hero-intro { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 420px); gap: clamp(32px, 5vw, 72px); align-items: center; }
+  .hero-intro { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 420px); gap: clamp(32px, 5vw, 72px); align-items: start; }
   .hero-copy { min-width: 0; }
+  /* top-aligned, so error messages growing the form never move the headline */
+  @media (min-width: 961px) { .hero-copy { padding-top: 24px; } }
   .hero-facts {
     list-style: none; padding: 0; margin: 32px 0 0; max-width: 560px;
     display: grid; grid-template-columns: 1fr 1fr; gap: 0 28px;
   }
-  .hero-facts li { display: flex; align-items: center; gap: 12px; padding: 14px 0; border-top: 1px solid rgba(255,255,255,0.28); font-size: 15px; font-weight: 600; line-height: 1.35; }
+  .hero-facts li { display: flex; align-items: center; gap: 12px; padding: 16px 0; border-top: 1px solid rgba(255,255,255,0.28); font-size: 15px; font-weight: 600; line-height: 1.35; }
   .hero-facts svg { flex: none; }
 
   /* the short form */
-  .quick-card { position: relative; background: var(--white); color: var(--ink); border-radius: 20px; padding: 26px; box-shadow: 0 40px 80px -30px rgba(4,30,60,0.6), 0 0 0 1px rgba(4,30,60,0.08); }
-  .quick-h { font-size: 21px; font-weight: 800; letter-spacing: -0.02em; line-height: 1.25; }
-  .quick-sub { margin: 6px 0 18px; font-size: 15px; line-height: 1.5; color: var(--muted); }
-  .quick-card .field { margin-bottom: 14px; }
+  .quick-card { position: relative; background: var(--white); color: var(--ink); border-radius: 16px; padding: 24px; box-shadow: 0 24px 64px -24px rgba(11,18,32,.5); }
+  /* arriving from a "Free 20-minute review" button: a ring says "here", and
+     the card itself never changes */
+  .quick-card.is-called::after {
+    content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none;
+    box-shadow: 0 0 0 8px rgba(255,255,255,.4); opacity: 0;
+    animation: called 1.4s var(--ease);
+  }
+  @keyframes called { 15%, 55% { opacity: 1; } }
+  .quick-h { font-size: 20px; font-weight: 600; letter-spacing: -0.02em; line-height: 1.25; }
+  .quick-sub { margin: 6px 0 16px; font-size: 15px; line-height: 1.5; color: var(--muted); }
+  .quick-card .field { margin-bottom: 16px; }
   .quick-card label { margin-bottom: 6px; }
   .quick-card .field input, .quick-card select { padding-block: 11px; }
   .quick-card .field input:focus, .quick-card select:focus { padding-block: 10px; }
@@ -783,8 +704,8 @@
   /* WhatsApp: green is reserved for it. On the blue surfaces the button is
      white and only the glyph is green */
   .btn-wa { background: #14713f; color: #fff; }
-  .btn-wa:hover { background: #0f5c33; box-shadow: 0 12px 24px -10px rgba(20,113,63,0.6); }
-  .btn-white { background: #fff; color: #0a2540; }
+  .btn-wa:hover { background: #0f5c33; }
+  .btn-white { background: #fff; color: var(--navy); }
   .btn-white:hover { background: #eaf7fc; box-shadow: none; }
   .btn-white .wa-ic, .nav-wa .wa-ic { color: #14713f; }
   html[data-theme="dark"] .nav-wa .wa-ic { color: #3ecb7c; }
@@ -794,7 +715,7 @@
   .hero-copy .btn:focus-visible, .cta-band .btn:focus-visible, footer .btn:focus-visible { outline-color: #fff; }
   html[lang="ar"] .btn .wa-ic, html[lang="ar"] .btn:hover .wa-ic { transform: none; }
   .btn:hover .wa-ic { transform: none; }
-  .foot-wa { margin-top: 22px; }
+  .foot-wa { margin-top: 24px; }
   @media (min-width: 861px) {
     .nav-inner .nav-wa { width: 44px; height: 44px; padding: 0; margin-inline-end: -10px; }
     .nav-wa-t { display: none; }
@@ -805,7 +726,7 @@
   @media (min-width: 861px) and (max-width: 1020px) { .nav-links a.link[href="#contact"] { display: none; } }
 
   /* clients */
-  .clients { padding: 30px 0 34px; }
+  .clients { border-top: 1px solid var(--hair); padding: 32px 0 32px; }
   .clients-head { display: flex; justify-content: space-between; align-items: center; gap: 20px; margin-bottom: 20px; }
   .clients-head h2 { font-size: 16px; font-weight: 600; color: var(--muted); }
   .clients-head a { min-height: 44px; white-space: nowrap; display: inline-flex; align-items: center; gap: 6px; font-size: 15px; font-weight: 600; color: var(--blue-text); }
@@ -818,13 +739,14 @@
   .clients a:focus-visible { outline: 2px solid var(--blue); outline-offset: 4px; border-radius: 6px; }
 
   /* the closing band */
-  .cta-band { padding: 88px 0; text-align: center; color: #fff; background: radial-gradient(90% 140% at 85% 0%, #0a6a98, transparent 60%), #07283d; }
-  .cta-band h2 { font-size: clamp(30px, 4.6vw, 50px); font-weight: 800; line-height: 1.12; letter-spacing: -0.025em; }
-  .cta-band h2 span { display: block; }
-  .cta-band .hl { color: #7fdcf2; }
-  html[lang="ar"] .cta-band h2 { letter-spacing: 0; line-height: 1.4; }
-  .band-ctas { display: flex; flex-wrap: wrap; justify-content: center; gap: 14px; margin: 32px 0 26px; }
-  .cta-band ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 10px 26px; font-size: 15px; color: rgba(255,255,255,0.88); }
+  .cta-band { position: relative; overflow: hidden; padding: 96px 0; color: #fff; background: var(--navy); }
+  .cta-band::before { width: 720px; top: -120px; inset-inline-end: -80px; color: var(--sky); opacity: .16; }
+  .cta-band .wrap { position: relative; }
+  .cta-band h2 { font-size: clamp(28px, 4.4vw, 52px); }
+  .cta-band h2 > * { display: block; }
+  .cta-band h2 em { color: var(--sky); }
+  .band-ctas { display: flex; flex-wrap: wrap; gap: 16px; margin: 32px 0 24px; }
+  .cta-band ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 10px 24px; font-size: 15px; color: rgba(255,255,255,0.88); }
   .cta-band li { display: inline-flex; align-items: center; gap: 8px; }
 
   /* the standards sheet opens on demand */
@@ -842,8 +764,8 @@
     font-family: 'JetBrains Mono', monospace;
     font-size: 13px;
     color: var(--muted);
-    margin-bottom: 26px;
-    padding: 7px 14px;
+    margin-bottom: 24px;
+    padding: 8px 16px;
     border: 1px solid var(--hair);
     border-radius: 999px;
   }
@@ -892,7 +814,7 @@
     direction: ltr; unicode-bidi: isolate;
     pointer-events: none;
   }
-  .slider .count b { font-weight: 700; }
+  .slider .count b { font-weight: 600; }
   .slider .nav {
     position: absolute;
     z-index: 3;
@@ -926,13 +848,14 @@
   .thumb-h { background: linear-gradient(135deg, #0b2136, #143651 55%, #c2a15e); }
   .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: auto; }
   .chip {
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 12px;
+    font-size: 13px; font-weight: 500;
     color: var(--blue-text);
     background: rgba(0,140,193,0.08);
-    padding: 5px 11px;
+    padding: 4px 12px;
     border-radius: 999px;
   }
+
+  html:not([data-theme="dark"]) .chip { color: #006a93; } /* on the blue tint, Deep Blue is just under 4.5:1 */
 
   /* ── our work slider (case studies, in their own band under the hero) ── */
   .work-slider { position: relative; }
@@ -976,7 +899,6 @@
     cursor: pointer;
     transition: transform .35s var(--ease);
   }
-  .case-shot:hover { transform: translateY(-6px); }
 
   .mk-lid {
     display: block; position: relative;
@@ -1107,28 +1029,20 @@
     .mk-screen img { transition: none; }
     .case-render img { transition: none; }
   }
-  .case-info .label {
-    display: inline-flex; align-items: center; gap: 8px;
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 13px; color: var(--muted);
-    margin-bottom: 14px;
-  }
-  .case-info .label .num { color: var(--blue-text); }
   .case-info h2 {
-    font-size: clamp(30px, 5vw, 52px);
-    font-weight: 900; letter-spacing: -0.03em;
-    line-height: 1.04; margin-bottom: 16px;
+    font-family: var(--display); font-weight: 800; letter-spacing: -0.02em;
+    font-size: clamp(28px, 4vw, 44px); line-height: 1.08; margin-bottom: 16px;
   }
   .case-info .blurb {
     font-size: clamp(16px, 2.2vw, 19px);
-    color: var(--muted); max-width: 46ch; margin-bottom: 22px;
+    color: var(--muted); max-width: 46ch; margin-bottom: 24px;
   }
-  .case-info .chips { margin: 0 0 26px; }
+  .case-info .chips { margin: 0 0 24px; }
 
   /* controls */
   .work-ctrls {
     display: flex; align-items: center; gap: 16px; flex-wrap: wrap;
-    margin-top: 24px; padding-top: 22px;
+    margin-top: 24px; padding-top: 24px;
     border-top: 1px solid var(--hair);
   }
   .work-arrow {
@@ -1139,24 +1053,24 @@
     display: flex; align-items: center; justify-content: center;
     transition: border-color .25s, color .25s, transform .2s, background-color .25s;
   }
-  .work-arrow:hover { border-color: var(--blue); color: var(--blue); transform: translateY(-2px); }
+  .work-arrow:hover { border-color: var(--blue); color: var(--blue-text); }
   .work-arrow:focus-visible { outline: 2px solid var(--blue); outline-offset: 3px; }
   html[lang="ar"] .work-arrow svg { transform: scaleX(-1); }   /* mirror prev/next chevrons for rtl */
   /* back is a plain arrow; forward is labelled with what comes next, so the
      visitor knows where the click goes without decoding dots or a timer */
   .work-next {
     flex: 0 1 auto; min-width: 0;
-    height: 46px; padding: 0 14px 0 20px; border-radius: 999px;
+    height: 46px; padding: 0 16px 0 20px; border-radius: 999px;
     border: 1px solid var(--hair); background: var(--white);
     color: var(--ink); cursor: pointer;
     display: inline-flex; align-items: center; gap: 8px;
     font: inherit; font-size: 15px; font-weight: 600;
     transition: border-color .25s, color .25s, transform .2s, background-color .25s;
   }
-  html[lang="ar"] .work-next { padding: 0 20px 0 14px; }
+  html[lang="ar"] .work-next { padding: 0 20px 0 16px; }
   .work-next span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .work-next svg { flex: 0 0 auto; }
-  .work-next:hover { border-color: var(--blue); color: var(--blue); transform: translateY(-2px); }
+  .work-next:hover { border-color: var(--blue); color: var(--blue-text); }
   .work-next:focus-visible { outline: 2px solid var(--blue); outline-offset: 3px; }
   html[lang="ar"] .work-next svg { transform: scaleX(-1); }
   .work-count {
@@ -1164,7 +1078,7 @@
     font-family: 'JetBrains Mono', monospace;
     font-size: 13px; color: var(--muted);
   }
-  .work-count b { color: var(--ink); font-weight: 700; }
+  .work-count b { color: var(--ink); font-weight: 600; }
 
   /* ── colorized hero (per-project full-width backgrounds) ── */
   .hero.is-colored { color: #fff; }
@@ -1173,21 +1087,12 @@
     position: absolute; inset: 0;
     opacity: 0;
     transition: opacity .8s var(--ease);
-    background-size: 170% 170%, 100% 100%;
-    background-position: 0% 0%, 0 0;
-    animation: heroDrift 20s ease-in-out infinite;
   }
   .hero-bg.active { opacity: 1; }
-  @keyframes heroDrift {
-    0%, 100% { background-position: 0% 0%, 0 0; }
-    50%      { background-position: 100% 60%, 0 0; }
-  }
   @media (min-width: 961px) and (max-width: 1240px) {
     .hero-intro { grid-template-columns: minmax(0, 1fr) minmax(0, 380px); gap: 40px; }
-    .hero h1 { font-size: 5.9vw; }
     .hero .subline { font-size: 18px; }
-    .hero-art { inset-inline-end: -12px; }
-    .hero-facts { gap: 0 18px; }
+    .hero-facts { gap: 0 16px; }
     .hero-facts li { font-size: 14px; }
   }
   @media (max-width: 960px) { .hero-intro { grid-template-columns: 1fr; } .quick-card { max-width: 560px; } }
@@ -1200,61 +1105,32 @@
     .clients-head h2, .clients-head a { font-size: 14px; }
     .clients-head { gap: 10px; }
     .hero-facts { gap: 0 16px; }
-    .hero-facts li { font-size: 14px; gap: 9px; }
+    .hero-facts li { font-size: 14px; gap: 8px; }
     .hero-ctas .btn, .band-ctas .btn { width: 100%; }
   }
-  /* kaprera blue. The first layer shades the side the copy sits on, so no
-     white text there drops under 4.5:1; the dashboard side keeps its cyan */
-  .b-intro {
-    background-image:
-      linear-gradient(to right, rgba(3,38,66,0.46) 0%, rgba(3,38,66,0.38) 46%, rgba(3,38,66,0) 74%),
-      radial-gradient(120% 120% at 80% 0%, rgba(255,255,255,0.20), transparent 52%),
-      linear-gradient(125deg, #0c5a86 0%, #008cc1 50%, #00c2d8 100%);
-    /* the shade stays put, only the light drifts */
-    background-size: 100% 100%, 170% 170%, 100% 100%;
-    background-position: 0 0, 0% 0%, 0 0;
-    animation-name: heroDrift3;
+  /* Kaprera Blue, deepening to Deep Blue below the headline. White on Kaprera
+     Blue is 3.8:1, large type only, so all small copy sits on the deep part. */
+  .b-intro { background: linear-gradient(#008cc1 0, #0079a8 280px); }
+  /* the supergraphic: the mark, cropped by its frame */
+  .b-intro::after, .cta-band::before, .svc-panel::after {
+    content: ""; position: absolute; pointer-events: none;
+    aspect-ratio: 913 / 793; background: currentColor; opacity: .08;
+    -webkit-mask: var(--mark); mask: var(--mark);
   }
-  html[dir="rtl"] .b-intro {
-    background-image:
-      linear-gradient(to left, rgba(3,38,66,0.46) 0%, rgba(3,38,66,0.38) 46%, rgba(3,38,66,0) 74%),
-      radial-gradient(120% 120% at 20% 0%, rgba(255,255,255,0.20), transparent 52%),
-      linear-gradient(235deg, #0c5a86 0%, #008cc1 50%, #00c2d8 100%);
-  }
-  @keyframes heroDrift3 {
-    0%, 100% { background-position: 0 0, 0% 0%, 0 0; }
-    50%      { background-position: 0 0, 100% 60%, 0 0; }
-  }
-  /* one column: the copy spans the width, so the shade does too */
-  @media (max-width: 960px) {
-    .b-intro, html[dir="rtl"] .b-intro {
-      background-image:
-        linear-gradient(rgba(3,38,66,0.4), rgba(3,38,66,0.4)),
-        linear-gradient(160deg, #0c5a86 0%, #008cc1 55%, #00b4d2 100%);
-      background-size: 100% 100%;
-      animation: none;
-    }
-  }
-  /* the work band: the page's own soft surface (light, or dark under the
-     dark theme) with a faint blue glow; copy uses the normal ink colours */
+  .b-intro::after { width: 1040px; top: -96px; inset-inline-end: -320px; color: #003f5c; opacity: .2; }
   .b-work {
     background-color: var(--bg-soft);
-    background-image: radial-gradient(70% 90% at 88% 6%, rgba(0,140,193,0.10), transparent 60%);
-    animation: none;
   }
-  .work-band .anno path { stroke: var(--blue); }
-  .work-band .anno circle { fill: var(--blue); }
-  .work-band .anno circle.ring { stroke: color-mix(in srgb, var(--blue) 45%, transparent); }
   /* landing-page standards: what every landing page ships with (spec sheet) */
   .lp-std { margin-top: 96px; }
   .lp-std-head { max-width: 640px; margin-bottom: 32px; }
   .lp-std-head h3 { font-size: clamp(28px, 3.2vw, 40px); line-height: 1.12; letter-spacing: -0.025em; margin: 0; }
-  .lp-std-head p { color: var(--muted); font-size: 17px; line-height: 1.55; margin: 14px 0 0; }
+  .lp-std-head p { color: var(--muted); font-size: 18px; line-height: 1.55; margin: 16px 0 0; }
   .lp-sheet { display: grid; gap: 16px; }
   .lp-card { display: grid; grid-template-columns: 240px minmax(0, 1fr); border: 1px solid var(--hair); border-radius: 20px; background: var(--white); overflow: hidden; }
   .lp-gh { padding: 28px; border-inline-end: 1px solid var(--hair); background: var(--bg-soft); }
   .lp-gh .n { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 12px; color: var(--blue-text); letter-spacing: .06em; }
-  .lp-gh h4 { font-size: 18px; font-weight: 700; letter-spacing: -0.01em; margin: 8px 0 6px; color: var(--ink); }
+  .lp-gh h4 { font-size: 18px; font-weight: 600; letter-spacing: -0.01em; margin: 8px 0 6px; color: var(--ink); }
   .lp-gh p { font-size: 14px; line-height: 1.5; color: var(--muted); margin: 0; }
   .lp-body { list-style: none; margin: 0; padding: 28px; display: grid; gap: 20px; }
   /* 01 lighthouse: four score rings */
@@ -1266,18 +1142,18 @@
   .lp-dial .track { stroke: var(--hair); }
   .lp-dial .arc { stroke: var(--blue); stroke-linecap: round; stroke-dasharray: 100; stroke-dashoffset: calc(100 - var(--p)); transition: stroke-dashoffset 1.4s var(--ease) .2s; }
   html.js .lp-std:not(.in) .lp-dial .arc { stroke-dashoffset: 100; }
-  .lp-dial b { position: absolute; inset: 0; display: grid; place-items: center; font-size: 26px; font-weight: 700; letter-spacing: -0.02em; color: var(--ink); font-variant-numeric: tabular-nums; }
+  .lp-dial b { position: absolute; inset: 0; display: grid; place-items: center; font-size: 24px; font-weight: 600; letter-spacing: -0.02em; color: var(--ink); font-variant-numeric: tabular-nums; }
   .lp-score span { font-size: 15px; font-weight: 600; color: var(--ink); }
   .lp-score small { font-size: 13px; color: var(--muted); }
   /* 02 core web vitals: one tile per metric */
   .lp-vitals { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px; }
-  .lp-vital { display: flex; flex-direction: column; gap: 6px; padding: 18px; border-radius: 14px; background: var(--bg-soft); border: 1px solid var(--hair); }
+  .lp-vital { display: flex; flex-direction: column; gap: 6px; padding: 16px; border-radius: 14px; background: var(--bg-soft); border: 1px solid var(--hair); }
   .lp-vital abbr { text-decoration: none; font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 12px; letter-spacing: .06em; color: var(--blue-text); }
-  .lp-vital b { font-size: 24px; font-weight: 700; letter-spacing: -0.02em; color: var(--ink); white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .lp-vital b { font-size: 24px; font-weight: 600; letter-spacing: -0.02em; color: var(--ink); white-space: nowrap; font-variant-numeric: tabular-nums; }
   .lp-vital span { font-size: 13px; line-height: 1.4; color: var(--muted); }
   /* 03 built in: checklist */
   .lp-checks { grid-template-columns: 1fr 1fr; gap: 0 40px; padding-block: 12px; }
-  .lp-check { display: flex; align-items: center; gap: 14px; padding: 16px 0; border-bottom: 1px solid var(--hair); }
+  .lp-check { display: flex; align-items: center; gap: 16px; padding: 16px 0; border-bottom: 1px solid var(--hair); }
   .lp-check:nth-last-child(-n+2) { border-bottom: 0; }
   .lp-ok { flex: none; display: block; }
   .lp-ok circle { fill: var(--blue); }
@@ -1286,7 +1162,7 @@
   .lp-n span { font-size: 15px; font-weight: 600; color: var(--ink); }
   .lp-n small { font-size: 13px; color: var(--muted); }
   /* on its 10% blue tint, --blue-text drops just under 4.5:1: one step darker in light, lighter in dark */
-  .lp-v { flex: none; font-size: 13px; font-weight: 700; color: #006a93; background: color-mix(in srgb, var(--blue) 10%, transparent); border-radius: 999px; padding: 5px 11px; white-space: nowrap; }
+  .lp-v { flex: none; font-size: 13px; font-weight: 600; color: #006a93; background: color-mix(in srgb, var(--blue) 10%, transparent); border-radius: 999px; padding: 4px 12px; white-space: nowrap; }
   html[data-theme="dark"] .lp-v { color: #4bb6df; }
   html[lang="ar"] .lp-gh .n, html[lang="ar"] .lp-vital abbr { letter-spacing: 0; }
   html[lang="ar"] .lp-vital b, html[lang="ar"] .lp-dial b { letter-spacing: 0; direction: ltr; }
@@ -1299,8 +1175,8 @@
   }
   @media (max-width: 900px) {
     .lp-card { grid-template-columns: 1fr; }
-    .lp-gh { border-inline-end: 0; border-bottom: 1px solid var(--hair); padding: 20px 22px; }
-    .lp-body { padding: 22px; }
+    .lp-gh { border-inline-end: 0; border-bottom: 1px solid var(--hair); padding: 20px 24px; }
+    .lp-body { padding: 24px; }
   }
   @media (max-width: 600px) {
     .lp-std { margin-top: 64px; }
@@ -1309,29 +1185,15 @@
     .lp-dial b { font-size: 22px; }
     .lp-vitals { grid-template-columns: 1fr 1fr; }
     .lp-vital:last-child { grid-column: 1 / -1; }
-    .lp-vital b { font-size: 21px; }
+    .lp-vital b { font-size: 20px; }
     .lp-checks { grid-template-columns: 1fr; padding-block: 6px; }
     .lp-check:nth-last-child(2) { border-bottom: 1px solid var(--hair); }
   }
 
-  /* dashed-curve labels that name each device in the system + landing renders */
-  .anno { position: absolute; inset: 0; pointer-events: none; z-index: 2; }
-  .anno svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
-  .anno path { fill: none; stroke: #fff; stroke-width: 2.5; stroke-dasharray: 2 9; stroke-linecap: round; vector-effect: non-scaling-stroke; opacity: .95; }
-  .anno circle { fill: #fff; }
-  .anno circle.ring { fill: none; stroke: rgba(255,255,255,.45); stroke-width: 2; vector-effect: non-scaling-stroke; }
-  .anno-tag { position: absolute; transform: translateY(-50%); white-space: nowrap;
-    font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: clamp(11px, 1vw, 13px); font-weight: 500; letter-spacing: .02em;
-    color: #0a0a0a; background: #fff; border-radius: 999px; padding: 6px 12px 6px 10px;
-    box-shadow: 0 8px 20px -10px rgba(0,0,0,.45); display: inline-flex; align-items: center; gap: 7px; }
-  .anno-tag::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--blue); }
-  html[lang="ar"] .anno-tag { font-family: 'Cairo', system-ui, sans-serif; letter-spacing: 0; }
-  @media (max-width: 600px) { .anno { display: none; } }
 
   /* light text + controls over the colored backgrounds */
-  .hero.is-colored .hero-mark { display: none; }
   .hero.is-colored h1 { color: #fff; }
-  .hero.is-colored .subline { color: rgba(255,255,255,0.86); }
+  .hero.is-colored .subline { color: #fff; }
   .hero.is-colored .case-info .label { color: rgba(255,255,255,0.85); }
   .hero.is-colored .case-info .label .num { color: #fff; }
   .hero.is-colored .case-info h2 { color: #fff; }
@@ -1356,7 +1218,7 @@
   .hero.is-colored .case-shot:hover .mk-base { box-shadow: 0 38px 54px -24px rgba(4,18,38,0.70); }
 
   /* buttons */
-  .hero.is-colored .btn-primary { background: #fff; color: #0a2540; }
+  .hero.is-colored .btn-primary { background: #fff; color: var(--navy); }
   .hero.is-colored .btn-primary:hover { background: #eaf7fc; }
   .hero.is-colored .btn-ghost {
     color: #fff; border-color: rgba(255,255,255,0.5); background: transparent;
@@ -1365,65 +1227,38 @@
     color: #fff; border-color: #fff; background: rgba(255,255,255,0.14);
   }
 
-  /* ── behind the hero form: the spreadsheet a business outgrew, and the
-     orders dashboard that replaced it. Decorative (aria-hidden), hidden on
-     narrow screens where the form stands alone. */
-  .hero-side { position: relative; padding-top: 152px; }
-  .hero-art { position: absolute; top: 0; inset-inline: 34px -22px; pointer-events: none; }
-  .ha-stage { position: relative; width: 100%; animation: heroPatFloat 12s ease-in-out infinite; }
-  .ha-sheet {
-    position: absolute; inset: -9% 16% 16% -6%;
-    border-radius: 16px;
-    background:
-      linear-gradient(rgba(255,255,255,0.20), rgba(255,255,255,0.20)) 0 0 / 100% 30px no-repeat,
-      repeating-linear-gradient(to right, transparent 0 69px, rgba(255,255,255,0.20) 69px 70px),
-      repeating-linear-gradient(to bottom, transparent 0 29px, rgba(255,255,255,0.20) 29px 30px),
-      rgba(255,255,255,0.08);
-    border: 1px solid rgba(255,255,255,0.26);
-    rotate: -7deg;
-    -webkit-mask: linear-gradient(135deg, #000 30%, transparent 92%);
-            mask: linear-gradient(135deg, #000 30%, transparent 92%);
+  /* ── the product window: the orders system that replaces the spreadsheet.
+     Decorative (aria-hidden). It rises from the hero's bottom edge. */
+  .win { margin-top: 64px; height: 324px; overflow: hidden; background: #fff; color: #0b1220; border-radius: 16px 16px 0 0; box-shadow: 0 24px 64px -24px rgba(11,18,32,.5); font-size: 14px; }
+  .win-bar { position: relative; display: flex; align-items: center; justify-content: center; height: 44px; background: #f0f4f7; border-bottom: 1px solid #dfe7ec; }
+  .win-url { font-size: 13px; color: #58595b; background: #fff; border-radius: 8px; padding: 4px 24px; direction: ltr; }
+  .win-body { display: grid; grid-template-columns: 208px minmax(0, 1fr); height: 100%; }
+  .win-side { border-inline-end: 1px solid #dfe7ec; padding: 20px 12px; display: grid; gap: 4px; align-content: start; }
+  .win-side > span { display: flex; align-items: center; gap: 8px; height: 36px; padding: 0 12px; border-radius: 8px; color: #58595b; }
+  .win-side .on { background: #e6f4fa; color: #006a93; font-weight: 600; }
+  .win-side svg { width: 16px; height: 16px; flex: none; }
+  .win-main { padding: 20px 24px; min-width: 0; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr); gap: 16px 24px; align-content: start; }
+  .win-h { grid-column: 1 / -1; font-size: 18px; font-weight: 600; }
+  .win-kpis { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; align-content: start; }
+  .win-kpi { display: grid; gap: 4px; padding: 16px; border: 1px solid #dfe7ec; border-radius: 12px; color: #58595b; font-size: 13px; }
+  .win-kpi b { font-size: 24px; line-height: 1.2; font-weight: 600; color: #0b1220; font-variant-numeric: tabular-nums; }
+  .win-kpi.lead { grid-column: 1 / -1; background: #0079a8; border-color: #0079a8; color: #fff; }
+  .win-kpi.lead b { color: #fff; }
+  .win-rows { border: 1px solid #dfe7ec; border-radius: 12px; align-self: start; }
+  .win-row { display: grid; grid-template-columns: 64px minmax(0, 1.4fr) minmax(0, 1fr) 96px; gap: 12px; align-items: center; height: 48px; padding: 0 16px; border-top: 1px solid #dfe7ec; }
+  .win-row:first-child { border-top: 0; height: 40px; font-size: 13px; color: #58595b; }
+  .win-row b { font-weight: 600; font-variant-numeric: tabular-nums; }
+  .win-st { justify-self: start; font-size: 13px; font-weight: 600; border-radius: 6px; padding: 4px 8px; white-space: nowrap; }
+  .st-a { background: #e3f5e9; color: #14713f; } .st-b { background: #e6f4fa; color: #006a93; } .st-c { background: #fdf0dc; color: #8a4b00; }
+  @media (max-width: 960px) {
+    .win { margin-top: 48px; height: 300px; }
+    .win-body { grid-template-columns: 1fr; } .win-side { display: none; }
   }
-  html[dir="rtl"] .ha-sheet { inset: -9% -6% 16% 16%; rotate: 7deg;
-    -webkit-mask: linear-gradient(225deg, #000 30%, transparent 92%); mask: linear-gradient(225deg, #000 30%, transparent 92%); }
-  .ha-app {
-    position: relative;
-    display: grid; gap: 16px;
-    padding: 20px;
-    background: #fff; color: #0a0a0a;
-    border-radius: 20px;
-    box-shadow: 0 1px 0 rgba(255,255,255,0.6) inset, 0 40px 80px -30px rgba(4,30,60,0.55), 0 0 0 1px rgba(4,30,60,0.06);
+  @media (max-width: 700px) {
+    .win-main { grid-template-columns: 1fr; padding: 16px; }
+    .win-row { grid-template-columns: 56px minmax(0, 1fr) 88px; padding: 0 12px; }
+    .win-row > :nth-child(3) { display: none; }
   }
-  .ha-head { display: flex; align-items: center; gap: 10px; }
-  .ha-logo { width: 28px; height: 28px; border-radius: 8px; background: #008cc1 url('branding/logos/kaprera-icon-mark.webp') center / 60% no-repeat; flex: none; }
-  .ha-title { font-weight: 700; font-size: 15px; letter-spacing: -0.01em; }
-  .ha-live {
-    margin-inline-start: auto;
-    display: inline-flex; align-items: center; gap: 6px;
-    font-size: 11.5px; font-weight: 600; color: #0079a8;
-    background: #e8f5fb; border-radius: 999px; padding: 4px 10px 4px 8px;
-  }
-  .ha-live::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: #008cc1; animation: haPulse 2.4s ease-in-out infinite; }
-  .ha-kpis { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-  .ha-kpi { padding: 12px 14px; border-radius: 14px; background: #f5f8fa; display: grid; gap: 2px; }
-  .ha-kpi span { font-size: 11.5px; color: #5b5b5b; }
-  .ha-kpi b { font-size: 22px; font-weight: 700; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
-  .ha-kpi b small { font-size: 12px; font-weight: 600; color: #0079a8; margin-inline-start: 4px; direction: ltr; unicode-bidi: isolate; }
-  .ha-chart { display: flex; align-items: flex-end; gap: 8px; height: 64px; padding: 0 2px; border-bottom: 1px solid #edf0f2; }
-  .ha-chart i {
-    flex: 1; height: var(--h); border-radius: 5px 5px 2px 2px;
-    background: linear-gradient(to top, #bfe3f2, #8fd0ea);
-    transform-origin: 50% 100%;
-    animation: haRise 1.1s cubic-bezier(0.22, 1, 0.36, 1) both;
-    animation-delay: calc(var(--i) * 90ms + 300ms);
-  }
-  .ha-chart i:last-child { background: linear-gradient(to top, #008cc1, #2fb0e0); animation: haRise 1.1s cubic-bezier(0.22, 1, 0.36, 1) both 900ms, haGrow 9s ease-in-out infinite 2s; }
-  @keyframes heroPatFloat { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-12px); } }
-  @keyframes haPulse { 50% { opacity: .35; } }
-  @keyframes haRise { from { transform: scaleY(0); } }
-  @keyframes haGrow { 0%, 60% { height: var(--h); } 72%, 96% { height: 100%; } 100% { height: var(--h); } }
-  @media (prefers-reduced-motion: reduce) { .ha-stage, .ha-chart i, .ha-live::before { animation: none; } }
-  @media (max-width: 960px) { .hero-art { display: none; } .hero-side { padding-top: 0; } }
 
   /* slider controls */
   .hero.is-colored .work-ctrls { border-top-color: rgba(255,255,255,0.28); }
@@ -1431,153 +1266,76 @@
   .hero.is-colored .work-count b { color: #fff; }
 
   /* ── services: compact colored cards, one per service, all in view ── */
-  .svc-slider { position: relative; margin-top: 30px; }
+  .svc-slider { position: relative; margin-top: 48px; }
   .svc-track { display: grid; grid-template-columns: 1fr; gap: 20px; }
 
   /* compact card: one column, the button closes the card */
   .svc-panel {
-    position: relative;
-    isolation: isolate;
-    overflow: hidden;
-    border-radius: 28px;
-    box-shadow: 0 50px 100px -45px rgba(0,0,0,0.55);
-    color: #fff;
-    padding: clamp(28px, 3.4vw, 44px);
-    display: flex;
-    flex-direction: column;
+    position: relative; isolation: isolate; overflow: hidden;
+    border-radius: 20px; color: #fff;
+    padding: clamp(24px, 3.4vw, 44px);
+    display: flex; flex-direction: column;
   }
   .svc-panel .svc-col { display: contents; }
   .svc-panel .svc-col > * { position: relative; z-index: 2; }
   .svc-panel .svc-cta { order: 1; margin-top: auto; align-self: flex-start; }
-  /* soft light from the top corner, shade from the bottom one */
-  .svc-panel::before {
-    content: ""; position: absolute; inset: 0; z-index: -1;
-    background:
-      radial-gradient(135% 120% at 84% -12%, rgba(255,255,255,0.24), transparent 50%),
-      radial-gradient(95% 95% at -5% 112%, rgba(0,0,0,0.22), transparent 60%);
-  }
-  .svc-panel.s1 { background: linear-gradient(135deg, #073f63 0%, #0079a8 52%, #0a7fae 100%); }
-  /* one kaprera family down the stack: brand blue, the work band's navy, deep
-     ocean. The purple and green read as three brands; the shift in depth is
-     enough to tell the services apart. White copy is 4.5:1+ on all three. */
-  .svc-panel.s2 { background: linear-gradient(135deg, #071a2e 0%, #0a2540 52%, #0d3a63 100%); }
-  .svc-panel.s3 { background: linear-gradient(135deg, #04314f 0%, #005f8c 52%, #0a7fae 100%); }
+  /* one card per brand colour: Deep Blue and Ink */
+  .svc-panel.s1 { background: var(--blue-fill); }
+  .svc-panel.s2 { background: var(--navy); }
+  .svc-panel::after { width: 380px; bottom: -72px; inset-inline-end: -120px; z-index: 0; }
+  /* on blue the mark is a darker blue, so white copy crossing it gains contrast */
+  .svc-panel.s1::after { color: #003f5c; opacity: .2; }
+  .svc-panel.s2::after { color: var(--sky); opacity: .16; }
   html[lang="ar"] .svc-panel { direction: rtl; text-align: right; }
 
-  /* giant ghost numeral */
-  .svc-figure {
-    position: absolute; z-index: 0;
-    inset-inline-end: clamp(18px, 4vw, 44px);
-    bottom: -8%;
-    font-family: 'JetBrains Mono', monospace;
-    font-weight: 500; font-size: clamp(150px, 18vw, 250px);
-    line-height: 1;
-    color: rgba(255,255,255,0.10);
-    pointer-events: none; user-select: none;
-  }
 
   .svc-eyebrow {
-    display: inline-flex; align-items: center; gap: 13px;
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 12.5px; letter-spacing: 0.14em; text-transform: uppercase;
-    color: rgba(255,255,255,0.82);
-    margin-bottom: 18px;
+    display: inline-flex; align-items: center; gap: 12px;
+    font-family: 'JetBrains Mono', monospace; font-size: 13px;
+    margin-bottom: 20px;
   }
-  .svc-eyebrow .ic {
-    width: 42px; height: 42px; border-radius: 12px;
-    display: grid; place-items: center;
-    background: rgba(255,255,255,0.15);
-    border: 1px solid rgba(255,255,255,0.22);
-    color: #fff;
-  }
+  .svc-eyebrow .ic { display: grid; }
+  /* "01 / 06" reads left to right in Arabic too */
+  .work-count, .tst-count { direction: ltr; unicode-bidi: isolate; }
   /* big, clear service name: the primary title */
-  .svc-headline {
-    font-weight: 800;
-    letter-spacing: -0.035em;
-    line-height: 1;
-    margin-bottom: 14px;
-    text-shadow: 0 14px 40px rgba(0,0,0,0.18);
-  }
-  .svc-panel .svc-headline { font-size: clamp(32px, 3.4vw, 46px); }
-  html[lang="ar"] .svc-panel .svc-headline { font-size: clamp(30px, 3vw, 42px); }
+  .svc-headline { font-family: var(--display); font-weight: 800; letter-spacing: -0.02em; line-height: 1.1; margin-bottom: 12px; }
+  .svc-panel .svc-headline { font-size: clamp(24px, 2.2vw, 30px); }
+  html[lang="ar"] .svc-panel .svc-headline { font-size: clamp(26px, 2.4vw, 32px); }
   .svc-statement {
-    font-size: clamp(15px, 1.5vw, 18px);
-    line-height: 1.55;
-    color: rgba(255,255,255,0.88);
-    max-width: 38ch;
+    font-size: 18px; line-height: 1.55; max-width: 40ch;
   }
-  .svc-panel .svc-statement { margin-bottom: 22px; }
+  .svc-panel .svc-statement { margin-bottom: 24px; }
   .svc-cta {
-    display: inline-flex; align-items: center; gap: 10px;
-    background: #fff; color: #0a0a0a;
-    font-weight: 700; font-size: 15px;
-    padding: 15px 26px; border-radius: 999px;
-    transition: transform .35s var(--ease), box-shadow .35s var(--ease);
+    display: inline-flex; align-items: center; gap: 8px;
+    background: #fff; color: var(--navy);
+    font-weight: 600; font-size: 15px;
+    padding: 12px 24px; border-radius: 999px;
+    transition: background-color .2s;
   }
   .svc-cta svg { transition: transform .35s var(--ease); }
-  .svc-cta:hover { transform: translateY(-3px); box-shadow: 0 18px 38px rgba(0,0,0,0.30); }
+  .svc-cta:hover { background: var(--mist); }
+  html[data-theme="dark"] .svc-cta:hover { background: #e6f4fa; }
   .svc-cta:hover svg { transform: translateX(4px); }
   html[lang="ar"] .svc-cta svg { transform: scaleX(-1); }
   html[lang="ar"] .svc-cta:hover svg { transform: scaleX(-1) translateX(4px); }
 
-  /* glass box with the detail, then the deliverables */
-  .svc-visual {
-    position: relative;
-    border-radius: 22px;
-    background: rgba(255,255,255,0.10);
-    border: 1px solid rgba(255,255,255,0.20);
-    backdrop-filter: blur(8px);
-    -webkit-backdrop-filter: blur(8px);
-  }
-  .svc-panel .svc-visual { padding: 20px 22px; margin-bottom: 18px; }
-  /* the eyebrow already carries the icon on compact cards */
-  .svc-bigicon {
-    display: none;
-    width: 80px; height: 80px; border-radius: 20px;
-    place-items: center;
-    background: rgba(255,255,255,0.18);
-    border: 1px solid rgba(255,255,255,0.24);
-    color: #fff; margin-bottom: 22px;
-  }
-  .svc-detail { font-size: 15.5px; line-height: 1.62; color: rgba(255,255,255,0.92); }
-  .svc-chips { display: flex; flex-wrap: wrap; gap: 9px; }
+  .svc-panel .svc-visual { margin-bottom: 20px; }
+  .svc-detail { font-size: 16px; line-height: 1.6; max-width: 56ch; }
+  .svc-chips { display: flex; flex-wrap: wrap; gap: 8px; }
   .svc-panel .svc-chips { margin-bottom: 28px; }
 
-  /* sticky split: the intro and a service index stay pinned on the left
-     while the three cards scroll by on the right (desktop). #services clips
-     instead of hiding overflow, or nothing inside it could pin. */
-  #services { overflow: clip; }
-  .svc-index { list-style: none; margin: 30px 0 0; padding: 0; display: grid; gap: 4px; }
-  .svc-index a {
-    display: flex; align-items: center; gap: 14px;
-    padding: 12px 0; border-top: 1px solid var(--hair);
-    font-weight: 700; font-size: 17px; color: var(--ink);
-    transition: color .3s var(--ease), gap .3s var(--ease);
-  }
-  .svc-index li:last-child a { border-bottom: 1px solid var(--hair); }
-  .svc-index a:hover { color: var(--blue-text); gap: 18px; }
-  .svc-index .num { font-family: 'JetBrains Mono', monospace; font-weight: 500; font-size: 12.5px; color: var(--muted); }
-  .svc-index .dot { width: 12px; height: 12px; border-radius: 4px; flex: none; }
-  .svc-index .d1 { background: linear-gradient(135deg, #073f63, #21bbdd); }
-  .svc-index .d2 { background: linear-gradient(135deg, #071a2e, #0d3a63); }
-  .svc-index .d3 { background: linear-gradient(135deg, #04314f, #0a7fae); }
   /* on the dark page the navy panel sits close to the background: a hairline keeps its edge */
-  html[data-theme="dark"] .svc-panel.s2 { box-shadow: inset 0 0 0 1px rgba(255,255,255,0.09), 0 50px 100px -45px rgba(0,0,0,0.55); }
-  html[data-theme="dark"] .svc-index .d2 { box-shadow: inset 0 0 0 1px rgba(255,255,255,0.28); }
+  html[data-theme="dark"] .svc-panel.s2 { box-shadow: inset 0 0 0 1px rgba(255,255,255,0.09); }
   .svc-panel { scroll-margin-top: 6px; } /* plus html scroll-padding-top */
-  @media (min-width: 1024px) {
-    .svc-split { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); gap: clamp(40px, 5vw, 72px); align-items: start; }
-    .svc-intro { position: sticky; top: 120px; }
-    .svc-split .svc-slider { margin-top: 0; }
-    .svc-split .svc-track { grid-template-columns: 1fr; }
+  /* side by side, the two cards share their rows, so titles, copy, tags and
+     buttons line up across the pair */
+  @media (min-width: 861px) {
+    .svc-track { grid-template-columns: 1fr 1fr; grid-template-rows: repeat(6, auto); gap: 0 24px; }
+    .svc-panel { display: grid; grid-row: span 6; grid-template-rows: subgrid; align-content: start; justify-items: start; }
   }
-  @media (max-width: 1023px) { .svc-index { display: none; } }
   .svc-chips span {
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 12px; color: #fff;
-    padding: 7px 14px; border-radius: 999px;
-    background: rgba(255,255,255,0.12);
-    border: 1px solid rgba(255,255,255,0.22);
+    font-size: 14px; padding: 4px 12px; border-radius: 8px;
+    border: 1px solid color-mix(in srgb, currentColor 32%, transparent);
   }
 
   /* staggered content reveal as each panel scrolls into view
@@ -1599,21 +1357,18 @@
 
   .tst-card {
     position: relative;
-    display: flex; flex-direction: column; gap: 18px;
+    display: flex; flex-direction: column; gap: 16px;
     margin: 0;
-    padding: clamp(24px, 2.4vw, 30px);
+    padding: clamp(24px, 2.4vw, 32px);
     background: var(--white);
     border: 1px solid var(--hair);
     border-radius: 22px;
-    box-shadow: 0 22px 44px -34px rgba(0,40,70,0.35);
   }
+  /* the mark stands in for the quote mark: it is already a « */
   .tst-card::before {
-    content: "\201C";
-    position: absolute; top: 4px; inset-inline-end: 22px;
-    font-family: Georgia, 'Times New Roman', serif;
-    font-size: 96px; font-weight: 700; line-height: 1;
-    color: var(--blue); opacity: .12;
-    pointer-events: none;
+    content: ""; position: absolute; top: 24px; inset-inline-end: 24px;
+    width: 40px; aspect-ratio: 913 / 793; background: var(--blue); opacity: .16;
+    -webkit-mask: var(--mark); mask: var(--mark); pointer-events: none;
   }
   html[lang="ar"] .tst-card { text-align: right; }
   .tst-stars { color: var(--blue); font-size: 14px; letter-spacing: 3px; }
@@ -1626,7 +1381,7 @@
     flex-shrink: 0;
   }
   .tst-meta { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
-  .tst-name { font-weight: 700; font-size: 15px; letter-spacing: -0.01em; }
+  .tst-name { font-weight: 600; font-size: 15px; letter-spacing: -0.01em; }
   .tst-role { font-size: 13px; color: var(--muted); }
   .tst-case {
     display: inline-flex; align-items: center; gap: 6px;
@@ -1644,7 +1399,7 @@
     display: grid;
     grid-template-columns: minmax(250px, 330px) minmax(0, 1fr);
     grid-template-areas: "tabs wall" "tabs bar";
-    column-gap: clamp(24px, 4vw, 56px); row-gap: 18px;
+    column-gap: clamp(24px, 4vw, 56px); row-gap: 16px;
   }
   .tst.is-stage .tst-tabs { grid-area: tabs; }
   .tst.is-stage .tst-wall { grid-area: wall; display: grid; grid-template-columns: minmax(0, 1fr); gap: 0; }
@@ -1652,13 +1407,9 @@
 
   .tst.is-stage .tst-card {
     grid-area: 1 / 1;
-    gap: clamp(22px, 2.4vw, 30px);
+    gap: clamp(24px, 2.4vw, 32px);
     padding: clamp(28px, 4vw, 52px);
-    border-radius: 28px;
-    background:
-      radial-gradient(120% 90% at 100% 0%, rgba(0,140,193,0.09), transparent 55%),
-      var(--white);
-    box-shadow: 0 40px 80px -56px rgba(0,40,70,0.45);
+    border-radius: 20px;
     visibility: hidden; opacity: 0;
     transition: opacity .5s var(--ease), visibility 0s linear .5s;
   }
@@ -1666,9 +1417,7 @@
     visibility: visible; opacity: 1;
     transition: opacity .6s var(--ease) .08s, visibility 0s;
   }
-  .tst.is-stage .tst-card::before {
-    font-size: clamp(140px, 14vw, 200px); top: -6px; inset-inline-end: 34px; opacity: .1;
-  }
+  .tst.is-stage .tst-card::before { width: 56px; top: 36px; inset-inline-end: clamp(28px, 4vw, 52px); }
   .tst.is-stage .tst-quote {
     font-size: clamp(19px, 1.9vw, 25px); line-height: 1.55;
     font-weight: 500; letter-spacing: -0.015em;
@@ -1681,7 +1430,7 @@
   }
   .tst.is-stage .tst-card.is-active .tst-quote { transform: none; transition-delay: .06s; }
   .tst.is-stage .tst-card.is-active .tst-by { transform: none; transition-delay: .14s; }
-  .tst.is-stage .tst-by { padding-top: 22px; border-top: 1px solid var(--hair); gap: 14px; }
+  .tst.is-stage .tst-by { padding-top: 24px; border-top: 1px solid var(--hair); gap: 16px; }
   .tst.is-stage .tst-avatar { width: 52px; height: 52px; }
   .tst.is-stage .tst-name { font-size: 16px; }
 
@@ -1689,8 +1438,8 @@
   .tst-tabs { display: flex; flex-direction: column; gap: 6px; }
   .tst-tab {
     position: relative;
-    display: flex; align-items: center; gap: 14px;
-    width: 100%; padding: 12px 14px;
+    display: flex; align-items: center; gap: 16px;
+    width: 100%; padding: 12px 16px;
     font: inherit; color: var(--ink); text-align: start;
     background: none; border: 1px solid transparent; border-radius: 16px;
     cursor: pointer; overflow: hidden;
@@ -1699,11 +1448,10 @@
   .tst-tab:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
   .tst-tab .tst-avatar { width: 40px; height: 40px; filter: grayscale(1); opacity: .65; transition: filter .3s, opacity .3s; }
   .tst-tab-txt { display: flex; flex-direction: column; gap: 1px; min-width: 0; }
-  .tst-tab-name { font-weight: 600; font-size: 14.5px; letter-spacing: -0.01em; color: var(--muted); transition: color .3s; }
-  .tst-tab-co { font-size: 12.5px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .tst-tab-name { font-weight: 600; font-size: 15px; letter-spacing: -0.01em; color: var(--muted); transition: color .3s; }
+  .tst-tab-co { font-size: 13px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .tst-tab[aria-selected="true"] {
     background: var(--white); border-color: var(--hair);
-    box-shadow: 0 18px 36px -28px rgba(0,40,70,0.4);
   }
   .tst-tab[aria-selected="true"] .tst-avatar { filter: none; opacity: 1; }
   .tst-tab[aria-selected="true"] .tst-tab-name { color: var(--ink); }
@@ -1752,14 +1500,15 @@
       margin-inline: -24px; padding: 4px 24px 6px; scroll-padding-inline: 24px;
     }
     .tst-tabs::-webkit-scrollbar { display: none; }
-    .tst-tab { width: auto; flex: none; scroll-snap-align: start; padding: 8px 14px 8px 8px; border-color: var(--hair); border-radius: 999px; }
-    html[dir="rtl"] .tst-tab { padding: 8px 8px 8px 14px; }
+    .tst-tab { width: auto; flex: none; scroll-snap-align: start; padding: 8px 16px 8px 8px; border-color: var(--hair); border-radius: 999px; }
+    html[dir="rtl"] .tst-tab { padding: 8px 8px 8px 16px; }
     .tst-tab .tst-avatar { width: 32px; height: 32px; }
     .tst-tab-co { display: none; }
+    .tst.is-stage .tst-card::before { width: 32px; top: 28px; }
     .tst-tab::after { inset-inline: 18px; }
   }
   @media (max-width: 560px) {
-    .tst-wall { gap: 14px; }
+    .tst-wall { gap: 16px; }
     .tst-toggle span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
     .tst-toggle { width: 40px; height: 40px; padding: 0; }
     html[dir="rtl"] .tst-toggle { padding: 0; }
@@ -1773,7 +1522,7 @@
   .tst-avatar.has-logo { position: relative; background: #fff; padding: 0; overflow: hidden; }
   .tst-avatar.has-logo img {
     width: 100%; height: 100%;
-    object-fit: contain; padding: 5px; border-radius: 50%;
+    object-fit: contain; padding: 4px; border-radius: 50%;
   }
   /* loading pulse on the white disc until the logo image arrives.
      JS marks .logo-loaded; without JS the logos are simply visible */
@@ -1792,7 +1541,7 @@
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    gap: 14px 22px;
+    gap: 8px 12px;
   }
   .industries .lbl {
     font-family: 'JetBrains Mono', monospace;
@@ -1803,7 +1552,7 @@
     font-size: 14px;
     color: var(--ink);
   }
-  .industries .sep { color: var(--hair); }
+  .industries .sep { color: var(--muted); }
 
   /* ── contact ── */
   .contact-grid {
@@ -1818,18 +1567,17 @@
     background: var(--white);
     border: 1px solid var(--hair);
     border-radius: 18px;
-    padding: clamp(26px, 3vw, 38px);
+    padding: clamp(24px, 3vw, 40px);
     box-shadow: 0 1px 2px rgba(0,0,0,0.04);
     transition: transform .35s var(--ease), box-shadow .35s var(--ease), border-color .3s, background-color .35s var(--ease);
   }
-  .contact-card:hover { box-shadow: 0 18px 40px rgba(0,0,0,0.08); }
   /* one-question-at-a-time form */
   .step-form { display: flex; flex-direction: column; }
   .step-progress {
     display: flex;
     align-items: center;
-    gap: 14px;
-    margin-bottom: 22px;
+    gap: 16px;
+    margin-bottom: 24px;
     font-family: 'JetBrains Mono', monospace;
     font-size: 13px;
     color: var(--muted);
@@ -1849,7 +1597,7 @@
   }
   /* submit failure: visible, keeps the answers, offers a way through */
   .form-error {
-    margin-top: 16px; padding: 16px 18px;
+    margin-top: 16px; padding: 16px 16px;
     border: 1px solid var(--err-line, #e4b4b4);
     background: var(--err-bg, #fdf4f4);
     border-radius: 12px;
@@ -1865,9 +1613,9 @@
   .field-hint .hint-fix:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; border-radius: 3px; }
   /* inline, per-field validation messages */
   .field-err { margin: 8px 0 0; font-size: 13px; line-height: 1.5; color: var(--err-ink, #8d2f2f); }
-  .form-step > .field-err { margin: -6px 0 14px; }
+  .form-step > .field-err { margin: -6px 0 16px; }
   .step-review {
-    margin: 0 0 18px; padding: 12px 16px;
+    margin: 0 0 16px; padding: 12px 16px;
     border: 1px solid var(--hair); border-radius: 12px;
     display: grid; gap: 6px; font-size: 14px;
   }
@@ -1883,7 +1631,7 @@
   form [aria-invalid="true"] { border-color: var(--err-ink, #8d2f2f); }
   .form-error-mail { font-size: 14px; font-weight: 600; color: var(--blue-text); text-decoration: underline; }
   /* the confirmation replaces the form and stays put */
-  .form-sent { display: flex; flex-direction: column; align-items: flex-start; gap: 14px; }
+  .form-sent { display: flex; flex-direction: column; align-items: flex-start; gap: 16px; }
   .form-sent:focus-visible { outline: 2px solid var(--blue); outline-offset: 4px; }
   .form-sent-tick {
     width: 46px; height: 46px; border-radius: 50%;
@@ -1894,7 +1642,7 @@
   .form-sent > p { margin: 0; color: var(--muted); font-size: 15px; line-height: 1.7; }
   .form-sent-recap {
     margin: 4px 0 0; width: 100%;
-    border-top: 1px solid var(--hair); padding-top: 14px;
+    border-top: 1px solid var(--hair); padding-top: 16px;
     display: grid; gap: 8px;
   }
   .form-sent-recap div { display: flex; gap: 12px; align-items: baseline; font-size: 14px; }
@@ -1906,20 +1654,21 @@
   @keyframes step-in { from { opacity: 0; transform: translateY(8px); } }
   .step-q {
     padding: 0;
-    margin-bottom: 18px;
+    margin-bottom: 16px;
     font-size: clamp(20px, 2.2vw, 24px);
     font-weight: 600;
     color: var(--ink);
     outline: none;
   }
-  .step-options { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 18px; }
+  .step-options { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 16px; }
+  .step-opt:nth-child(3):last-child { grid-column: 1 / -1; }
   form label.step-opt { display: block; margin: 0; font: inherit; color: inherit; cursor: pointer; }
   .step-opt input { position: absolute; opacity: 0; width: 1px; height: 1px; pointer-events: none; }
   .step-opt span {
     display: flex;
     align-items: center;
     min-height: 58px;
-    padding: 14px 16px;
+    padding: 16px 16px;
     font-size: 15px;
     font-weight: 500;
     color: var(--ink);
@@ -1949,14 +1698,13 @@
   @media (max-width: 560px) { .step-options { grid-template-columns: 1fr; } }
   @media (prefers-reduced-motion: reduce) { .form-step:not([hidden]) { animation: none; } .step-bar span { transition: none; } }
   /* form fields laid out horizontally */
-  .field-row { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
-  form .field { margin-bottom: 18px; }
+  .field-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  form .field { margin-bottom: 16px; }
   form label {
     display: block;
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 13px;
-    color: var(--muted);
-    margin-bottom: 9px;
+    font-size: 14px; font-weight: 500;
+    color: var(--ink);
+    margin-bottom: 8px;
   }
   form input, form select, form textarea {
     width: 100%;
@@ -1966,7 +1714,7 @@
     background: var(--bg-soft);
     border: 1px solid var(--hair);
     border-radius: 11px;
-    padding: 14px 16px;
+    padding: 16px 16px;
     transition: border-color .2s, background .2s;
   }
   form input:focus, form select:focus, form textarea:focus,
@@ -1975,14 +1723,14 @@
     border-radius: 11px;
     border-width: 2px;
     border-color: var(--blue);
-    padding: 13px 15px;
+    padding: 12px 16px;
     background: var(--white);
   }
   form textarea { resize: vertical; min-height: 130px; }
   form select {
     appearance: none;
     cursor: pointer;
-    padding-right: 34px;
+    padding-right: 32px;
     background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%23888' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");
     background-repeat: no-repeat;
     background-position: right 13px center;
@@ -2000,9 +1748,6 @@
     flex-direction: column;
     justify-content: space-between;
     gap: 4px;
-    background:
-      radial-gradient(120% 100% at 100% 0%, rgba(0,140,193,0.05), transparent 55%),
-      var(--white);
   }
   .contact-item { padding: 16px 0; border-top: 1px solid var(--hair); }
   .contact-item:first-child { padding-top: 2px; border-top: none; }
@@ -2026,8 +1771,8 @@
      closes on one coloured band: the question and the form, a hairline, then
      the links. The form and the contact details keep their cards. */
   #contact { background: var(--blue-fill); border-top: 0; padding-bottom: 60px; }
-  #contact h2.title { color: #fff; }
-  .contact-lede { color: #fff; font-size: 17px; line-height: 1.55; max-width: 60ch; margin: -4px 0 28px; }
+  #contact h2.title, #contact h2.title em { color: #fff; }
+  .contact-lede { color: #fff; font-size: 18px; line-height: 1.55; max-width: 60ch; margin: -4px 0 28px; }
   footer { padding-top: 0; }
   /* drawn inside the content box, so the rule lines up with the cards above
      and the copyright rule below instead of running into the gutters */
@@ -2052,7 +1797,7 @@
     display: flex;
     flex-wrap: wrap;
     justify-content: space-between;
-    gap: 30px;
+    gap: 32px;
     margin-bottom: 44px;
   }
   /* the wordmark is always the light cut in here, whichever theme is on */
@@ -2065,26 +1810,33 @@
     color: #fff;
     font-weight: 400;
     padding-bottom: 10px;
-    margin-bottom: 14px;
+    margin-bottom: 16px;
     border-bottom: 1px solid rgba(255,255,255,0.32);
   }
+  .contact-item a.v { display: inline-block; padding: 4px 0; }
+  .tst-case { padding-block: 4px; }
+  @media (min-width: 861px) {
+    .nav-links a.link, .back-link { padding: 8px 0; }
+    .nav-links a.link::after { bottom: 2px; }
+  }
+  header.nav .brand { padding: 12px 0; }
   .foot-col a {
     display: block;
     font-size: 15px;
-    margin-bottom: 10px;
+    padding: 6px 0;
     color: #fff;
     transition: opacity .2s;
   }
   .foot-col a:hover { opacity: .8; }
-  .foot-col a.social-link { display: flex; align-items: center; gap: 9px; }
+  .foot-col a.social-link { display: flex; align-items: center; gap: 8px; }
   .foot-col a.social-link svg { width: 16px; height: 16px; flex-shrink: 0; }
   .foot-bottom {
     display: flex;
     align-items: center;
     justify-content: space-between;
     flex-wrap: wrap;
-    gap: 14px;
-    padding-top: 26px;
+    gap: 16px;
+    padding-top: 24px;
     border-top: 1px solid rgba(255,255,255,0.3);
     font-family: 'JetBrains Mono', monospace;
     font-size: 13px;
@@ -2153,7 +1905,7 @@
     position: relative;
   }
   .modal-hero .ghost {
-    font-weight: 800;
+    font-weight: 600;
     font-size: clamp(28px, 5vw, 46px);
 
     letter-spacing: -0.02em;
@@ -2181,11 +1933,11 @@
     background: rgba(15,15,18,0.82);
     box-shadow: 0 4px 16px rgba(0,0,0,0.35);
   }
-  .modal-content { padding: 34px; }
+  .modal-content { padding: 32px; }
   .modal-content .chips { margin: 0 0 20px; }
   .modal-content h3 {
     font-size: clamp(26px, 4vw, 34px);
-    font-weight: 800;
+    font-weight: 600;
     letter-spacing: -0.02em;
     margin-bottom: 6px;
   }
@@ -2193,10 +1945,10 @@
     font-family: 'JetBrains Mono', monospace;
     font-size: 14px;
     color: var(--blue-text);
-    margin-bottom: 26px;
+    margin-bottom: 24px;
     display: inline-block;
   }
-  .cs-block { margin-bottom: 22px; }
+  .cs-block { margin-bottom: 24px; }
   .cs-cta {
     margin-top: 28px;
     padding-top: 24px;
@@ -2205,7 +1957,7 @@
     flex-wrap: wrap;
     align-items: center;
     justify-content: space-between;
-    gap: 14px;
+    gap: 16px;
   }
   .cs-cta p { color: var(--muted); font-size: 15px; }
   .cs-cta-actions { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
@@ -2213,7 +1965,7 @@
     font-family: 'JetBrains Mono', monospace;
     font-size: 13px;
     color: var(--muted);
-    margin-bottom: 7px;
+    margin-bottom: 8px;
   }
   .cs-block p { font-size: 16px; color: var(--ink); }
   .cs-results {
@@ -2225,23 +1977,23 @@
   .cs-results .r {
     border: 1px solid var(--hair);
     border-radius: 12px;
-    padding: 18px 16px;
+    padding: 16px 16px;
     text-align: center;
   }
   .cs-results .r .big {
     font-size: 24px;
-    font-weight: 800;
+    font-weight: 600;
     color: var(--blue);
     letter-spacing: -0.01em;
   }
   .cs-results .r .small {
-    font-size: 12.5px;
+    font-size: 13px;
     color: var(--muted);
     margin-top: 6px;
   }
   .cs-list { list-style: none; margin: 4px 0 0; padding: 0; }
   .cs-list li {
-    font-size: 15.5px; color: var(--ink); line-height: 1.65;
+    font-size: 16px; color: var(--ink); line-height: 1.65;
     position: relative; padding-inline-start: 20px; margin-bottom: 8px;
   }
   .cs-list li::before {
@@ -2251,20 +2003,20 @@
   .cs-specs {
     display: grid;
     grid-template-columns: repeat(2, 1fr);
-    gap: 10px 14px;
+    gap: 10px 16px;
     margin-top: 8px;
   }
-  .cs-specs .s { border: 1px solid var(--hair); border-radius: 12px; padding: 12px 14px; }
+  .cs-specs .s { border: 1px solid var(--hair); border-radius: 12px; padding: 12px 16px; }
   .cs-specs .s .k {
     font-family: 'JetBrains Mono', monospace;
-    font-size: 11.5px; color: var(--muted);
+    font-size: 12px; color: var(--muted);
     margin-bottom: 4px;
   }
-  .cs-specs .s .v { font-size: 14.5px; font-weight: 600; color: var(--ink); }
+  .cs-specs .s .v { font-size: 15px; font-weight: 600; color: var(--ink); }
   @media (max-width: 560px) { .cs-specs { grid-template-columns: 1fr; } }
   .cs-note {
     font-family: 'JetBrains Mono', monospace;
-    font-size: 11.5px; color: var(--muted); margin-top: 10px;
+    font-size: 12px; color: var(--muted); margin-top: 10px;
   }
 
   /* nav feedback: double brand-tint pulse when the clicked section is already on screen */
@@ -2287,6 +2039,7 @@
   @media (max-width: 860px) {
     .section { padding: 80px 0; }
     .hero { padding: 138px 0 40px; }
+    .hero:not(.work-band) { padding-bottom: 0; }
     .hero.work-band { padding: 64px 0 36px; }
     .menu-btn { display: flex; position: relative; z-index: 101; }
     .menu-btn.open span { background: #fff; }  /* X stays visible over the dark scrim */
@@ -2327,7 +2080,7 @@
       overflow-y: auto;
       background: var(--white);
       border-radius: 20px;
-      padding: 14px 22px 24px;
+      padding: 16px 24px 24px;
       box-shadow: 0 30px 80px rgba(0,0,0,0.35);
       transform: translateY(24px) scale(0.98);
       transition: transform .35s var(--ease);
@@ -2343,11 +2096,11 @@
       gap: 10px;
       margin-top: 20px;
     }
-    .nav-panel .btn { width: 100%; margin-top: 14px; }
+    .nav-panel .btn { width: 100%; margin-top: 16px; }
     /* the hero on phones: the copy wraps over many short lines, so it
        needs looser leading and bigger gaps between title, subline and CTAs */
-    .hero h1 { line-height: 1.14; margin-bottom: 30px; }
-    .hero .subline { line-height: 1.6; margin-bottom: 30px; }
+    .hero h1 { line-height: 1.14; margin-bottom: 32px; }
+    .hero .subline { line-height: 1.6; margin-bottom: 32px; }
     .hero-ctas { gap: 16px; }
     .work-case { grid-template-columns: 1fr; gap: 24px; }
     /* stacked, the square render would add ~140px to the hero; a landscape
@@ -2364,14 +2117,9 @@
     .svc-track { grid-template-columns: 1fr; }
     .svc-panel { padding: 28px 20px; }
     .svc-eyebrow { margin-bottom: 10px; }
-    .svc-eyebrow .ic { width: 36px; height: 36px; border-radius: 10px; }
-    .svc-panel .svc-headline { font-size: 36px; margin-bottom: 10px; }
     .svc-panel .svc-statement { margin-bottom: 16px; max-width: none; }
     .svc-cta { padding: 12px 20px; }
-    .svc-panel .svc-visual { padding: 16px; margin-bottom: 12px; }
     .svc-panel .svc-chips { margin-bottom: 20px; }
-    .svc-detail { font-size: 14px; }
-    .svc-figure { font-size: clamp(150px, 46vw, 280px); bottom: auto; top: -4%; opacity: .9; }
     .contact-grid { grid-template-columns: 1fr; gap: 20px; }
     .field-row { grid-template-columns: 1fr; gap: 0; }
     .cs-results { grid-template-columns: 1fr; }
@@ -2392,7 +2140,7 @@
     display: grid;
     place-items: center;
     align-content: center;
-    gap: 22px;
+    gap: 24px;
     background: var(--blue);
     transition: opacity .35s var(--ease), visibility .35s var(--ease);
     /* no-JS safety net: dismissal is an inline script (immediate when JS
@@ -2422,7 +2170,7 @@
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: clamp(16px, 3.2vh, 30px);
+    gap: clamp(16px, 3.2vh, 32px);
   }
   /* width-aware: the lockup is ~3.6:1, so cap by vw too to keep it small on phones */
   .pl-logobox { overflow: hidden; height: min(15vh, 14vw, 150px); }
@@ -2470,20 +2218,20 @@
   @media (prefers-reduced-motion: reduce) {
     .pl-mark, .pl-word, .pl-tag { opacity: 1; transform: none; clip-path: none; animation: none; }
   }
-  .faq-split { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.4fr); gap: clamp(34px, 6vw, 88px); align-items: start; }
-  .faq-ask { margin-top: 24px; padding: 22px; border: 1px solid var(--hair); border-radius: 16px; background: var(--bg-soft); }
-  .faq-ask h3 { font-size: 17px; font-weight: 700; }
+  .faq-split { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.4fr); gap: clamp(32px, 6vw, 88px); align-items: start; }
+  .faq-ask { margin-top: 24px; padding: 24px; border: 1px solid var(--hair); border-radius: 16px; background: var(--bg-soft); }
+  .faq-ask h3 { font-size: 18px; font-weight: 600; }
   .faq-ask p { margin: 6px 0 16px; font-size: 15px; line-height: 1.55; color: var(--muted); }
   @media (max-width: 960px) { .faq-split { grid-template-columns: 1fr; } }
   .faq-list { border-top: 1px solid var(--hair); }
   .faq-item { border-bottom: 1px solid var(--hair); }
-  .faq-item > summary { list-style: none; cursor: pointer; display: flex; align-items: center; justify-content: space-between; gap: 20px; padding: 22px 4px; font-size: 18px; font-weight: 600; letter-spacing: -0.01em; color: var(--ink); }
+  .faq-item > summary { list-style: none; cursor: pointer; display: flex; align-items: center; justify-content: space-between; gap: 20px; padding: 24px 4px; font-size: 18px; font-weight: 600; letter-spacing: -0.01em; color: var(--ink); }
   .faq-item > summary::-webkit-details-marker { display: none; }
   .faq-item > summary:focus-visible { outline: 2px solid var(--blue); outline-offset: 3px; border-radius: 6px; }
   .faq-ic { flex: none; width: 22px; height: 22px; color: var(--blue); transition: transform 0.25s var(--ease); }
   .faq-item[open] .faq-ic { transform: rotate(45deg); }
   .faq-a { padding: 0 4px 24px; margin: 0; color: var(--muted); max-width: 72ch; line-height: 1.65; }
-  .faq-more { margin-top: 30px; }
+  .faq-more { margin-top: 32px; }
   html[lang="ar"] .faq-item > summary,
   html[lang="ar"] .faq-a { text-align: right; }
 
@@ -2491,14 +2239,14 @@
   .pain-split {
     display: grid;
     grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
-    gap: clamp(34px, 5vw, 76px);
+    gap: clamp(32px, 5vw, 76px);
     align-items: start;
   }
   /* the question stays in view while the symptoms scroll past it */
   .pain-head { position: sticky; top: 118px; }
   .pain-head .title, .pain-head .lede { max-width: 22ch; }
   .pain-head .lede { max-width: 42ch; }
-  .pain-next { margin-top: 30px; }
+  .pain-next { margin-top: 32px; }
 
   .pain-list { display: flex; flex-direction: column; }
   .pain-row {
@@ -2522,17 +2270,16 @@
   .pain-row:hover .pain-ic {
     background: color-mix(in srgb, var(--blue) 12%, transparent);
     border-color: color-mix(in srgb, var(--blue) 40%, transparent);
-    transform: translateY(-2px);
   }
   .pain-row h3 {
-    font-size: clamp(17px, 1.5vw, 19px); font-weight: 700;
+    font-size: clamp(17px, 1.5vw, 19px); font-weight: 600;
     letter-spacing: -0.01em; line-height: 1.3; margin-bottom: 8px;
   }
   .pain-row p { color: var(--muted); font-size: 15px; line-height: 1.65; max-width: 54ch; }
   html[lang="ar"] .pain-row h3 { letter-spacing: 0; }
 
   /* ── the process: four nodes on one rail, beside what we need from the client ── */
-  .proc-grid { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: clamp(34px, 6vw, 88px); margin-top: 48px; align-items: start; }
+  .proc-grid { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: clamp(32px, 6vw, 88px); margin-top: 48px; align-items: start; }
   .steps { list-style: none; padding: 0; }
   .step { position: relative; padding: 0 0 32px; padding-inline-start: 40px; }
   .step:last-child { padding-bottom: 0; }
@@ -2545,14 +2292,14 @@
     background: var(--white); border: 2px solid var(--blue);
     box-shadow: 0 0 0 4px color-mix(in srgb, var(--blue) 12%, transparent);
   }
-  .need-card { background: var(--bg-soft); border: 1px solid var(--hair); border-radius: 20px; padding: clamp(24px, 3vw, 34px); }
-  .need-card h3 { font-size: 24px; font-weight: 800; letter-spacing: -0.02em; line-height: 1.2; }
+  .need-card { background: var(--bg-soft); border: 1px solid var(--hair); border-radius: 20px; padding: clamp(24px, 3vw, 32px); }
+  .need-card h3 { font-size: 24px; font-weight: 600; letter-spacing: -0.02em; line-height: 1.2; }
   .need-card ul { list-style: none; margin: 10px 0 0; padding: 0; }
-  .need-card li { display: flex; gap: 16px; padding: 18px 0; border-bottom: 1px solid var(--hair); }
+  .need-card li { display: flex; gap: 16px; padding: 16px 0; border-bottom: 1px solid var(--hair); }
   .need-card .pain-ic { background: var(--white); }
-  .need-card h4 { font-size: 16px; font-weight: 700; margin-bottom: 4px; }
+  .need-card h4 { font-size: 16px; font-weight: 600; margin-bottom: 4px; }
   .need-card li p { font-size: 15px; line-height: 1.55; color: var(--muted); }
-  .need-ask { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px; padding-top: 22px; }
+  .need-ask { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; padding-top: 24px; }
   .need-ask p { font-weight: 600; font-size: 15px; }
   .step-num {
     display: block; margin-bottom: 10px;
@@ -2560,18 +2307,18 @@
     font-size: 13px;
     color: var(--blue-text);
   }
-  .step h3 { font-size: 18px; font-weight: 700; letter-spacing: -0.01em; line-height: 1.3; margin-bottom: 10px; }
+  .step h3 { font-size: 18px; font-weight: 600; letter-spacing: -0.01em; line-height: 1.3; margin-bottom: 10px; }
   .step p { color: var(--muted); font-size: 15px; line-height: 1.6; }
   html[lang="ar"] .step h3 { letter-spacing: 0; }
 
   @media (max-width: 960px) {
-    .pain-split { grid-template-columns: 1fr; gap: 26px; }
+    .pain-split { grid-template-columns: 1fr; gap: 24px; }
     .pain-head { position: static; }
     .pain-head .title, .pain-head .lede { max-width: none; }
-    .proc-grid { grid-template-columns: 1fr; margin-top: 34px; }
+    .proc-grid { grid-template-columns: 1fr; margin-top: 32px; }
   }
   @media (max-width: 560px) {
-    .pain-row { grid-template-columns: 1fr; gap: 14px; }
+    .pain-row { grid-template-columns: 1fr; gap: 16px; }
   }
   @media (prefers-reduced-motion: reduce) {
     .pain-ic, .pain-row:hover .pain-ic { transition: none; transform: none; }
@@ -2603,7 +2350,7 @@
 <!-- motion.css only styles things below the hero, so it loads without blocking the first paint -->
 <link rel="stylesheet" href="/motion.css?v=9" media="print" onload="this.media='all'" />
 <noscript><link rel="stylesheet" href="/motion.css?v=9" /></noscript>
-<script src="/motion.js?v=6" defer></script>
+<script src="/motion.js?v=9" defer></script>
 </head>
 <body>
 
@@ -2678,7 +2425,7 @@
       </button>
       </div>
       <a href="https://wa.me/9613816405" target="_blank" rel="noopener" class="btn btn-ghost nav-wa" aria-label="WhatsApp" title="Chat on WhatsApp"><svg class="wa-ic" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22h.01c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2Zm0 1.67c2.2 0 4.27.86 5.83 2.41a8.18 8.18 0 0 1 2.42 5.83c0 4.54-3.7 8.24-8.25 8.24a8.24 8.24 0 0 1-4.2-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.2 8.2 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.25-8.24Zm-4.5 4.43c-.16 0-.42.06-.64.3-.22.24-.85.83-.85 2.02s.87 2.34 1 2.5c.12.16 1.7 2.6 4.13 3.64.58.25 1.03.4 1.38.51.58.19 1.11.16 1.53.1.47-.07 1.44-.59 1.64-1.16.2-.57.2-1.05.14-1.16-.06-.1-.22-.16-.46-.28-.24-.12-1.44-.71-1.66-.79-.22-.08-.38-.12-.55.12-.16.24-.63.79-.77.95-.14.16-.28.18-.52.06-.24-.12-1.03-.38-1.96-1.21-.72-.65-1.21-1.44-1.35-1.68-.14-.24-.02-.37.1-.49.11-.11.24-.28.37-.42.12-.15.16-.25.24-.41.08-.16.04-.31-.02-.43-.06-.12-.54-1.33-.76-1.81-.18-.42-.37-.36-.51-.36l-.44-.01Z"/></svg><span class="nav-wa-t" aria-hidden="true">WhatsApp</span></a>
-      <a href="#review" class="btn btn-primary btn-shine"><span data-en="Free 20-minute review" data-ar="مراجعة مجانية في 20 دقيقة">Free 20-minute review</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a>
+      <a href="#review" class="btn btn-primary"><span data-en="Free 20-minute review" data-ar="مراجعة مجانية في 20 دقيقة">Free 20-minute review</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a>
       </div>
     </nav>
 
@@ -2688,18 +2435,17 @@
   </div>
 </header>
 
-<main id="top">
+<main id="top" data-m-still>
 
   <!-- ───────────── HERO ───────────── -->
   <section class="hero is-colored">
     <div class="hero-bgs" aria-hidden="true">
       <span class="hero-bg b-intro active"></span>
     </div>
-    <span class="hero-mark" aria-hidden="true" data-m-parallax="-0.15"></span>
     <div class="wrap">
       <div class="hero-intro">
         <div class="hero-copy">
-          <h1 id="heroTitle" data-en="Your business outgrew Excel." data-ar="شركتك كبرت على الإكسل.">Your business outgrew Excel.</h1>
+          <h1 id="heroTitle"><span class="ln" data-en="Your business" data-ar="شركتك">Your business</span> <em data-en="outgrew" data-ar="كبرت على">outgrew</em> <span class="struck" data-en="Excel" data-ar="الإكسل">Excel</span></h1>
           <p class="subline reveal" data-en="We build custom systems that replace spreadsheets and WhatsApp orders and automate the busywork, built around how your team works." data-ar="نبني أنظمة مخصّصة تحلّ محلّ الجداول وطلبات واتساب وتؤتمت الأعمال المتكررة، مبنية حول طريقة عمل فريقك.">We build custom systems that replace spreadsheets and WhatsApp orders and automate the busywork, built around how your team works.</p>
           <div class="hero-ctas reveal">
             <a href="https://wa.me/9613816405" target="_blank" rel="noopener" class="btn btn-line"><svg class="wa-ic" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22h.01c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2Zm0 1.67c2.2 0 4.27.86 5.83 2.41a8.18 8.18 0 0 1 2.42 5.83c0 4.54-3.7 8.24-8.25 8.24a8.24 8.24 0 0 1-4.2-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.2 8.2 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.25-8.24Zm-4.5 4.43c-.16 0-.42.06-.64.3-.22.24-.85.83-.85 2.02s.87 2.34 1 2.5c.12.16 1.7 2.6 4.13 3.64.58.25 1.03.4 1.38.51.58.19 1.11.16 1.53.1.47-.07 1.44-.59 1.64-1.16.2-.57.2-1.05.14-1.16-.06-.1-.22-.16-.46-.28-.24-.12-1.44-.71-1.66-.79-.22-.08-.38-.12-.55.12-.16.24-.63.79-.77.95-.14.16-.28.18-.52.06-.24-.12-1.03-.38-1.96-1.21-.72-.65-1.21-1.44-1.35-1.68-.14-.24-.02-.37.1-.49.11-.11.24-.28.37-.42.12-.15.16-.25.24-.41.08-.16.04-.31-.02-.43-.06-.12-.54-1.33-.76-1.81-.18-.42-.37-.36-.51-.36l-.44-.01Z"/></svg><span data-en="Chat on WhatsApp" data-ar="تحدّث معنا على واتساب">Chat on WhatsApp</span></a>
@@ -2713,25 +2459,8 @@
           </ul>
         </div>
 
-        <!-- the form sits in front; the orders dashboard it leads to shows behind it -->
+        <!-- the short form -->
         <div class="hero-side reveal">
-          <div class="hero-art" aria-hidden="true">
-            <div class="ha-stage">
-              <div class="ha-sheet"></div>
-              <div class="ha-app">
-                <div class="ha-head">
-                  <span class="ha-logo"></span>
-                  <span class="ha-title" data-en="Orders" data-ar="الطلبات">Orders</span>
-                  <span class="ha-live" data-en="Live" data-ar="مباشر">Live</span>
-                </div>
-                <div class="ha-kpis">
-                  <div class="ha-kpi"><span data-en="Today" data-ar="اليوم">Today</span><b>48 <small>+12%</small></b></div>
-                  <div class="ha-kpi"><span data-en="On time" data-ar="في الموعد">On time</span><b>96%</b></div>
-                </div>
-                <div class="ha-chart"><i style="--h:38%;--i:0"></i><i style="--h:52%;--i:1"></i><i style="--h:44%;--i:2"></i><i style="--h:63%;--i:3"></i><i style="--h:57%;--i:4"></i><i style="--h:74%;--i:5"></i><i style="--h:82%;--i:6"></i></div>
-              </div>
-            </div>
-          </div>
 
           <div class="quick-card" id="review">
             <form id="quickForm" name="operations-review" method="POST" data-netlify="true" data-netlify-honeypot="bot-field" novalidate>
@@ -2754,7 +2483,7 @@
                 <label for="qExcel"><span data-en="What do you run on Excel today?" data-ar="ما الذي تديره على الإكسل اليوم؟">What do you run on Excel today?</span> <span class="opt" data-en="optional" data-ar="اختياري">optional</span></label>
                 <input type="text" id="qExcel" name="runs-on-excel" maxlength="300" placeholder="Orders, stock, payroll…" data-en-ph="Orders, stock, payroll…" data-ar-ph="الطلبات، المخزون، الرواتب…" />
               </div>
-              <button type="submit" class="btn btn-primary btn-shine" id="qSend"><span data-en="Request my review" data-ar="اطلب مراجعتي">Request my review</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></button>
+              <button type="submit" class="btn btn-primary" id="qSend"><span data-en="Request my review" data-ar="اطلب مراجعتي">Request my review</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></button>
               <p class="quick-note" data-en="You leave with what to fix first and a rough fixed-price range." data-ar="تخرج منها بما يجب إصلاحه أولًا ونطاق سعر تقريبي.">You leave with what to fix first and a rough fixed-price range.</p>
               <p class="sr-only" id="qStatus" role="status" aria-live="polite"></p>
               <div class="form-error" id="qError" role="alert" hidden>
@@ -2767,6 +2496,34 @@
               <h2 class="quick-h" data-en="Thank you. We have your details." data-ar="شكرًا لك. وصلتنا بياناتك.">Thank you. We have your details.</h2>
               <p class="quick-sub" data-en="We reply within one business day, Beirut time. If it's urgent, message us on WhatsApp." data-ar="نردّ خلال يوم عمل واحد بتوقيت بيروت. وإذا كان الأمر عاجلًا، راسلنا على واتساب.">We reply within one business day, Beirut time. If it's urgent, message us on WhatsApp.</p>
               <a href="https://wa.me/9613816405" target="_blank" rel="noopener" class="btn btn-wa"><svg class="wa-ic" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22h.01c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2Zm0 1.67c2.2 0 4.27.86 5.83 2.41a8.18 8.18 0 0 1 2.42 5.83c0 4.54-3.7 8.24-8.25 8.24a8.24 8.24 0 0 1-4.2-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.2 8.2 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.25-8.24Zm-4.5 4.43c-.16 0-.42.06-.64.3-.22.24-.85.83-.85 2.02s.87 2.34 1 2.5c.12.16 1.7 2.6 4.13 3.64.58.25 1.03.4 1.38.51.58.19 1.11.16 1.53.1.47-.07 1.44-.59 1.64-1.16.2-.57.2-1.05.14-1.16-.06-.1-.22-.16-.46-.28-.24-.12-1.44-.71-1.66-.79-.22-.08-.38-.12-.55.12-.16.24-.63.79-.77.95-.14.16-.28.18-.52.06-.24-.12-1.03-.38-1.96-1.21-.72-.65-1.21-1.44-1.35-1.68-.14-.24-.02-.37.1-.49.11-.11.24-.28.37-.42.12-.15.16-.25.24-.41.08-.16.04-.31-.02-.43-.06-.12-.54-1.33-.76-1.81-.18-.42-.37-.36-.51-.36l-.44-.01Z"/></svg><span data-en="Chat on WhatsApp" data-ar="تحدّث معنا على واتساب">Chat on WhatsApp</span></a>
+            </div>
+          </div>
+        </div>
+      </div>
+      <!-- the product window -->
+      <div class="win reveal" aria-hidden="true">
+        <div class="win-bar"><span class="win-url">app.yourcompany.com/orders</span></div>
+        <div class="win-body">
+          <div class="win-side">
+            <span class="on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m21 8-9-5-9 5v8l9 5 9-5z"/><path d="m3 8 9 5 9-5M12 13v8"/></svg><span data-en="Orders" data-ar="الطلبات">Orders</span></span>
+            <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="4"/><path d="M2 21a7 7 0 0 1 14 0M16 4a4 4 0 0 1 0 8M22 21a7 7 0 0 0-4-6"/></svg><span data-en="Clients" data-ar="العملاء">Clients</span></span>
+            <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="6" rx="1"/><rect x="3" y="14" width="18" height="6" rx="1"/></svg><span data-en="Stock" data-ar="المخزون">Stock</span></span>
+            <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4v16h16M8 14l4-4 3 3 5-6"/></svg><span data-en="Reports" data-ar="التقارير">Reports</span></span>
+            <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg><span data-en="Team" data-ar="الفريق">Team</span></span>
+          </div>
+          <div class="win-main">
+            <div class="win-h" data-en="Orders today" data-ar="طلبات اليوم">Orders today</div>
+            <div class="win-kpis">
+              <div class="win-kpi lead"><span data-en="In progress" data-ar="قيد التنفيذ">In progress</span><b>12</b><span data-en="3 due before noon" data-ar="3 مستحقة قبل الظهر">3 due before noon</span></div>
+              <div class="win-kpi"><span data-en="Received" data-ar="المستلمة">Received</span><b>84</b></div>
+              <div class="win-kpi"><span data-en="Delivered" data-ar="المسلّمة">Delivered</span><b>72</b></div>
+            </div>
+            <div class="win-rows">
+              <div class="win-row"><span data-en="Order" data-ar="الطلب">Order</span><span data-en="Client" data-ar="العميل">Client</span><span data-en="Assigned" data-ar="المسؤول">Assigned</span><span data-en="Status" data-ar="الحالة">Status</span></div>
+              <div class="win-row"><b><bdi>#1042</bdi></b><span data-en="Nour Trading" data-ar="نور للتجارة">Nour Trading</span><span data-en="Rami" data-ar="رامي">Rami</span><span class="win-st st-a" data-en="Delivered" data-ar="تم التسليم">Delivered</span></div>
+              <div class="win-row"><b><bdi>#1043</bdi></b><span data-en="Hamra Market" data-ar="سوق الحمرا">Hamra Market</span><span data-en="Maya" data-ar="مايا">Maya</span><span class="win-st st-b" data-en="On the way" data-ar="في الطريق">On the way</span></div>
+              <div class="win-row"><b><bdi>#1044</bdi></b><span data-en="Cedar Foods" data-ar="أغذية الأرز">Cedar Foods</span><span data-en="Karim" data-ar="كريم">Karim</span><span class="win-st st-c" data-en="Preparing" data-ar="قيد التحضير">Preparing</span></div>
+              <div class="win-row"><b><bdi>#1045</bdi></b><span data-en="Saida Bakery" data-ar="مخبز صيدا">Saida Bakery</span><span data-en="Rami" data-ar="رامي">Rami</span><span class="win-st st-c" data-en="Preparing" data-ar="قيد التحضير">Preparing</span></div>
             </div>
           </div>
         </div>
@@ -2799,13 +2556,13 @@
            equal cards read as the same grid as the process steps below -->
       <div class="pain-split">
         <div class="pain-head">
-      <span class="label reveal"><span data-en="/ Sound familiar?" data-ar="/ هل يبدو هذا مألوفًا؟">/ Sound familiar?</span></span>
-      <h2 class="title" data-m="mask" data-en="Your business should not run on spreadsheets." data-ar="شركتك لا يجب أن تُدار بالجداول.">Your business should not run on spreadsheets.</h2>
+      <span class="label reveal"><span data-en="Sound familiar?" data-ar="هل يبدو هذا مألوفًا؟">Sound familiar?</span></span>
+      <h2 class="title" data-m="mask"><span data-en="Your business should not" data-ar="شركتك لا يجب أن">Your business should not</span> <em data-en="run on spreadsheets" data-ar="تُدار بالجداول">run on spreadsheets</em></h2>
       <p class="lede reveal" data-en="Most businesses that call us run on Excel files, WhatsApp groups and paperwork. It works for a while, then it starts costing you orders and hours every week." data-ar="معظم الشركات التي تتواصل معنا تعمل على ملفات إكسل ومجموعات واتساب وأوراق. ينجح ذلك لفترة، ثم يبدأ بتكليفك طلبات وساعات كل أسبوع.">Most businesses that call us run on Excel files, WhatsApp groups and paperwork. It works for a while, then it starts costing you orders and hours every week.</p>
 
 
       <div class="pain-next reveal">
-        <a href="#services" class="btn btn-primary btn-shine"><span data-en="See how we fix it" data-ar="شاهد كيف نعالج ذلك">See how we fix it</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a>
+        <a href="#services" class="btn btn-primary"><span data-en="See how we fix it" data-ar="شاهد كيف نعالج ذلك">See how we fix it</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a>
       </div>
         </div>
 
@@ -2813,28 +2570,28 @@
           <article class="pain-row">
             <span class="pain-ic" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><line x1="8" y1="15" x2="16" y2="15"/><line x1="9" y1="9" x2="9.01" y2="9"/><line x1="15" y1="9" x2="15.01" y2="9"/></svg></span>
             <div class="pain-txt">
-              <h3 data-en="Nobody knows which file is right." data-ar="لا أحد يعرف أيّ ملف هو الصحيح.">Nobody knows which file is right.</h3>
+              <h3 data-en="Nobody knows which file is right" data-ar="لا أحد يعرف أيّ ملف هو الصحيح">Nobody knows which file is right</h3>
               <p data-en="orders_FINAL_v3_REAL.xlsx. Everyone keeps their own copy, and the numbers never match." data-ar="orders_FINAL_v3_REAL.xlsx. لكل شخص نسخته، والأرقام لا تتطابق أبدًا.">orders_FINAL_v3_REAL.xlsx. Everyone keeps their own copy, and the numbers never match.</p>
             </div>
           </article>
           <article class="pain-row">
             <span class="pain-ic" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13" r="8"/><polyline points="12 9 12 13 14.5 15"/><line x1="10" y1="2" x2="14" y2="2"/></svg></span>
             <div class="pain-txt">
-              <h3 data-en="Orders get lost in WhatsApp." data-ar="الطلبات تضيع في واتساب.">Orders get lost in WhatsApp.</h3>
+              <h3 data-en="Orders get lost in WhatsApp" data-ar="الطلبات تضيع في واتساب">Orders get lost in WhatsApp</h3>
               <p data-en="Requests come in by chat, get buried under unread messages, and nobody can see what has been delivered." data-ar="تصل الطلبات عبر المحادثات، وتُدفن تحت الرسائل غير المقروءة، ولا أحد يعرف ما الذي تمّ تسليمه.">Requests come in by chat, get buried under unread messages, and nobody can see what has been delivered.</p>
             </div>
           </article>
           <article class="pain-row">
             <span class="pain-ic" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="8" y1="11" x2="14" y2="11"/></svg></span>
             <div class="pain-txt">
-              <h3 data-en="The weekly report takes hours." data-ar="التقرير الأسبوعي يأخذ ساعات.">The weekly report takes hours.</h3>
+              <h3 data-en="The weekly report takes hours" data-ar="التقرير الأسبوعي يأخذ ساعات">The weekly report takes hours</h3>
               <p data-en="Copy, paste and fix the formulas, every week. By the time it is ready, the numbers are already old." data-ar="نسخ ولصق وإصلاح المعادلات كل أسبوع. وحين يجهز التقرير، تكون الأرقام قد أصبحت قديمة.">Copy, paste and fix the formulas, every week. By the time it is ready, the numbers are already old.</p>
             </div>
           </article>
           <article class="pain-row">
             <span class="pain-ic" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="14" rx="2"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="8" y1="21" x2="16" y2="21"/></svg></span>
             <div class="pain-txt">
-              <h3 data-en="Your website brings visits, not clients." data-ar="موقعك يجلب زوّارًا لا عملاء.">Your website brings visits, not clients.</h3>
+              <h3 data-en="Your website brings visits, not clients" data-ar="موقعك يجلب زوّارًا لا عملاء">Your website brings visits, not clients</h3>
               <p data-en="People look, then leave. There is no clear next step, so the enquiries never come." data-ar="يتصفّح الناس ثم يغادرون. لا خطوة تالية واضحة، فلا تصلك الطلبات.">People look, then leave. There is no clear next step, so the enquiries never come.</p>
             </div>
           </article>
@@ -2862,7 +2619,6 @@
                   <source srcset="cases/agripro/system-mockup-560.webp 560w, cases/agripro/system-mockup-700.webp 700w, cases/agripro/system-mockup.webp 1200w" sizes="(max-width: 860px) 80vw, 520px" type="image/webp">
                   <img src="cases/agripro/system-mockup.png" alt="Agri Pro Services operations system and landing page built by kaprera" width="1200" height="853" loading="lazy" decoding="async" />
                 </picture>
-                <span class="anno" aria-hidden="true"><svg viewBox="0 0 1196 850" preserveAspectRatio="none"><path d="M 250 -40 C 245 20, 232 55, 220 84"/><circle cx="216" cy="92" r="7"/><circle class="ring" cx="216" cy="92" r="14"/><path d="M 930 882 C 1000 878, 1030 800, 1006 655"/><circle cx="1004" cy="642" r="7"/><circle class="ring" cx="1004" cy="642" r="14"/></svg><span class="anno-tag" style="left:20.07%;top:-6.82%" data-en="System" data-ar="النظام">System</span><span class="anno-tag" style="left:64.38%;top:106.47%" data-en="Landing page" data-ar="صفحة الهبوط">Landing page</span></span>
               </button>
               <div class="case-info">
                 <span class="label"><span data-en="Our work" data-ar="أعمالنا">Our work</span></span>
@@ -2882,7 +2638,6 @@
                   <source srcset="cases/takkoush/mockup-560.webp 560w, cases/takkoush/mockup-700.webp 700w, cases/takkoush/mockup.webp 1200w" sizes="(max-width: 860px) 80vw, 520px" type="image/webp">
                   <img src="cases/takkoush/mockup.png" alt="Takkoush Flowers order and operations system on desktop and mobile, built by kaprera" width="1200" height="853" loading="lazy" decoding="async" />
                 </picture>
-                <span class="anno" aria-hidden="true"><svg viewBox="0 0 1196 850" preserveAspectRatio="none"><path d="M 250 -40 C 245 20, 232 55, 220 84"/><circle cx="216" cy="92" r="7"/><circle class="ring" cx="216" cy="92" r="14"/><path d="M 930 882 C 1000 878, 1030 800, 1006 655"/><circle cx="1004" cy="642" r="7"/><circle class="ring" cx="1004" cy="642" r="14"/></svg><span class="anno-tag" style="left:20.07%;top:-6.82%" data-en="System · desktop" data-ar="النظام · الكمبيوتر">System · desktop</span><span class="anno-tag" style="left:63.55%;top:106.47%" data-en="System · mobile" data-ar="النظام · الهاتف">System · mobile</span></span>
               </button>
               <div class="case-info">
                 <span class="label"><span data-en="Our work" data-ar="أعمالنا">Our work</span></span>
@@ -2902,7 +2657,6 @@
                   <source srcset="cases/wafica/mockup-560.webp 560w, cases/wafica/mockup-700.webp 700w, cases/wafica/mockup.webp 1200w" sizes="(max-width: 860px) 80vw, 520px" type="image/webp">
                   <img src="cases/wafica/mockup.png" alt="Wafica Design events management system built by kaprera" width="1200" height="665" loading="lazy" decoding="async" />
                 </picture>
-                <span class="anno" aria-hidden="true"><svg viewBox="0 0 1173 650" preserveAspectRatio="none"><path d="M 250 -40 C 245 20, 232 55, 220 84"/><circle cx="216" cy="92" r="7"/><circle class="ring" cx="216" cy="92" r="14"/></svg><span class="anno-tag" style="left:20.46%;top:-8.92%" data-en="System" data-ar="النظام">System</span></span>
               </button>
               <div class="case-info">
                 <span class="label"><span data-en="Our work" data-ar="أعمالنا">Our work</span></span>
@@ -2922,7 +2676,6 @@
                   <source srcset="cases/lbspotlight/system-mockup-560.webp 560w, cases/lbspotlight/system-mockup-700.webp 700w, cases/lbspotlight/system-mockup.webp 1200w" sizes="(max-width: 860px) 80vw, 520px" type="image/webp">
                   <img src="cases/lbspotlight/system-mockup.png" alt="Lebanese Spotlight volunteer system and website built by kaprera" width="1200" height="853" loading="lazy" decoding="async" />
                 </picture>
-                <span class="anno" aria-hidden="true"><svg viewBox="0 0 1196 850" preserveAspectRatio="none"><path d="M 250 -40 C 245 20, 232 55, 220 84"/><circle cx="216" cy="92" r="7"/><circle class="ring" cx="216" cy="92" r="14"/><path d="M 930 882 C 1000 878, 1030 800, 1006 655"/><circle cx="1004" cy="642" r="7"/><circle class="ring" cx="1004" cy="642" r="14"/></svg><span class="anno-tag" style="left:20.07%;top:-6.82%" data-en="System" data-ar="النظام">System</span><span class="anno-tag" style="left:64.38%;top:106.47%" data-en="Landing page" data-ar="صفحة الهبوط">Landing page</span></span>
               </button>
               <div class="case-info">
                 <span class="label"><span data-en="Our work" data-ar="أعمالنا">Our work</span></span>
@@ -2993,29 +2746,22 @@
   <!-- ───────────── SERVICES ───────────── -->
   <section class="section" id="services">
     <div class="wrap">
-      <div class="svc-split">
-        <div class="svc-intro">
-          <span class="label reveal"><span data-en="/ What we do" data-ar="/ ماذا نقدّم">/ What we do</span></span>
-          <h2 class="title" data-m="mask" data-en="Systems, websites, SEO." data-ar="أنظمة، مواقع، وتحسين محركات البحث.">Systems, websites, SEO.</h2>
+      <div>
+        <div>
+          <span class="label reveal"><span data-en="What we do" data-ar="ماذا نقدّم">What we do</span></span>
+          <h2 class="title" data-m="mask"><span data-en="Systems" data-ar="أنظمة">Systems</span> <em data-en="and websites" data-ar="ومواقع">and websites</em></h2>
           <p class="lede reveal" data-en="We build the system that runs your operations and the website that brings you clients. One team for both, so nothing gets lost between them." data-ar="نبني النظام الذي يدير عملياتك، والموقع الذي يجلب لك العملاء. فريق واحد للاثنين، فلا يضيع شيء بينهما.">We build the system that runs your operations and the website that brings you clients. One team for both, so nothing gets lost between them.</p>
-          <ol class="svc-index">
-            <li><a href="#svc-systems"><span class="dot d1" aria-hidden="true"></span><span class="num" aria-hidden="true">01</span><span data-en="Custom software" data-ar="برمجيات مخصّصة">Custom software</span></a></li>
-            <li><a href="#svc-websites"><span class="dot d2" aria-hidden="true"></span><span class="num" aria-hidden="true">02</span><span data-en="Websites &amp; landing pages" data-ar="مواقع وصفحات هبوط">Websites &amp; landing pages</span></a></li>
-            <li><a href="#svc-seo"><span class="dot d3" aria-hidden="true"></span><span class="num" aria-hidden="true">03</span><span data-en="SEO" data-ar="تحسين محركات البحث">SEO</span></a></li>
-          </ol>
         </div>
 
-        <!-- ── services: sticky intro + index on the left, cards scroll on the right ── -->
+        <!-- ── services: one card each, side by side ── -->
         <div class="svc-slider" id="svcSlider">
           <div class="svc-track" id="svcTrack">
 
             <!-- PANEL 01: Custom systems -->
             <article class="svc-panel s1 reveal" id="svc-systems">
-              <span class="svc-figure" aria-hidden="true">01</span>
               <div class="svc-col">
                 <span class="svc-eyebrow" data-anim style="--ad:.05s">
                   <span class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg></span>
-                  <span data-en="01 / 03" data-ar="٠١ / ٠٣">01 / 03</span>
                 </span>
                 <h3 class="svc-headline" data-anim style="--ad:.14s" data-en="Custom software" data-ar="برمجيات مخصّصة">Custom software</h3>
                 <p class="svc-statement" data-anim style="--ad:.20s" data-en="One system that automates your orders, stock, clients and reports, built around how your team already works." data-ar="نظام واحد يؤتمت الطلبات والمخزون والعملاء والتقارير، مبني حول طريقة عمل فريقك الحالية.">One system that automates your orders, stock, clients and reports, built around how your team already works.</p>
@@ -3026,7 +2772,6 @@
               </div>
               <div class="svc-col">
                 <div class="svc-visual" data-anim style="--ad:.22s">
-                  <div class="svc-bigicon"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg></div>
                   <p class="svc-detail" data-en="Live dashboards, order and stock tracking and automatic reports, ready in 3 weeks with your real data." data-ar="لوحات تحكّم مباشرة، ومتابعة للطلبات والمخزون، وتقارير تلقائية، جاهزة خلال 3 أسابيع ببياناتك الحقيقية.">Live dashboards, order and stock tracking and automatic reports, ready in 3 weeks with your real data.</p>
                 </div>
                 <div class="svc-chips" data-anim style="--ad:.30s">
@@ -3041,59 +2786,27 @@
 
             <!-- PANEL 02: Websites and landing pages -->
             <article class="svc-panel s2 reveal" id="svc-websites">
-              <span class="svc-figure" aria-hidden="true">02</span>
               <div class="svc-col">
                 <span class="svc-eyebrow" data-anim style="--ad:.05s">
                   <span class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg></span>
-                  <span data-en="02 / 03" data-ar="٠٢ / ٠٣">02 / 03</span>
                 </span>
                 <h3 class="svc-headline" data-anim style="--ad:.14s" data-en="Websites &amp; landing pages" data-ar="مواقع وصفحات هبوط">Websites &amp; landing pages</h3>
                 <p class="svc-statement" data-anim style="--ad:.20s" data-en="Websites and landing pages that turn visits into enquiries, sent straight to your WhatsApp." data-ar="مواقع وصفحات هبوط تحوّل الزيارات إلى طلبات، تصلك مباشرة على واتساب.">Websites and landing pages that turn visits into enquiries, sent straight to your WhatsApp.</p>
-                <a href="#review" class="svc-cta" data-anim style="--ad:.26s">
-                  <span data-en="Free 20-minute review" data-ar="مراجعة مجانية في 20 دقيقة">Free 20-minute review</span>
+                <a href="#landing-standards" class="svc-cta" data-anim style="--ad:.26s">
+                  <span data-en="What every page includes" data-ar="ما تتضمنه كل صفحة">What every page includes</span>
                   <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
                 </a>
               </div>
               <div class="svc-col">
                 <div class="svc-visual" data-anim style="--ad:.22s">
-                  <div class="svc-bigicon"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg></div>
-                  <p class="svc-detail" data-en="Bilingual, fast on weak connections, with every enquiry sent to your WhatsApp or your system." data-ar="بالعربية والإنجليزية، سريعة على الاتصال الضعيف، وكل طلب يصلك على واتساب أو إلى نظامك.">Bilingual, fast on weak connections, with every enquiry sent to your WhatsApp or your system.</p>
+                  <p class="svc-detail" data-en="Bilingual, fast on weak connections and built to be found on Google, with every enquiry sent to your WhatsApp or your system." data-ar="بالعربية والإنجليزية، سريعة على الاتصال الضعيف وسهلة الظهور على Google، وكل طلب يصلك على واتساب أو إلى نظامك.">Bilingual, fast on weak connections and built to be found on Google, with every enquiry sent to your WhatsApp or your system.</p>
                 </div>
                 <div class="svc-chips" data-anim style="--ad:.30s">
                   <span data-en="Arabic &amp; English" data-ar="عربي وإنجليزي">Arabic &amp; English</span>
-                  <span data-en="Landing pages" data-ar="صفحات هبوط">Landing pages</span>
+                  <span data-en="SEO included" data-ar="تحسين محركات البحث ضمنًا">SEO included</span>
                   <span data-en="Lead forms" data-ar="نماذج طلب">Lead forms</span>
                   <span data-en="Fast on any connection" data-ar="سريعة على أي اتصال">Fast on any connection</span>
                   <span data-en="Online stores (Shopify)" data-ar="متاجر إلكترونية (Shopify)">Online stores (Shopify)</span>
-                </div>
-              </div>
-            </article>
-
-            <!-- PANEL 03: SEO -->
-            <article class="svc-panel s3 reveal" id="svc-seo">
-              <span class="svc-figure" aria-hidden="true">03</span>
-              <div class="svc-col">
-                <span class="svc-eyebrow" data-anim style="--ad:.05s">
-                  <span class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><path d="M8 11h6M11 8v6"/></svg></span>
-                  <span data-en="03 / 03" data-ar="٠٣ / ٠٣">03 / 03</span>
-                </span>
-                <h3 class="svc-headline" data-anim style="--ad:.14s" data-en="SEO" data-ar="تحسين محركات البحث">SEO</h3>
-                <p class="svc-statement" data-anim style="--ad:.20s" data-en="Get found when customers search for what you sell, from technical fixes to pages built around real searches." data-ar="أن يجدك العملاء حين يبحثون عمّا تبيعه، من الإصلاحات التقنية إلى صفحات مبنية على عمليات بحث حقيقية.">Get found when customers search for what you sell, from technical fixes to pages built around real searches.</p>
-                <a href="#review" class="svc-cta" data-anim style="--ad:.26s">
-                  <span data-en="Free 20-minute review" data-ar="مراجعة مجانية في 20 دقيقة">Free 20-minute review</span>
-                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
-                </a>
-              </div>
-              <div class="svc-col">
-                <div class="svc-visual" data-anim style="--ad:.22s">
-                  <div class="svc-bigicon"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><path d="M8 11h6M11 8v6"/></svg></div>
-                  <p class="svc-detail" data-en="Technical fixes and content for real searches, with results in months, not weeks." data-ar="إصلاحات تقنية ومحتوى لما يبحث عنه عملاؤك، والنتائج خلال أشهر لا أسابيع.">Technical fixes and content for real searches, with results in months, not weeks.</p>
-                </div>
-                <div class="svc-chips" data-anim style="--ad:.30s">
-                  <span data-en="Keyword strategy" data-ar="استراتيجية الكلمات">Keyword strategy</span>
-                  <span data-en="Technical SEO" data-ar="سيو تقني">Technical SEO</span>
-                  <span data-en="Structured data" data-ar="بيانات منظّمة">Structured data</span>
-                  <span data-en="Content" data-ar="المحتوى">Content</span>
                 </div>
               </div>
             </article>
@@ -3105,7 +2818,7 @@
       <!-- ── landing-page standards ── -->
       <div class="lp-std reveal" id="landing-standards">
         <div class="lp-std-head">
-          <h3 data-en="Every landing page comes with" data-ar="كل صفحة هبوط تأتي مع">Every landing page comes with</h3>
+          <h3><span data-en="Every landing page" data-ar="كل صفحة هبوط">Every landing page</span> <em data-en="comes with" data-ar="تأتي مع">comes with</em></h3>
           <p data-en="Fast on any phone, easy to find on Google, and secure. We check every page with Google’s own tools before launch." data-ar="سريعة على أي هاتف، سهلة الظهور على Google، وآمنة. نفحص كل صفحة بأدوات Google نفسها قبل الإطلاق.">Fast on any phone, easy to find on Google, and secure. We check every page with Google’s own tools before launch.</p>
         </div>
         <details class="lp-more">
@@ -3131,9 +2844,21 @@
             </ul>
           </div>
           <div class="lp-card">
-            <div class="lp-gh"><span class="n">03</span><h4 data-en="Built in" data-ar="مدمج في كل صفحة">Built in</h4><p data-en="Found by Google, tracked from day one, light and secure." data-ar="يجدها Google، ومُتابَعة من اليوم الأول، خفيفة وآمنة.">Found by Google, tracked from day one, light and secure.</p></div>
+            <div class="lp-gh"><span class="n">03</span><h4 data-en="SEO" data-ar="تحسين محركات البحث">SEO</h4><p data-en="Included in the price, done before launch. Rankings build over months, not weeks." data-ar="ضمن السعر وننجزه قبل الإطلاق. الترتيب يتحسّن خلال أشهر لا أسابيع.">Included in the price, done before launch. Rankings build over months, not weeks.</p></div>
             <ul class="lp-body lp-checks">
-              <li class="lp-check"><svg class="lp-ok" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11"/><polyline points="7 12.5 10.5 16 17 9"/></svg><span class="lp-n"><span data-en="On Google Maps" data-ar="على خرائط Google">On Google Maps</span><small data-en="Google Business Profile" data-ar="Google Business Profile">Google Business Profile</small></span></li>
+              <li class="lp-check"><svg class="lp-ok" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11"/><polyline points="7 12.5 10.5 16 17 9"/></svg><span class="lp-n"><span data-en="Built around real searches" data-ar="مبنية على عمليات بحث حقيقية">Built around real searches</span><small data-en="The words your customers type into Google" data-ar="الكلمات التي يكتبها عملاؤك على Google">The words your customers type into Google</small></span></li>
+              <li class="lp-check"><svg class="lp-ok" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11"/><polyline points="7 12.5 10.5 16 17 9"/></svg><span class="lp-n"><span data-en="A clear result on Google" data-ar="نتيجة واضحة على Google">A clear result on Google</span><small data-en="Page title and description written for you" data-ar="عنوان الصفحة ووصفها نكتبهما لك">Page title and description written for you</small></span></li>
+              <li class="lp-check"><svg class="lp-ok" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11"/><polyline points="7 12.5 10.5 16 17 9"/></svg><span class="lp-n"><span data-en="Google understands your business" data-ar="Google يفهم نشاطك">Google understands your business</span><small data-en="Structured data: services, location, contacts" data-ar="بيانات منظّمة: الخدمات والموقع وبيانات التواصل">Structured data: services, location, contacts</small></span></li>
+              <li class="lp-check"><svg class="lp-ok" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11"/><polyline points="7 12.5 10.5 16 17 9"/></svg><span class="lp-n"><span data-en="On Google Maps" data-ar="على خرائط Google">On Google Maps</span><small data-en="Google Business Profile, for businesses with a location" data-ar="Google Business Profile للشركات التي لها مقرّ">Google Business Profile, for businesses with a location</small></span></li>
+              <li class="lp-check"><svg class="lp-ok" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11"/><polyline points="7 12.5 10.5 16 17 9"/></svg><span class="lp-n"><span data-en="Google can reach every page" data-ar="يصل Google إلى كل صفحة">Google can reach every page</span><small data-en="Sitemap and internal links" data-ar="خريطة الموقع وروابط داخلية">Sitemap and internal links</small></span></li>
+              <li class="lp-check"><svg class="lp-ok" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11"/><polyline points="7 12.5 10.5 16 17 9"/></svg><span class="lp-n"><span data-en="Connected to Google" data-ar="مرتبطة بـ Google">Connected to Google</span><small data-en="Search Console set up and verified" data-ar="إعداد Search Console والتحقق منه">Search Console set up and verified</small></span></li>
+              <li class="lp-check"><svg class="lp-ok" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11"/><polyline points="7 12.5 10.5 16 17 9"/></svg><span class="lp-n"><span data-en="Listed from launch" data-ar="مُدرجة منذ الإطلاق">Listed from launch</span><small data-en="The directories a new site should be in" data-ar="الأدلة التي يجب أن يظهر فيها موقع جديد">The directories a new site should be in</small></span></li>
+              <li class="lp-check"><svg class="lp-ok" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11"/><polyline points="7 12.5 10.5 16 17 9"/></svg><span class="lp-n"><span data-en="Checked before launch" data-ar="مفحوصة قبل الإطلاق">Checked before launch</span><small data-en="Lighthouse SEO score" data-ar="تقييم SEO في Lighthouse">Lighthouse SEO score</small></span><b class="lp-v">100</b></li>
+            </ul>
+          </div>
+          <div class="lp-card">
+            <div class="lp-gh"><span class="n">04</span><h4 data-en="Built in" data-ar="مدمج في كل صفحة">Built in</h4><p data-en="Tracked from day one, light and secure." data-ar="مُتابَعة من اليوم الأول، خفيفة وآمنة.">Tracked from day one, light and secure.</p></div>
+            <ul class="lp-body lp-checks">
               <li class="lp-check"><svg class="lp-ok" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11"/><polyline points="7 12.5 10.5 16 17 9"/></svg><span class="lp-n"><span data-en="See where enquiries come from" data-ar="اعرف من أين تأتي الطلبات">See where enquiries come from</span><small data-en="Google Analytics" data-ar="Google Analytics">Google Analytics</small></span><b class="lp-v">GA4</b></li>
               <li class="lp-check"><svg class="lp-ok" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11"/><polyline points="7 12.5 10.5 16 17 9"/></svg><span class="lp-n"><span data-en="Light on mobile data" data-ar="خفيفة على بيانات الهاتف">Light on mobile data</span><small data-en="Compressed files" data-ar="ملفات مضغوطة">Compressed files</small></span><b class="lp-v">GZIP / BR</b></li>
               <li class="lp-check"><svg class="lp-ok" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11"/><polyline points="7 12.5 10.5 16 17 9"/></svg><span class="lp-n"><span data-en="Text shows instantly" data-ar="يظهر النص فورًا">Text shows instantly</span><small data-en="Fonts load first" data-ar="تحميل الخطوط مسبقًا">Fonts load first</small></span></li>
@@ -3153,8 +2878,8 @@
   <!-- ───────────── PROCESS ───────────── -->
   <section class="section" id="process">
     <div class="wrap">
-      <span class="label reveal"><span data-en="/ How we work" data-ar="/ كيف نعمل">/ How we work</span></span>
-      <h2 class="title" data-m="mask" data-en="From spreadsheets to one system in 3 weeks." data-ar="من الجداول إلى نظام واحد خلال 3 أسابيع.">From spreadsheets to one system in 3 weeks.</h2>
+      <span class="label reveal"><span data-en="How we work" data-ar="كيف نعمل">How we work</span></span>
+      <h2 class="title" data-m="mask"><span data-en="From spreadsheets to one system" data-ar="من الجداول إلى نظام واحد">From spreadsheets to one system</span> <em data-en="in 3 weeks" data-ar="خلال 3 أسابيع">in 3 weeks</em></h2>
       <p class="lede reveal" data-en="Four steps. At each one you know what we are building and what comes next." data-ar="أربع خطوات، وفي كل منها تعرف ما نبنيه وما الذي يليه.">Four steps. At each one you know what we are building and what comes next.</p>
 
       <div class="proc-grid">
@@ -3199,8 +2924,8 @@
   <!-- ───────────── TESTIMONIALS ───────────── -->
   <section class="section" id="testimonials">
     <div class="wrap">
-      <span class="label reveal"><span data-en="/ What clients say" data-ar="/ ماذا يقول عملاؤنا">/ What clients say</span></span>
-      <h2 class="title" data-m="mask" data-en="Trusted by teams across Lebanon." data-ar="موثوق به من فرق في جميع أنحاء لبنان.">Trusted by teams across Lebanon.</h2>
+      <span class="label reveal"><span data-en="What clients say" data-ar="ماذا يقول عملاؤنا">What clients say</span></span>
+      <h2 class="title" data-m="mask"><span data-en="Trusted by teams" data-ar="موثوق به من فرق">Trusted by teams</span> <em data-en="across Lebanon" data-ar="في جميع أنحاء لبنان">across Lebanon</em></h2>
 
       <div class="industries" data-m-stagger="fade">
         <span class="lbl" data-en="Industries we serve" data-ar="القطاعات التي نخدمها">Industries we serve</span>
@@ -3311,9 +3036,9 @@
   <!-- ───────────── CTA BAND ───────────── -->
   <section class="cta-band" aria-labelledby="bandH">
     <div class="wrap">
-      <h2 id="bandH"><span data-en="Still running on spreadsheets?" data-ar="ما زلت تعمل على الجداول؟">Still running on spreadsheets?</span> <span class="hl" data-en="Replace them in 3 weeks." data-ar="استبدلها خلال 3 أسابيع.">Replace them in 3 weeks.</span></h2>
+      <h2 id="bandH"><span data-en="Still running on spreadsheets?" data-ar="ما زلت تعمل على الجداول؟">Still running on spreadsheets?</span> <em data-en="Replace them in 3 weeks" data-ar="استبدلها خلال 3 أسابيع">Replace them in 3 weeks</em></h2>
       <div class="band-ctas">
-        <a href="#review" class="btn btn-white btn-shine"><span data-en="Free 20-minute review" data-ar="مراجعة مجانية في 20 دقيقة">Free 20-minute review</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a>
+        <a href="#review" class="btn btn-white"><span data-en="Free 20-minute review" data-ar="مراجعة مجانية في 20 دقيقة">Free 20-minute review</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a>
         <a href="https://wa.me/9613816405" target="_blank" rel="noopener" class="btn btn-line"><svg class="wa-ic" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22h.01c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2Zm0 1.67c2.2 0 4.27.86 5.83 2.41a8.18 8.18 0 0 1 2.42 5.83c0 4.54-3.7 8.24-8.25 8.24a8.24 8.24 0 0 1-4.2-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.2 8.2 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.25-8.24Zm-4.5 4.43c-.16 0-.42.06-.64.3-.22.24-.85.83-.85 2.02s.87 2.34 1 2.5c.12.16 1.7 2.6 4.13 3.64.58.25 1.03.4 1.38.51.58.19 1.11.16 1.53.1.47-.07 1.44-.59 1.64-1.16.2-.57.2-1.05.14-1.16-.06-.1-.22-.16-.46-.28-.24-.12-1.44-.71-1.66-.79-.22-.08-.38-.12-.55.12-.16.24-.63.79-.77.95-.14.16-.28.18-.52.06-.24-.12-1.03-.38-1.96-1.21-.72-.65-1.21-1.44-1.35-1.68-.14-.24-.02-.37.1-.49.11-.11.24-.28.37-.42.12-.15.16-.25.24-.41.08-.16.04-.31-.02-.43-.06-.12-.54-1.33-.76-1.81-.18-.42-.37-.36-.51-.36l-.44-.01Z"/></svg><span data-en="Chat on WhatsApp" data-ar="تحدّث معنا على واتساب">Chat on WhatsApp</span></a>
       </div>
       <ul role="list">
@@ -3328,8 +3053,7 @@
     <section class="section" id="faq">
     <div class="wrap faq-split">
       <div class="faq-head">
-      <span class="label reveal"><span data-en="/ Questions" data-ar="/ الأسئلة">/ Questions</span></span>
-      <h2 class="title" data-m="mask" data-en="Questions, answered." data-ar="أسئلة وأجوبة.">Questions, answered.</h2>
+      <h2 class="title" data-m="mask"><span data-en="Questions," data-ar="أسئلة">Questions,</span> <em data-en="answered" data-ar="وأجوبة">answered</em></h2>
 
       <div class="faq-ask reveal">
         <h3 data-en="Still have a question?" data-ar="ما زال لديك سؤال؟">Still have a question?</h3>
@@ -3367,7 +3091,7 @@
   <!-- ───────────── CONTACT ───────────── -->
   <section class="section" id="contact">
     <div class="wrap">
-      <h2 class="title" data-m="mask" data-en="Tell us about your project." data-ar="أخبرنا عن مشروعك.">Tell us about your project.</h2>
+      <h2 class="title" data-m="mask"><span data-en="Tell us about" data-ar="أخبرنا عن">Tell us about</span> <em data-en="your project" data-ar="مشروعك">your project</em></h2>
       <p class="contact-lede reveal" data-en="Use this form if you already know what you need. Answer five quick questions and we'll reply with next steps. For a first chat, use the free review at the top of the page." data-ar="استخدم هذا النموذج إذا كنت تعرف ما تحتاجه. أجب عن خمسة أسئلة سريعة وسنردّ عليك بالخطوات التالية. ولحديث أول، استخدم المراجعة المجانية في أعلى الصفحة.">Use this form if you already know what you need. Answer five quick questions and we'll reply with next steps. For a first chat, use the free review at the top of the page.</p>
 
       <div class="contact-grid">
@@ -3384,9 +3108,8 @@
             <legend class="step-q" tabindex="-1" data-en="What do you need?" data-ar="ما الذي تحتاج إليه؟">What do you need?</legend>
             <div class="step-options">
               <label class="step-opt"><input type="radio" name="service" value="custom-system" required /><span data-en="A custom system or web app (replace Excel or WhatsApp)" data-ar="نظام مخصّص أو تطبيق ويب (بديل الإكسل أو واتساب)">A custom system or web app (replace Excel or WhatsApp)</span></label>
-              <label class="step-opt"><input type="radio" name="service" value="website" required /><span data-en="A website" data-ar="موقع إلكتروني">A website</span></label>
+              <label class="step-opt"><input type="radio" name="service" value="website" required /><span data-en="A website or landing page" data-ar="موقع أو صفحة هبوط">A website or landing page</span></label>
               <label class="step-opt"><input type="radio" name="service" value="ecommerce" required /><span data-en="An online store (Shopify)" data-ar="متجر إلكتروني (Shopify)">An online store (Shopify)</span></label>
-              <label class="step-opt"><input type="radio" name="service" value="seo" required /><span data-en="SEO &amp; growth" data-ar="تحسين محركات البحث والنمو">SEO & growth</span></label>
             </div>
           </fieldset>
           <fieldset class="form-step" data-step="2" hidden>
@@ -3532,7 +3255,7 @@
           </fieldset>
           <div class="step-nav">
             <button type="button" class="btn btn-ghost" id="stepBack" hidden><span data-en="Back" data-ar="رجوع">Back</span></button>
-            <button type="submit" class="btn btn-primary btn-shine"><span data-en="Next" data-ar="التالي">Next</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></button>
+            <button type="submit" class="btn btn-primary"><span data-en="Next" data-ar="التالي">Next</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></button>
           </div>
           <!-- submit failed: say so, keep the answers, and offer an explicit way out -->
           <div class="form-error" id="formError" hidden>
@@ -3553,7 +3276,7 @@
           <span class="form-sent-tick" aria-hidden="true">
             <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
           </span>
-          <h3 data-en="Thank you — your enquiry is on its way." data-ar="شكرًا لك — طلبك في طريقه إلينا.">Thank you — your enquiry is on its way.</h3>
+          <h3 data-en="Thank you — your enquiry is on its way" data-ar="شكرًا لك — طلبك في طريقه إلينا">Thank you — your enquiry is on its way</h3>
           <p data-en="We read every message and reply within one business day, Beirut time. If it's urgent, WhatsApp us and we'll pick it up faster." data-ar="نقرأ كل رسالة ونردّ خلال يوم عمل واحد بتوقيت بيروت. وإذا كان الأمر عاجلًا، راسلنا على واتساب وسنتابعه أسرع.">We read every message and reply within one business day, Beirut time. If it's urgent, WhatsApp us and we'll pick it up faster.</p>
           <dl class="form-sent-recap" id="formSentRecap"></dl>
           <button type="button" class="btn btn-ghost" id="formAgain"><span data-en="Send another enquiry" data-ar="إرسال طلب آخر">Send another enquiry</span></button>
@@ -3666,7 +3389,7 @@
           <p data-en="Want results like these? Let's talk about your project." data-ar="تريد نتائج كهذه؟ لنتحدث عن مشروعك.">Want results like these? Let's talk about your project.</p>
           <div class="cs-cta-actions">
             <a id="modalMore" class="btn btn-ghost"><span data-en="Full case study" data-ar="دراسة الحالة كاملة">Full case study</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a>
-            <a href="#review" class="btn btn-primary btn-shine"><span data-en="Free 20-minute review" data-ar="مراجعة مجانية في 20 دقيقة">Free 20-minute review</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a>
+            <a href="#review" class="btn btn-primary"><span data-en="Free 20-minute review" data-ar="مراجعة مجانية في 20 دقيقة">Free 20-minute review</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a>
           </div>
         </div>
       </div>
@@ -4102,36 +3825,18 @@
     syncToggle();
   });
 
-  // ── hero headline entrance: words rise out of line masks, staggered ──
+  // ── hero headline entrance: it rises once, then Excel is struck out ──
   const heroTitle = document.getElementById('heroTitle');
   // the words wait while the preloader still covers them; unlocked on 'kaprera:loaded'
   let heroTypingUnlocked = !document.getElementById('preloader');
-  const typeHeroTitle = (lang) => {
-    const text = heroTitle.getAttribute(lang === 'ar' ? 'data-ar' : 'data-en') || '';
-    heroTitle.classList.remove('is-rising');
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      heroTitle.removeAttribute('aria-label');
-      heroTitle.textContent = text;
-      heroTitle.classList.add('is-rising');   // releases the subline and CTAs
-      return;
-    }
-    // the masks are presentation only: the heading's name is the plain sentence
-    heroTitle.setAttribute('aria-label', text);
-    heroTitle.textContent = '';
-    text.split(/\s+/).filter(Boolean).forEach((w, i) => {
-      if (i) heroTitle.append(' ');
-      const mask = document.createElement('span');
-      mask.className = 'hw';
-      mask.setAttribute('aria-hidden', 'true');
-      const word = document.createElement('span');
-      word.textContent = w;
-      word.style.setProperty('--i', i);
-      mask.append(word);
-      heroTitle.append(mask);
-    });
-    // fresh nodes, so a language switch replays the entrance without a reflow
-    if (heroTypingUnlocked) heroTitle.classList.add('is-rising');
+  const typeHeroTitle = () => {
+    const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (heroTypingUnlocked || still) heroTitle.classList.add('is-rising');
   };
+
+  // links to the landing-page checklist open it on arrival
+  document.querySelectorAll('a[href="#landing-standards"]').forEach((a) =>
+    a.addEventListener('click', () => { document.querySelector('.lp-more').open = true; }));
 
   // ── language toggle (en / ar rtl) ──
   const langToggle = document.getElementById('langToggle');
@@ -4150,11 +3855,10 @@
     root.lang = lang;
     root.dir = ar ? 'rtl' : 'ltr';
     document.querySelectorAll('[data-en]').forEach(el => {
-      if (el === heroTitle) return;
       const t = el.getAttribute(ar ? 'data-ar' : 'data-en');
       if (t != null) el.textContent = t;
     });
-    typeHeroTitle(lang);
+    typeHeroTitle();
     document.querySelectorAll('[data-en-ph]').forEach(el => {
       el.placeholder = el.getAttribute(ar ? 'data-ar-ph' : 'data-en-ph');
     });
@@ -4421,7 +4125,7 @@
 
   // ── nav links: if the target section is already on screen, flash it
   //    briefly so the click still gives feedback ──
-  document.querySelectorAll('.nav-links a[href^="#"]:not([href="#work"])').forEach(a => {
+  document.querySelectorAll('.nav-links a[href^="#"]:not([href="#work"]):not([href="#review"])').forEach(a => {
     a.addEventListener('click', () => {
       const sec = document.getElementById(a.getAttribute('href').slice(1));
       if (!sec) return;
@@ -5015,17 +4719,6 @@
   contactForm.addEventListener('input', saveDraft);
   contactForm.addEventListener('change', saveDraft);
   backBtn.addEventListener('click', () => showStep(stepIndex - 1));
-  // the languages question reads differently when the job is search, not a build
-  const langQ = contactForm.querySelector('[data-step="2"] .step-q');
-  contactForm.addEventListener('change', (e) => {
-    if (e.target.name !== 'service' || !langQ) return;
-    const [en, arText] = e.target.value === 'seo'
-      ? ['Which languages do your customers search in?', 'بأي لغة يبحث عملاؤك؟']
-      : ['Which languages should it speak?', 'بأي لغة يجب أن يتحدث؟'];
-    langQ.setAttribute('data-en', en);
-    langQ.setAttribute('data-ar', arText);
-    langQ.textContent = currentLang === 'ar' ? arText : en;
-  });
   // a pointer click on an answer moves straight on; keyboard users confirm
   // with Enter or the Next button so arrow keys can still move between answers
   contactForm.addEventListener('click', (e) => {
@@ -5037,9 +4730,8 @@
   const emailPhrases = {
     service: {
       'custom-system': 'a custom system to replace our spreadsheets and WhatsApp orders',
-      'website': 'a new website',
-      'ecommerce': 'an online store on Shopify',
-      'seo': 'SEO and growing our traffic'
+      'website': 'a new website or landing page',
+      'ecommerce': 'an online store on Shopify'
     },
     timeline: {
       'asap': "We'd like to launch as soon as possible",
@@ -5315,16 +5007,27 @@
       });
     });
   })();
+  const goReview = () => {
+    const card = document.getElementById('review');
+    // the form is ready to type in, and pointed out, once the page arrives
+    const arrive = () => {
+      document.getElementById('qName').focus({ preventScroll: true });
+      card.classList.remove('is-called');
+      void card.offsetWidth;
+      card.classList.add('is-called');
+    };
+    // motion.js is absent under reduced motion: go straight there
+    if (window.kapreraGlide) window.kapreraGlide(card, true, arrive);
+    else { card.scrollIntoView({ block: 'center', behavior: 'instant' }); arrive(); }
+  };
   document.addEventListener('click', (e) => {
     const a = e.target.closest('a[href="#review"]');
     if (!a) return;
     e.preventDefault();
-    const go = () => {
-      document.getElementById('review').scrollIntoView({ block: 'center' });
-      document.getElementById('qName').focus({ preventScroll: true });
-    };
-    if (a.closest('#modal')) { modalClose.click(); setTimeout(go, 150); } else go();
+    if (a.closest('#modal')) { modalClose.click(); setTimeout(goReview, 150); } else goReview();
   });
+  // the same button on the other pages lands here
+  if (location.hash === '#review') window.addEventListener('load', () => setTimeout(goReview, 300));
 
   // apply saved language (swap text/placeholders) on load
   applyLang(currentLang);
@@ -5333,7 +5036,7 @@
   if (!heroTypingUnlocked) {
     document.addEventListener('kaprera:loaded', () => {
       heroTypingUnlocked = true;
-      typeHeroTitle(currentLang);
+      typeHeroTitle();
     }, { once: true });
   }
 </script>

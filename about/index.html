@@ -46,8 +46,8 @@
 <meta name="twitter:image" content="https://kaprera.com/branding/og-cover.png" />
 
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link rel="stylesheet" href="/cases/case.css?v=11" />
-<link rel="stylesheet" href="/contact.css?v=3" />
+<link rel="stylesheet" href="/cases/case.css?v=12" />
+<link rel="stylesheet" href="/contact.css?v=5" />
 <script src="/cases/case.js?v=4" defer></script>
 
 <script type="application/ld+json">
@@ -88,35 +88,34 @@
      enquiry band. Brand colours from the kaprera guide: Ink #0B1220, Sky #14A6DE,
      Mist #E6F4FA. One visual per section: the before/after in the hero, the
      founder's photo on Mist with the brand dot grid, the facts strip. */
-  .ab{ --k-ink:#0b1220; --k-sky:#14a6de; --k-mist:#e6f4fa; }
-  html[data-theme="dark"] .ab{ --k-mist:var(--panel); }
-  .ab-h{ margin:0 0 12px; font-size:15px; font-weight:600; color:var(--blue-ink); }
-  .ab-big{ margin:0; max-width:30ch; font-size:clamp(24px,3.2vw,36px); line-height:1.2; font-weight:700; letter-spacing:-.02em; }
+  .ab{ --k-ink:#0b1220; --k-sky:#14a6de; --k-mist:var(--mist); }
+  .ab-kick{ display:block; margin-bottom:16px; font-family:var(--sans); font-size:16px; font-weight:600; line-height:1.4; letter-spacing:0; text-transform:none; }
+  html[lang="ar"] .ab-kick{ font-family:inherit; }
+  .ab-h{ margin:0 0 12px; font-size:15px; font-weight:600; color:#006a93; }
+  html[data-theme="dark"] .ab-h{ color:var(--blue-text); }
+  .ab-big{ margin:0; max-width:30ch; font-size:clamp(24px,3.2vw,36px); line-height:1.2; font-weight:600; letter-spacing:-.02em; }
   html[lang="ar"] .ab-big{ letter-spacing:0; line-height:1.5; }
 
   /* hero: the company, with the before/after beside it */
-  .ab-hero{ padding:32px 0 64px; }
   .ab-hero-grid{ display:grid; grid-template-columns:1.1fr .9fr; gap:48px; align-items:center; }
-  .ab-hero h1{ margin:0 0 24px; font-size:clamp(38px,5.4vw,62px); line-height:1.04; letter-spacing:-.03em; font-weight:800; }
-  .ab-hero h1 .soft{ display:block; font-weight:300; letter-spacing:-.02em; color:var(--muted); text-wrap:balance; }
-  .ab-hero .lede{ max-width:48ch; margin:0 0 32px; color:var(--ink); }
-  html[lang="ar"] .ab-hero h1, html[lang="ar"] .ab-hero h1 .soft{ letter-spacing:0; line-height:1.3; }
+  .ab-hero h1{ font-size:clamp(32px,4.2vw,52px); }
+  .ab-hero .lede{ max-width:48ch; margin:0 0 32px; }
   .ab-swap{ display:grid; gap:16px; justify-items:center; }
   .ab-mess{ display:grid; gap:12px; justify-items:start; width:100%; }
-  .ab-bit{ display:inline-flex; align-items:center; gap:10px; padding:12px 16px; border:1px solid var(--hair); border-radius:12px; background:var(--bg); font-size:15px; }
+  .ab-bit{ display:inline-flex; align-items:center; gap:10px; padding:12px 16px; border:1px solid var(--hair); border-radius:12px; background:#fff; color:#0b1220; font-size:15px; }
   .ab-bit:nth-child(1){ rotate:-2deg; }
   .ab-bit:nth-child(2){ rotate:1.5deg; margin-inline-start:48px; }
   .ab-bit:nth-child(3){ rotate:-1deg; margin-inline-start:16px; }
   .ab-bit .ic{ display:grid; place-items:center; width:28px; height:28px; border-radius:8px; font-size:12px; font-weight:700; color:#fff; flex:none; }
   .ab-bit .xl{ background:#1d7a46; } .ab-bit .wa{ background:#1fa855; } .ab-bit .pp{ background:#8a6d3b; }
   .ab-bit code{ font-family:var(--mono); font-size:13px; }
-  .ab-arrow{ width:40px; height:40px; color:var(--blue); }
-  .ab-sys{ width:100%; border-radius:18px; background:var(--k-ink); color:#fff; padding:24px; box-shadow:0 18px 40px -24px rgba(11,18,32,.6); }
-  .ab-sys-h{ display:flex; align-items:center; gap:10px; font-weight:700; margin-bottom:16px; }
+  .ab-arrow{ width:40px; height:40px; color:#fff; }
+  .ab-sys{ width:100%; border-radius:16px; background:var(--k-ink); color:#fff; padding:24px; }
+  .ab-sys-h{ display:flex; align-items:center; gap:12px; font-weight:600; margin-bottom:16px; }
   .ab-sys-h i{ width:10px; height:10px; border-radius:50%; background:var(--k-sky); }
   .ab-eg{ margin-inline-start:auto; padding:2px 10px; border:1px solid rgba(255,255,255,.25); border-radius:999px; font-size:12px; font-weight:500; color:rgba(255,255,255,.75); }
   .ab-sys ul{ list-style:none; margin:0; padding:0; display:grid; gap:8px; }
-  .ab-sys li{ display:flex; justify-content:space-between; gap:16px; padding:10px 12px; border-radius:10px; background:rgba(255,255,255,.07); font-size:14px; }
+  .ab-sys li{ display:flex; justify-content:space-between; gap:16px; padding:12px; border-radius:8px; background:rgba(255,255,255,.07); font-size:14px; }
   .ab-sys li span:last-child{ color:#8fd3f0; }
 
   /* mission and vision */
@@ -129,19 +128,19 @@
   .ab-pillars h2{ margin:0 0 32px; }
   .ab-pl{ list-style:none; padding:0; margin:0; display:grid; grid-template-columns:repeat(3,1fr); gap:32px; }
   .ab-pl li{ border-top:3px solid var(--blue); padding-top:24px; }
-  .ab-pl h3{ margin:0 0 8px; font-size:22px; font-weight:750; letter-spacing:-.015em; }
+  .ab-pl h3{ margin:0 0 8px; font-size:20px; font-weight:600; letter-spacing:-.01em; }
   .ab-pl p{ margin:0; color:var(--muted); line-height:1.6; }
   html[lang="ar"] .ab-pl h3{ letter-spacing:0; }
 
   /* about the founder */
   .ab-founder{ padding:64px 0; border-top:1px solid var(--hair); }
   .ab-founder-grid{ display:grid; grid-template-columns:.85fr 1.15fr; gap:56px; align-items:center; }
-  .ab-photo{ position:relative; margin:0; border-radius:28px; aspect-ratio:4/4.6; overflow:hidden; isolation:isolate;
+  .ab-photo{ position:relative; margin:0; border-radius:16px; aspect-ratio:4/4.6; overflow:hidden; isolation:isolate;
     background-color:var(--k-mist);
     background-image:radial-gradient(color-mix(in srgb, var(--k-sky) 45%, transparent) 1.6px, transparent 1.8px);
     background-size:22px 22px; }
   .ab-photo img{ position:absolute; bottom:0; left:50%; translate:-50% 0; height:94%; width:auto; max-width:none; }
-  .ab-photo figcaption{ position:absolute; inset-inline-start:24px; bottom:24px; padding:12px 16px; border-radius:14px; background:#fff; color:#0b1220; font-family:var(--sans); text-align:start; box-shadow:0 10px 30px -18px rgba(11,18,32,.5); }
+  .ab-photo figcaption{ position:absolute; inset-inline-start:24px; bottom:24px; padding:12px 16px; border-radius:12px; background:#fff; color:#0b1220; font-family:var(--sans); text-align:start; }
   .ab-photo figcaption b{ display:block; font-size:15px; }
   .ab-photo figcaption span{ font-size:13px; color:#475060; }
   .ab-founder h2{ margin:0 0 24px; }
@@ -154,11 +153,11 @@
   .ab-facts{ list-style:none; padding:0; margin:0 0 48px; display:grid; grid-template-columns:repeat(4,1fr); border-block:1px solid var(--hair); }
   .ab-facts li{ padding:24px; border-inline-start:1px solid var(--hair); }
   .ab-facts li:first-child{ border-inline-start:0; padding-inline-start:0; }
-  .ab-facts b{ display:block; font-size:clamp(22px,2.4vw,30px); font-weight:800; letter-spacing:-.02em; line-height:1.15; margin-bottom:8px; }
+  .ab-facts b{ display:block; font-size:clamp(22px,2.4vw,30px); font-weight:600; letter-spacing:-.02em; line-height:1.15; margin-bottom:8px; }
   .ab-facts span{ color:var(--muted); font-size:15px; line-height:1.5; }
   html[lang="ar"] .ab-facts b{ letter-spacing:0; }
   .ab-scope{ display:grid; grid-template-columns:1.4fr 1fr; gap:24px; align-items:start; }
-  .ab-scope > div{ border-radius:20px; padding:32px; }
+  .ab-scope > div{ border-radius:16px; padding:32px; }
   .ab-yes{ background:var(--k-mist); }
   .ab-no{ border:1px solid var(--hair); }
   .ab-scope h3{ margin:0 0 16px; font-size:18px; font-weight:700; }
@@ -181,8 +180,10 @@
   }
 </style>
 
-<link rel="stylesheet" href="/motion.css?v=7" />
-<script src="/motion.js?v=6" defer></script>
+<link rel="stylesheet" href="/motion.css?v=9" />
+<script src="/motion.js?v=9" defer></script>
+<link rel="preload" as="font" type="font/woff2" href="/fonts/montserrat-latin.woff2" crossorigin />
+<link rel="stylesheet" href="/brand.css?v=1" />
 </head>
 <body>
 
@@ -194,6 +195,7 @@
       <div class="nav-panel" role="document">
       <a href="/work/" class="link" data-en="Case Studies" data-ar="دراسات الحالة">Case Studies</a>
       <a href="/#services" class="link" data-en="Services" data-ar="خدماتنا">Services</a>
+      <a href="/#process" class="link link-wide" data-en="How it works" data-ar="كيف نعمل">How it works</a>
       <a href="/about/" class="link" aria-current="page" data-en="About" data-ar="من نحن">About</a>
       <a href="#contact" class="link" data-en="Contact" data-ar="تواصل">Contact</a>
       <div class="nav-utils">
@@ -206,7 +208,8 @@
         <span class="seg moon" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg></span>
       </button>
       </div>
-      <a class="btn btn-shine nav-cta" href="https://calendar.app.google/KAV6SZzvmhtAHHpr7" target="_blank" rel="noopener" aria-label="book a call"><svg class="cta-cal" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg><span class="cta-txt" data-en="Book a call" data-ar="احجز مكالمة">Book a call</span> <svg class="cta-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a>
+      <a href="https://wa.me/9613816405" target="_blank" rel="noopener" class="btn btn-ghost nav-wa" aria-label="WhatsApp" title="Chat on WhatsApp"><svg class="wa-ic" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22h.01c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2Zm0 1.67c2.2 0 4.27.86 5.83 2.41a8.18 8.18 0 0 1 2.42 5.83c0 4.54-3.7 8.24-8.25 8.24a8.24 8.24 0 0 1-4.2-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.2 8.2 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.25-8.24Zm-4.5 4.43c-.16 0-.42.06-.64.3-.22.24-.85.83-.85 2.02s.87 2.34 1 2.5c.12.16 1.7 2.6 4.13 3.64.58.25 1.03.4 1.38.51.58.19 1.11.16 1.53.1.47-.07 1.44-.59 1.64-1.16.2-.57.2-1.05.14-1.16-.06-.1-.22-.16-.46-.28-.24-.12-1.44-.71-1.66-.79-.22-.08-.38-.12-.55.12-.16.24-.63.79-.77.95-.14.16-.28.18-.52.06-.24-.12-1.03-.38-1.96-1.21-.72-.65-1.21-1.44-1.35-1.68-.14-.24-.02-.37.1-.49.11-.11.24-.28.37-.42.12-.15.16-.25.24-.41.08-.16.04-.31-.02-.43-.06-.12-.54-1.33-.76-1.81-.18-.42-.37-.36-.51-.36l-.44-.01Z"/></svg><span class="nav-wa-t" aria-hidden="true">WhatsApp</span></a>
+      <a class="btn btn-primary nav-cta" href="/#review"><span data-en="Free 20-minute review" data-ar="مراجعة مجانية في 20 دقيقة">Free 20-minute review</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a>
       </div>
     </nav>
 
@@ -216,18 +219,18 @@
   </div>
 </header>
 
+
+<main class="ab" data-m-still>
+  <section class="ab-hero band" aria-labelledby="ab-title">
 <nav class="crumb" aria-label="breadcrumb">
   <div class="wrap"><a href="/" data-en="Home" data-ar="الرئيسية">Home</a><span class="sep">/</span><span data-en="About" data-ar="من نحن">About</span></div>
 </nav>
-
-<main class="ab">
-  <section class="ab-hero" aria-labelledby="ab-title">
     <div class="wrap ab-hero-grid">
       <div>
-        <h1 id="ab-title"><span data-en="About kaprera." data-ar="عن kaprera.">About kaprera.</span> <span class="soft" data-en="We build the systems growing businesses run on." data-ar="نبني الأنظمة التي تُدار بها الشركات النامية.">We build the systems growing businesses run on.</span></h1>
+        <h1 id="ab-title"><span class="ab-kick" data-en="About kaprera" data-ar="عن kaprera">About kaprera</span> <span data-en="We build the systems" data-ar="نبني الأنظمة">We build the systems</span> <em data-en="growing businesses run on" data-ar="التي تُدار بها الشركات النامية">growing businesses run on</em></h1>
         <p class="lede" data-en="kaprera is a custom software company in Beirut, Lebanon, building business systems for growing businesses across the Middle East." data-ar="kaprera شركة برمجيات مخصّصة في بيروت، لبنان، تبني أنظمة أعمال للشركات النامية في أنحاء الشرق الأوسط.">kaprera is a custom software company in Beirut, Lebanon, building business systems for growing businesses across the Middle East.</p>
         <div class="actions">
-          <a href="https://calendar.app.google/KAV6SZzvmhtAHHpr7" target="_blank" rel="noopener" class="btn btn-primary btn-shine"><span data-en="Book a call" data-ar="احجز مكالمة">Book a call</span></a>
+          <a href="/#review" class="btn btn-primary"><span data-en="Free 20-minute review" data-ar="مراجعة مجانية في 20 دقيقة">Free 20-minute review</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a>
           <a href="/work/" class="btn btn-ghost"><span data-en="See our work" data-ar="شاهد أعمالنا">See our work</span></a>
         </div>
       </div>
@@ -266,7 +269,7 @@
 
   <section class="ab-pillars" aria-labelledby="ab-pillars">
     <div class="wrap">
-      <h2 id="ab-pillars" data-en="What you can count on" data-ar="ما يمكنك الاعتماد عليه">What you can count on</h2>
+      <h2 class="t" id="ab-pillars"><span data-en="What you can" data-ar="ما يمكنك">What you can</span> <em data-en="count on" data-ar="الاعتماد عليه">count on</em></h2>
       <ul class="ab-pl" role="list">
         <li>
           <h3 data-en="Built around you" data-ar="مبني حولك">Built around you</h3>
@@ -294,11 +297,11 @@
         <figcaption><b data-en="Ibrahim Hussein" data-ar="إبراهيم حسين">Ibrahim Hussein</b><span data-en="Founder, kaprera" data-ar="مؤسس kaprera">Founder, kaprera</span></figcaption>
       </figure>
       <div>
-        <h2 id="ab-founder" data-en="About the founder" data-ar="عن المؤسس">About the founder</h2>
+        <h2 class="t" id="ab-founder"><span data-en="About" data-ar="عن">About</span> <em data-en="the founder" data-ar="المؤسس">the founder</em></h2>
         <p data-en="Ibrahim Hussein founded kaprera in Beirut to give growing businesses software that fits the way they already work. He leads every project himself, from the first discovery call to launch, so clients explain their business once, to the person who designs and builds their system." data-ar="أسّس إبراهيم حسين kaprera في بيروت ليمنح الشركات النامية برمجيات تناسب طريقة عملها الحالية. يقود بنفسه كل مشروع، من مكالمة التعارف الأولى حتى الإطلاق، فيشرح العميل عمله مرة واحدة، للشخص الذي يصمّم نظامه ويبنيه.">Ibrahim Hussein founded kaprera in Beirut to give growing businesses software that fits the way they already work. He leads every project himself, from the first discovery call to launch, so clients explain their business once, to the person who designs and builds their system.</p>
         <p data-en="He works in Arabic and English, and has delivered systems and websites for clients in Lebanon and Saudi Arabia: a pest control company, a flower shop, a youth-led NGO and an investment firm among them." data-ar="يعمل بالعربية والإنجليزية، وقد سلّم أنظمة ومواقع لعملاء في لبنان والسعودية، من بينهم شركة لمكافحة الآفات، ومحل ورود، وجمعية شبابية، وشركة استثمار.">He works in Arabic and English, and has delivered systems and websites for clients in Lebanon and Saudi Arabia: a pest control company, a flower shop, a youth-led NGO and an investment firm among them.</p>
         <div class="actions">
-          <a href="https://calendar.app.google/KAV6SZzvmhtAHHpr7" target="_blank" rel="noopener" class="btn btn-primary btn-shine"><span data-en="Book a call with Ibrahim" data-ar="احجز مكالمة مع إبراهيم">Book a call with Ibrahim</span></a>
+          <a href="https://calendar.app.google/KAV6SZzvmhtAHHpr7" target="_blank" rel="noopener" class="btn btn-primary"><span data-en="Book a call with Ibrahim" data-ar="احجز مكالمة مع إبراهيم">Book a call with Ibrahim</span></a>
         </div>
       </div>
     </div>
@@ -306,7 +309,7 @@
 
   <section class="ab-glance" aria-labelledby="ab-glance">
     <div class="wrap">
-      <h2 id="ab-glance" data-en="kaprera at a glance" data-ar="kaprera في لمحة">kaprera at a glance</h2>
+      <h2 class="t" id="ab-glance"><span class="lc">kaprera</span> <em data-en="at a glance" data-ar="في لمحة">at a glance</em></h2>
       <ul class="ab-facts" role="list">
         <li><b data-en="Beirut" data-ar="بيروت">Beirut</b><span data-en="Our headquarters, in Lebanon" data-ar="مقرّنا، في لبنان">Our headquarters, in Lebanon</span></li>
         <li><b data-en="Middle East" data-ar="الشرق الأوسط">Middle East</b><span data-en="Where our clients are, on site or remote" data-ar="حيث عملاؤنا، حضوريًا أو عن بُعد">Where our clients are, on site or remote</span></li>
@@ -341,7 +344,7 @@
 <!-- ───────────── CONTACT ───────────── -->
       <section id="contact" aria-label="contact">
     <div class="wrap">
-      <h2 class="title" data-en="Tell us about your project." data-ar="أخبرنا عن مشروعك.">Tell us about your project.</h2>
+      <h2 class="title"><span data-en="Tell us about" data-ar="أخبرنا عن">Tell us about</span> <em data-en="your project" data-ar="مشروعك">your project</em></h2>
 
       <div class="contact-grid">
         <form id="contactForm" name="contact" method="POST" data-netlify="true" data-netlify-honeypot="bot-field" class="contact-card step-form" novalidate>
@@ -357,9 +360,8 @@
             <legend class="step-q" tabindex="-1" data-en="What do you need?" data-ar="ما الذي تحتاج إليه؟">What do you need?</legend>
             <div class="step-options">
               <label class="step-opt"><input type="radio" name="service" value="custom-system" required /><span data-en="A custom system or web app (replace Excel or WhatsApp)" data-ar="نظام مخصّص أو تطبيق ويب (بديل الإكسل أو واتساب)">A custom system or web app (replace Excel or WhatsApp)</span></label>
-              <label class="step-opt"><input type="radio" name="service" value="website" required /><span data-en="A website" data-ar="موقع إلكتروني">A website</span></label>
+              <label class="step-opt"><input type="radio" name="service" value="website" required /><span data-en="A website or landing page" data-ar="موقع أو صفحة هبوط">A website or landing page</span></label>
               <label class="step-opt"><input type="radio" name="service" value="ecommerce" required /><span data-en="An online store (Shopify)" data-ar="متجر إلكتروني (Shopify)">An online store (Shopify)</span></label>
-              <label class="step-opt"><input type="radio" name="service" value="seo" required /><span data-en="SEO &amp; growth" data-ar="تحسين محركات البحث والنمو">SEO & growth</span></label>
             </div>
           </fieldset>
           <fieldset class="form-step" data-step="2" hidden>
@@ -505,7 +507,7 @@
           </fieldset>
           <div class="step-nav">
             <button type="button" class="btn btn-ghost" id="stepBack" hidden><span data-en="Back" data-ar="رجوع">Back</span></button>
-            <button type="submit" class="btn btn-primary btn-shine"><span data-en="Next" data-ar="التالي">Next</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></button>
+            <button type="submit" class="btn btn-primary"><span data-en="Next" data-ar="التالي">Next</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></button>
           </div>
           <!-- submit failed: say so, keep the answers, and offer an explicit way out -->
           <div class="form-error" id="formError" hidden>
@@ -673,6 +675,6 @@
 })();
 </script>
 
-<script src="/contact.js?v=3" defer></script>
+<script src="/contact.js?v=4" defer></script>
 </body>
 </html>
