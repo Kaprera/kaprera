@@ -111,8 +111,9 @@
     });
   });
 
-  /* case-study hero shot drifts inside its frame; motion.css oversizes it */
-  $$('main .shot img').forEach(function (img) { img.setAttribute('data-m-parallax', '-0.06'); });
+  /* case-study hero shot drifts inside its frame; motion.css oversizes it.
+     The .shots grid stays still: oversizing would trim a screenshot's edges */
+  $$('main .shot img').forEach(function (img) { if (!img.closest('.shots')) img.setAttribute('data-m-parallax', '-0.06'); });
 
   /* links inside running copy get a drawn underline */
   $$('.legal .inner p a, .blk p a, .faq-a a').forEach(function (a) { a.classList.add('m-link'); });
