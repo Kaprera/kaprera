@@ -36,14 +36,14 @@
 <meta property="og:title" content="Wafica Design — events and payroll system case study | kaprera" />
 <meta property="og:description" content="Custom software case study: kaprera built a management system for an events decoration company in Lebanon, replacing an Excel file with events, expenses, customers, team attendance and payroll." />
 <meta property="og:url" content="https://kaprera.com/cases/wafica/" />
-<meta property="og:image" content="https://kaprera.com/cases/wafica/image.jpg" />
+<meta property="og:image" content="https://kaprera.com/cases/wafica/real-dashboard.jpg" />
 <meta property="og:image:width" content="1600" />
 <meta property="og:image:height" content="900" />
 <meta property="og:image:alt" content="Wafica Design events management system built by kaprera" />
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:title" content="Wafica Design — events and payroll system case study | kaprera" />
 <meta name="twitter:description" content="Custom software case study: kaprera built a management system for an events decoration company in Lebanon, replacing an Excel file with events, expenses, customers, team attendance and payroll." />
-<meta name="twitter:image" content="https://kaprera.com/cases/wafica/image.jpg" />
+<meta name="twitter:image" content="https://kaprera.com/cases/wafica/real-dashboard.jpg" />
 
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link rel="stylesheet" href="/cases/case.css?v=12" />
@@ -81,7 +81,7 @@
   "@type": "CreativeWork",
   "name": "Wafica Design",
   "url": "https://kaprera.com/cases/wafica/",
-  "image": "https://kaprera.com/cases/wafica/image.jpg",
+  "image": "https://kaprera.com/cases/wafica/real-dashboard.jpg",
   "about": "A back-office system that replaces the Excel file: every event with its own expenses and profit, customers, employees with attendance and payroll, and reports on income against expenses.",
   "keywords": "custom system, events management, payroll, replace Excel",
   "inLanguage": "en",
@@ -94,7 +94,7 @@
 }
 </script>
 <link rel="stylesheet" href="/motion.css?v=10" />
-<script src="/motion.js?v=10" defer></script>
+<script src="/motion.js?v=11" defer></script>
 <link rel="preload" as="font" type="font/woff2" href="/fonts/montserrat-latin.woff2" crossorigin />
 <link rel="stylesheet" href="/brand.css?v=3" />
 </head>
@@ -150,12 +150,17 @@
   </div>
 
   <div class="wrap">
-    <figure class="shot">
-      <picture>
-        <source srcset="/cases/wafica/image-480.webp 480w, /cases/wafica/image-800.webp 800w, /cases/wafica/image.webp 1600w" sizes="(max-width: 1060px) 92vw, 1012px" type="image/webp" />
-        <img src="/cases/wafica/image.jpg" width="1600" height="900" alt="Wafica Design events management system built by kaprera" decoding="async" fetchpriority="high" />
-      </picture>
-      <figcaption data-en="Wafica Design events dashboard, built by kaprera" data-ar="لوحة مناسبات وفيقة ديزاين، من تنفيذ kaprera">Wafica Design events dashboard, built by kaprera</figcaption>
+    <figure class="shot shot-video">
+      <video width="1920" height="1080" poster="/cases/wafica/real-dashboard.webp" muted loop playsinline controls preload="metadata" aria-label="Demo of the Wafica Design system: the month on the dashboard, one wedding with its profit and expenses, the team's payroll, then the yearly report">
+        <source src="/cases/wafica/demo.webm" type="video/webm" />
+        <source src="/cases/wafica/demo.mp4" type="video/mp4" />
+      </video>
+      <button type="button" class="demo-toggle" aria-pressed="false" hidden>
+        <svg class="ic-pause" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>
+        <svg class="ic-play" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l11-6.5a1 1 0 0 0 0-1.72l-11-6.5A1 1 0 0 0 8 5.5z"/></svg>
+        <span data-en="Pause demo" data-ar="إيقاف العرض">Pause demo</span>
+      </button>
+      <figcaption data-en="The Wafica Design system, filled with sample data" data-ar="نظام وفيقة ديزاين، ببيانات تجريبية">The Wafica Design system, filled with sample data</figcaption>
     </figure>
   </div>
 
@@ -181,12 +186,12 @@
       </ul>
       <div class="shots">
     <figure class="shot">
-      <img src="/cases/wafica/image-expenses.webp" width="1600" height="900" alt="Wafica Design expenses by type" loading="lazy" decoding="async" />
-      <figcaption data-en="Wafica Design expenses by type" data-ar="المصاريف حسب النوع">Wafica Design expenses by type</figcaption>
+      <img src="/cases/wafica/real-event.webp" width="1600" height="900" alt="Wafica Design event page: total price, paid, expenses and profit for one wedding" loading="lazy" decoding="async" />
+      <figcaption data-en="One event, with its own expenses and profit" data-ar="مناسبة واحدة بمصاريفها وربحها">One event, with its own expenses and profit</figcaption>
     </figure>
     <figure class="shot">
-      <img src="/cases/wafica/image-team.webp" width="1600" height="900" alt="Wafica Design team attendance and payroll" loading="lazy" decoding="async" />
-      <figcaption data-en="Wafica Design team attendance and payroll" data-ar="حضور الفريق والرواتب">Wafica Design team attendance and payroll</figcaption>
+      <img src="/cases/wafica/real-payroll.webp" width="1600" height="900" alt="Wafica Design payroll: base salary, deductions, bonuses, advances and net pay for each person" loading="lazy" decoding="async" />
+      <figcaption data-en="Payroll for the month, worked out from attendance" data-ar="رواتب الشهر، محسوبة من الحضور">Payroll for the month, worked out from attendance</figcaption>
     </figure>
       </div>
     </section>
