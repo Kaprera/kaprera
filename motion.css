@@ -77,16 +77,7 @@ html.motion [data-m-parallax] { will-change: translate; }
 
 /* ── process rail (home): fills in as the steps scroll past ── */
 html.motion .steps .step::before {
-  background: linear-gradient(to right, var(--blue) calc(var(--m-rail, 0) * 100%), var(--hair) 0);
-}
-html.motion[dir="rtl"] .steps .step::before {
-  background: linear-gradient(to left, var(--blue) calc(var(--m-rail, 0) * 100%), var(--hair) 0);
-}
-@media (max-width: 960px) {
-  html.motion .steps .step::before,
-  html.motion[dir="rtl"] .steps .step::before {
-    background: linear-gradient(to bottom, var(--blue) calc(var(--m-rail, 0) * 100%), var(--hair) 0);
-  }
+  background: linear-gradient(to bottom, var(--blue) calc(var(--m-rail, 0) * 100%), var(--hair) 0);
 }
 
 /* ── FAQ: open/close eases its height where the browser can animate it
