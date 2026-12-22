@@ -2480,7 +2480,7 @@
         <div class="hero-side reveal">
 
           <div class="quick-card" id="review">
-            <form id="quickForm" name="operations-review" method="POST" data-netlify="true" data-netlify-honeypot="bot-field" novalidate>
+            <form id="quickForm" name="operations-review" method="POST" novalidate>
               <input type="hidden" name="form-name" value="operations-review" />
               <p hidden><label>don't fill this out: <input name="bot-field" tabindex="-1" autocomplete="off" /></label></p>
               <h2 class="quick-h" data-en="Free 20-minute operations review" data-ar="مراجعة مجانية لعملياتك في 20 دقيقة">مراجعة مجانية لعملياتك في 20 دقيقة</h2>
@@ -3112,7 +3112,7 @@
       <p class="contact-lede reveal" data-en="Use this form if you already know what you need. Answer five quick questions and we'll reply with next steps. For a first chat, use the free review at the top of the page." data-ar="استخدم هذا النموذج إذا كنت تعرف ما تحتاجه. أجب عن خمسة أسئلة سريعة وسنردّ عليك بالخطوات التالية. ولحديث أول، استخدم المراجعة المجانية في أعلى الصفحة.">استخدم هذا النموذج إذا كنت تعرف ما تحتاجه. أجب عن خمسة أسئلة سريعة وسنردّ عليك بالخطوات التالية. ولحديث أول، استخدم المراجعة المجانية في أعلى الصفحة.</p>
 
       <div class="contact-grid">
-        <form id="contactForm" name="contact" method="POST" data-netlify="true" data-netlify-honeypot="bot-field" class="contact-card step-form reveal" novalidate>
+        <form id="contactForm" name="contact" method="POST" class="contact-card step-form reveal" novalidate>
           <input type="hidden" name="form-name" value="contact" />
           <p hidden><label>don't fill this out: <input name="bot-field" tabindex="-1" autocomplete="off" /></label></p>
           <div class="step-progress">
@@ -4882,6 +4882,38 @@
         'تعذّر الإرسال — لم يُرسل شيء بعد.');
   };
 
+  // what the enquiry email says: plain English in a fixed order, whatever language
+  // the visitor used, with unanswered questions left out. Names match /forms.html
+  // "03 123 456" is dialled +961 3 123 456 from abroad; Italy (+39) keeps its 0
+  const fullPhone = (code, n) => code + ' ' + (code === '+39' ? n : n.replace(/^0+[\s-]*/, ''));
+  const emailFields = (f) => {
+    const val = (n) => f.elements[n].value.trim();
+    const pick = (n) => {
+      const r = f.querySelector('input[name="' + n + '"]:checked');
+      const t = r ? r.parentElement.querySelector('span').getAttribute('data-en') : '';
+      return t.replace(/ \(replace.*\)$/, '').replace(/^An? (.)/, (m, c) => c.toUpperCase());
+    };
+    const project = pick('service'), budget = pick('budget');
+    const out = {
+      'form-name': 'contact',
+      'bot-field': f.elements['bot-field'].value,
+      subject: ['New project: ' + (val('business') || val('name')), project, budget].filter(Boolean).join(' | '),
+      name: val('name'),
+      email: val('email'),
+      phone: val('phone') && fullPhone(val('phone-code'), val('phone')),
+      project: project,
+      budget: budget,
+      launch: pick('timeline'),
+      languages: pick('language'),
+      business: val('business'),
+      city: val('city'),
+      website: val('website'),
+      'physical-location': f.elements.physical.checked ? 'Yes' : ''
+    };
+    Object.keys(out).forEach((k) => { if (!out[k] && k !== 'bot-field') delete out[k]; });
+    return out;
+  };
+
   const postForm = (f) => {
     formError.hidden = true;
     submitBtn.disabled = true;
@@ -4891,7 +4923,7 @@
     return fetch('/', {
       method: 'POST',
       headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
-      body: new URLSearchParams(new FormData(f)).toString()
+      body: new URLSearchParams(emailFields(f)).toString()
     }).then((res) => {
       if (!res.ok) throw new Error('form endpoint unavailable');
       showSent(f);
@@ -5006,10 +5038,21 @@
       send.disabled = true;
       setLabel('Sending…', 'جارٍ الإرسال…');
       tell('Sending your request…', 'جارٍ إرسال طلبك…');
+      // the email's fields, named as in /forms.html; the link opens the chat in one tap
+      const tel = fullPhone(code.value, phone.value);
+      const fields = {
+        'form-name': 'operations-review',
+        'bot-field': form.elements['bot-field'].value,
+        subject: 'Free review: ' + name.value,
+        name: name.value,
+        phone: tel,
+        'open-whatsapp': 'https://wa.me/' + tel.replace(/\D/g, '')
+      };
+      if (excel.value.trim()) fields['runs-on-excel'] = excel.value.trim();
       fetch('/', {
         method: 'POST',
         headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
-        body: new URLSearchParams(new FormData(form)).toString()
+        body: new URLSearchParams(fields).toString()
       }).then((res) => {
         if (!res.ok) throw new Error('form endpoint unavailable');
         form.hidden = true;
