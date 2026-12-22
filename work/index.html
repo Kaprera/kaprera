@@ -186,8 +186,9 @@
 
 <style>
   /* ── work index ── brand.css carries the band, /cases/case.css the tokens,
-     footer and metric cards. One case per row, the shot on alternating sides:
-     at this size the screenshot is the argument, and the only colour. */
+     footer and metric cards. Systems get a large row each, the shot on
+     alternating sides; websites and landing pages sit below as compact cards;
+     stores still in build are a line of text. */
   .toolbar{ display:flex; flex-wrap:wrap; gap:8px; margin-top:8px; }
   .fbtn{
     display:inline-flex; align-items:center; gap:8px; min-height:44px; padding:8px 16px;
@@ -205,10 +206,13 @@
   .case-row{
     display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);
     align-items:center; gap:clamp(24px,4.6vw,64px); padding:48px 0;
-    border-top:1px solid var(--hair); text-decoration:none; color:var(--ink);
+    text-decoration:none; color:var(--ink);
   }
   .case-row[hidden]{ display:none !important; }
-  .case-row:not([hidden]):first-child{ border-top:0; }
+  .c-group[hidden]{ display:none !important; }
+  /* a rule only between things that are both on screen, so filters stay clean */
+  .c-group:not([hidden]) ~ .c-group,
+  .case-row:not([hidden]) ~ .case-row:not(.case-card){ border-top:1px solid var(--hair); }
   /* .flip is set by the filter script on every second visible row, so a
      filtered view still alternates */
   .case-row.flip{ grid-template-columns:minmax(0,1.2fr) minmax(0,1fr); }
@@ -224,20 +228,31 @@
   a.case-row:hover h2{ color:var(--blue-text); }
   a.case-row:hover .go svg{ transform:translateX(4px); }
   .case-row:focus-visible{ outline:2px solid var(--blue); outline-offset:4px; border-radius:8px; }
-  .c-shot{ position:relative; overflow:hidden; aspect-ratio:1600/941; border-radius:16px; border:1px solid var(--hair); background:var(--panel); transition:border-color .2s; }
+  .c-shot{ position:relative; overflow:hidden; aspect-ratio:16/9; border-radius:16px; border:1px solid var(--hair); background:var(--panel); transition:border-color .2s; }
   .c-shot img{ width:100%; height:100%; object-fit:cover; object-position:0 0; }
   a.case-row:hover .c-shot{ border-color:var(--blue); }
 
-  /* in build: no screen to show yet, so the frame holds the cropped mark */
-  .c-shot-soon{ background:var(--navy); }
-  .c-shot-soon::after{
-    content:""; position:absolute; width:90%; top:-12%; inset-inline-end:-16%;
-    aspect-ratio:913/793; background:var(--sky); opacity:.16;
-    -webkit-mask:var(--mark); mask:var(--mark);
-  }
+  /* Oplinx was captured wider than the frame: show all of it, on its own ground */
+  .c-shot-wide{ background:#f5f4f3; }
+  .c-shot-wide img{ object-fit:contain; }
+
+  /* cards: two to a row. An odd count ends on a row of three (.third, set by
+     the filter script), so no card is left alone beside a gap */
+  .c-cards{ display:grid; grid-template-columns:repeat(6,minmax(0,1fr)); gap:48px 32px; padding:48px 0; }
+  .case-row.case-card{ grid-column:span 3; display:flex; flex-direction:column; align-items:stretch; gap:20px; padding:0; }
+  .case-row.case-card.third{ grid-column:span 2; }
+  .case-card .c-shot{ order:-1; aspect-ratio:1600/941; }
+  .case-row.case-card h2{ font-size:22px; }
+
+  .c-soon{ padding:16px 0; }
+  .case-row.soon{ grid-template-columns:minmax(0,1fr); padding:24px 0; }
+  .soon .c-text{ display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.2fr); grid-template-rows:auto 1fr; gap:8px clamp(24px,4.6vw,64px); }
+  .soon .meta{ grid-column:1; grid-row:2; }
+  .soon h2{ grid-column:1; grid-row:1; }
+  .case-row.soon h2{ font-size:22px; }
+  .soon .blurb{ grid-column:2; grid-row:1 / span 2; align-self:center; }
   .tag-soon{ font-size:13px; line-height:20px; font-weight:600; padding:4px 12px; border-radius:999px; background:var(--mist); color:#006a93; }
   html[data-theme="dark"] .tag-soon{ color:var(--blue-text); }
-  .case-row .soon-note{ font-size:15px; color:var(--muted); }
 
   html.js .rev{ opacity:0; transform:translateY(16px); }
   html.js .rev.in{ opacity:1; transform:none; transition:opacity .5s var(--ease), transform .5s var(--ease); }
@@ -256,6 +271,11 @@
   @media (max-width:860px){
     .case-row, .case-row.flip{ grid-template-columns:minmax(0,1fr); gap:20px; padding:32px 0; }
     .case-row .c-shot{ order:-1; }
+    .c-cards{ gap:32px 24px; padding:32px 0; }
+    .soon .c-text{ display:flex; gap:12px; }
+  }
+  @media (max-width:700px){
+    .case-row.case-card, .case-row.case-card.third{ grid-column:1 / -1; }
   }
   @media (max-width:560px){ #support .reasons{ grid-template-columns:1fr; gap:24px; } }
   @media (prefers-reduced-motion:reduce){ html.js .rev{ opacity:1; transform:none; } }
@@ -323,161 +343,165 @@
   <div class="wrap">
     <section class="blk">
       <div class="cases" id="workGrid" aria-live="polite">
-        <a class="case-row rev" data-cat="system" href="/cases/takkoush/">
-          <div class="c-text">
-            <div class="meta"><div class="chips"><span class="chip" data-en="System" data-ar="نظام">System</span><span class="chip" data-en="Desktop &amp; mobile" data-ar="كمبيوتر وهاتف">Desktop &amp; mobile</span></div></div>
-            <h2>Takkoush Flowers</h2>
-            <p class="blurb" data-en="One system for a flower shop: orders, instalment payments, deliveries, customers and reports, replacing a shared spreadsheet." data-ar="نظام واحد لمحل زهور: الطلبات والدفعات بالتقسيط والتوصيل والعملاء والتقارير، بدل جدول مشترك.">One system for a flower shop: orders, instalment payments, deliveries, customers and reports, replacing a shared spreadsheet.</p>
-            <span class="go"><span data-en="Read case study" data-ar="اقرأ دراسة الحالة">Read case study</span> <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></span>
-          </div>
-          <div class="c-shot">
-            <picture>
-              <source srcset="/cases/takkoush/real-desktop-480.webp 480w, /cases/takkoush/real-desktop-800.webp 800w, /cases/takkoush/real-desktop.webp 1600w" sizes="(max-width: 860px) 92vw, 48vw" type="image/webp" />
-              <img src="/cases/takkoush/real-desktop.jpg" width="1600" height="900" alt="Takkoush Flowers order and operations system built by kaprera" decoding="async" />
-            </picture>
-          </div>
-        </a>
+        <!-- systems: one large row each -->
+        <div class="c-group">
+          <a class="case-row rev" data-cat="system" href="/cases/takkoush/">
+            <div class="c-text">
+              <div class="meta"><div class="chips"><span class="chip" data-en="System" data-ar="نظام">System</span><span class="chip" data-en="Desktop &amp; mobile" data-ar="كمبيوتر وهاتف">Desktop &amp; mobile</span></div></div>
+              <h2>Takkoush Flowers</h2>
+              <p class="blurb" data-en="One system for a flower shop: orders, instalment payments, deliveries, customers and reports, replacing a shared spreadsheet." data-ar="نظام واحد لمحل زهور: الطلبات والدفعات بالتقسيط والتوصيل والعملاء والتقارير، بدل جدول مشترك.">One system for a flower shop: orders, instalment payments, deliveries, customers and reports, replacing a shared spreadsheet.</p>
+              <span class="go"><span data-en="Read case study" data-ar="اقرأ دراسة الحالة">Read case study</span> <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></span>
+            </div>
+            <div class="c-shot">
+              <picture>
+                <source srcset="/cases/takkoush/real-desktop-480.webp 480w, /cases/takkoush/real-desktop-800.webp 800w, /cases/takkoush/real-desktop.webp 1600w" sizes="(max-width: 860px) 92vw, 48vw" type="image/webp" />
+                <img src="/cases/takkoush/real-desktop.jpg" width="1600" height="900" alt="Takkoush Flowers order and operations system built by kaprera" decoding="async" />
+              </picture>
+            </div>
+          </a>
 
-        <a class="case-row rev" data-cat="system" href="/cases/wafica/">
-          <div class="c-text">
-            <div class="meta"><div class="chips"><span class="chip" data-en="System" data-ar="نظام">System</span><span class="chip" data-en="Events &amp; payroll" data-ar="المناسبات والرواتب">Events &amp; payroll</span></div></div>
-            <h2>Wafica Design</h2>
-            <p class="blurb" data-en="A management system for an events decoration company: events, expenses, customers, team and payroll, replacing an Excel file." data-ar="نظام إدارة لشركة تزيين مناسبات: المناسبات والمصاريف والعملاء والفريق والرواتب، بدل ملف إكسل.">A management system for an events decoration company: events, expenses, customers, team and payroll, replacing an Excel file.</p>
-            <span class="go"><span data-en="Read case study" data-ar="اقرأ دراسة الحالة">Read case study</span> <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></span>
-          </div>
-          <div class="c-shot">
-            <picture>
-              <source srcset="/cases/wafica/real-dashboard-480.webp 480w, /cases/wafica/real-dashboard-800.webp 800w, /cases/wafica/real-dashboard.webp 1600w" sizes="(max-width: 860px) 92vw, 48vw" type="image/webp" />
-              <img src="/cases/wafica/real-dashboard.jpg" width="1600" height="900" alt="Wafica Design events management system built by kaprera" decoding="async" />
-            </picture>
-          </div>
-        </a>
+          <a class="case-row rev" data-cat="system" href="/cases/wafica/">
+            <div class="c-text">
+              <div class="meta"><div class="chips"><span class="chip" data-en="System" data-ar="نظام">System</span><span class="chip" data-en="Events &amp; payroll" data-ar="المناسبات والرواتب">Events &amp; payroll</span></div></div>
+              <h2>Wafica Design</h2>
+              <p class="blurb" data-en="A management system for an events decoration company: events, expenses, customers, team and payroll, replacing an Excel file." data-ar="نظام إدارة لشركة تزيين مناسبات: المناسبات والمصاريف والعملاء والفريق والرواتب، بدل ملف إكسل.">A management system for an events decoration company: events, expenses, customers, team and payroll, replacing an Excel file.</p>
+              <span class="go"><span data-en="Read case study" data-ar="اقرأ دراسة الحالة">Read case study</span> <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></span>
+            </div>
+            <div class="c-shot">
+              <picture>
+                <source srcset="/cases/wafica/real-dashboard-480.webp 480w, /cases/wafica/real-dashboard-800.webp 800w, /cases/wafica/real-dashboard.webp 1600w" sizes="(max-width: 860px) 92vw, 48vw" type="image/webp" />
+                <img src="/cases/wafica/real-dashboard.jpg" width="1600" height="900" alt="Wafica Design events management system built by kaprera" decoding="async" />
+              </picture>
+            </div>
+          </a>
 
-        <a class="case-row rev" data-cat="system" href="/cases/lbspotlight/">
-          <div class="c-text">
-            <div class="meta"><div class="chips"><span class="chip" data-en="UI/UX" data-ar="تصميم واجهات">UI/UX</span><span class="chip" data-en="System" data-ar="نظام">System</span></div></div>
-            <h2>Lebanese Spotlight</h2>
-            <p class="blurb" data-en="A full UI/UX with integrated backend workflow tools for volunteer onboarding and program management." data-ar="تصميم واجهات متكامل مع أدوات سير عمل في الخلفية لضمّ المتطوعين وإدارة البرامج.">A full UI/UX with integrated backend workflow tools for volunteer onboarding and program management.</p>
-            <span class="go"><span data-en="Read case study" data-ar="اقرأ دراسة الحالة">Read case study</span> <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></span>
-          </div>
-          <div class="c-shot">
-            <picture>
-              <source srcset="/cases/lbspotlight/image-480.webp 480w, /cases/lbspotlight/image-800.webp 800w, /cases/lbspotlight/image.webp 1600w" sizes="(max-width: 860px) 92vw, 48vw" type="image/webp" />
-              <img src="/cases/lbspotlight/image.jpg" width="1600" height="942" alt="Lebanese Spotlight volunteer management platform designed and built by kaprera" loading="lazy" decoding="async" />
-            </picture>
-          </div>
-        </a>
+          <a class="case-row rev" data-cat="system" href="/cases/lbspotlight/">
+            <div class="c-text">
+              <div class="meta"><div class="chips"><span class="chip" data-en="System" data-ar="نظام">System</span></div></div>
+              <h2>Lebanese Spotlight</h2>
+              <p class="blurb" data-en="A full UI/UX with integrated backend workflow tools for volunteer onboarding and program management." data-ar="تصميم واجهات متكامل مع أدوات سير عمل في الخلفية لضمّ المتطوعين وإدارة البرامج.">A full UI/UX with integrated backend workflow tools for volunteer onboarding and program management.</p>
+              <span class="go"><span data-en="Read case study" data-ar="اقرأ دراسة الحالة">Read case study</span> <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></span>
+            </div>
+            <div class="c-shot">
+              <picture>
+                <source srcset="/cases/lbspotlight/system-480.webp 480w, /cases/lbspotlight/system-800.webp 800w, /cases/lbspotlight/system.webp 1600w" sizes="(max-width: 860px) 92vw, 48vw" type="image/webp" />
+                <img src="/cases/lbspotlight/system.jpg" width="1600" height="900" alt="Lebanese Spotlight volunteer management platform designed and built by kaprera" loading="lazy" decoding="async" />
+              </picture>
+            </div>
+          </a>
 
-        <a class="case-row rev" data-cat="system landing" href="/cases/agripro/">
-          <div class="c-text">
-            <div class="meta"><div class="chips"><span class="chip" data-en="UI/UX" data-ar="تصميم واجهات">UI/UX</span><span class="chip" data-en="System" data-ar="نظام">System</span><span class="chip" data-en="Landing page" data-ar="صفحة هبوط">Landing page</span></div></div>
-            <h2>Agri Pro Services</h2>
-            <p class="blurb" data-en="A custom, role-based operations platform: live dashboard, client and deal pipelines, and field reporting." data-ar="منصة عمليات مخصّصة قائمة على الأدوار: لوحة تحكم حيّة، ومسارات للعملاء والصفقات، وتقارير ميدانية.">A custom, role-based operations platform: live dashboard, client and deal pipelines, and field reporting.</p>
-            <span class="go"><span data-en="Read case study" data-ar="اقرأ دراسة الحالة">Read case study</span> <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></span>
-          </div>
-          <div class="c-shot">
-            <picture>
-              <source srcset="/cases/agripro/image-480.webp 480w, /cases/agripro/image-800.webp 800w, /cases/agripro/image.webp 1600w" sizes="(max-width: 860px) 92vw, 48vw" type="image/webp" />
-              <img src="/cases/agripro/image.jpg" width="1600" height="941" alt="Agri Pro Services custom operations platform designed and built by kaprera" loading="lazy" decoding="async" />
-            </picture>
-          </div>
-        </a>
-
-        <a class="case-row rev" data-cat="landing" href="/cases/oplinx/">
-          <div class="c-text">
-            <div class="meta"><div class="chips"><span class="chip" data-en="UI/UX" data-ar="تصميم واجهات">UI/UX</span><span class="chip" data-en="Landing page" data-ar="صفحة هبوط">Landing page</span></div></div>
-            <h2>Oplinx Solutions</h2>
-            <p class="blurb" data-en="A bilingual English/Arabic consultancy website with a full right-to-left layout switch, self-contained and fast on any connection." data-ar="موقع استشارات ثنائي اللغة (إنجليزي/عربي) مع تبديل كامل لاتجاه الصفحة، مكتفٍ ذاتياً وسريع على أي اتصال.">A bilingual English/Arabic consultancy website with a full right-to-left layout switch, self-contained and fast on any connection.</p>
-            <span class="go"><span data-en="Read case study" data-ar="اقرأ دراسة الحالة">Read case study</span> <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></span>
-          </div>
-          <div class="c-shot">
-            <picture>
-              <source srcset="/cases/oplinx/image-480.webp 480w, /cases/oplinx/image-800.webp 800w, /cases/oplinx/image.webp 1600w" sizes="(max-width: 860px) 92vw, 48vw" type="image/webp" />
-              <img src="/cases/oplinx/image.jpg" width="1600" height="828" alt="Oplinx Solutions bilingual consultancy website designed and built by kaprera" loading="lazy" decoding="async" />
-            </picture>
-          </div>
-        </a>
-
-        <a class="case-row rev" data-cat="landing" href="/cases/ana-arabia/">
-          <div class="c-text">
-            <div class="meta"><div class="chips"><span class="chip" data-en="UI/UX" data-ar="تصميم واجهات">UI/UX</span><span class="chip" data-en="Landing page" data-ar="صفحة هبوط">Landing page</span></div></div>
-            <h2>Ana Arabia</h2>
-            <p class="blurb" data-en="A fast, responsive landing page for Riyadh Season, with a cinematic hero and a layout that mirrors between Arabic and English." data-ar="صفحة هبوط سريعة ومتجاوبة بواجهة سينمائية ودعم سلس للاتجاهين ضمن موسم الرياض.">A fast, responsive landing page for Riyadh Season, with a cinematic hero and a layout that mirrors between Arabic and English.</p>
-            <span class="go"><span data-en="Read case study" data-ar="اقرأ دراسة الحالة">Read case study</span> <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></span>
-          </div>
-          <div class="c-shot">
-            <picture>
-              <source srcset="/cases/ana-arabia/image-480.webp 480w, /cases/ana-arabia/image-800.webp 800w, /cases/ana-arabia/image.webp 1600w" sizes="(max-width: 860px) 92vw, 48vw" type="image/webp" />
-              <img src="/cases/ana-arabia/image.jpg" width="1600" height="941" alt="Ana Arabia bilingual event landing page designed and built by kaprera" loading="lazy" decoding="async" />
-            </picture>
-          </div>
-        </a>
-
-        <a class="case-row rev" data-cat="website" href="/cases/war/">
-          <div class="c-text">
-            <div class="meta"><div class="chips"><span class="chip" data-en="UI/UX" data-ar="تصميم واجهات">UI/UX</span><span class="chip" data-en="Website" data-ar="موقع إلكتروني">Website</span></div></div>
-            <h2>War Action Research</h2>
-            <p class="blurb" data-en="An interactive research platform built around a clickable world map that surfaces research on global conflict and its impact on women, children and youth." data-ar="منصة أبحاث تفاعلية ترتكز على خريطة عالمية قابلة للنقر تعرض الأبحاث حول النزاعات العالمية وأثرها على النساء والأطفال والشباب.">An interactive research platform built around a clickable world map that surfaces research on global conflict and its impact on women, children and youth.</p>
-            <span class="go"><span data-en="Read case study" data-ar="اقرأ دراسة الحالة">Read case study</span> <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></span>
-          </div>
-          <div class="c-shot">
-            <picture>
-              <source srcset="/cases/war/image-480.webp 480w, /cases/war/image-800.webp 800w, /cases/war/image.webp 1600w" sizes="(max-width: 860px) 92vw, 48vw" type="image/webp" />
-              <img src="/cases/war/image.jpg" width="1600" height="943" alt="War Action Research interactive research platform designed and built by kaprera" loading="lazy" decoding="async" />
-            </picture>
-          </div>
-        </a>
-
-        <a class="case-row rev" data-cat="website" href="/cases/ibrahim-hussein/">
-          <div class="c-text">
-            <div class="meta"><div class="chips"><span class="chip" data-en="UI/UX" data-ar="تصميم واجهات">UI/UX</span><span class="chip" data-en="Website" data-ar="موقع إلكتروني">Website</span></div></div>
-            <h2>Mr. Ibrahim Hussein</h2>
-            <p class="blurb" data-en="A teaching platform for a programming tutor: published courses, every exercise in both C++ and Java, and a scored evaluation test." data-ar="منصة تعليمية لمدرّس برمجة: مساقات منشورة، وكل تمرين بلغتَي C++ وJava، واختبار تقييم بدرجات.">A teaching platform for a programming tutor: published courses, every exercise in both C++ and Java, and a scored evaluation test.</p>
-            <span class="go"><span data-en="Read case study" data-ar="اقرأ دراسة الحالة">Read case study</span> <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></span>
-          </div>
-          <div class="c-shot">
-            <picture>
-              <source srcset="/cases/ibrahim-hussein/image-480.webp 480w, /cases/ibrahim-hussein/image-800.webp 800w, /cases/ibrahim-hussein/image.webp 1600w" sizes="(max-width: 860px) 92vw, 48vw" type="image/webp" />
-              <img src="/cases/ibrahim-hussein/image.jpg" width="1600" height="942" alt="Mr. Ibrahim Hussein programming teaching platform designed and built by kaprera" loading="lazy" decoding="async" />
-            </picture>
-          </div>
-        </a>
-
-        <a class="case-row rev" data-cat="landing" href="/cases/al-shamaa/">
-          <div class="c-text">
-            <div class="meta"><div class="chips"><span class="chip" data-en="UI/UX" data-ar="تصميم واجهات">UI/UX</span><span class="chip" data-en="Landing page" data-ar="صفحة هبوط">Landing page</span></div></div>
-            <h2>AL-Shamaa Engineering</h2>
-            <p class="blurb" data-en="A bilingual English/Arabic landing page for an engineering consultancy that does reinforcement detailing, BIM and structural design, illustrated entirely in hand-drawn SVG." data-ar="صفحة هبوط ثنائية اللغة (إنجليزي/عربي) لشركة استشارات هندسية متخصّصة بتفصيل حديد التسليح ونمذجة BIM والتصميم الإنشائي، برسوم SVG مرسومة يدوياً بالكامل.">A bilingual English/Arabic landing page for an engineering consultancy that does reinforcement detailing, BIM and structural design, illustrated entirely in hand-drawn SVG.</p>
-            <span class="go"><span data-en="Read case study" data-ar="اقرأ دراسة الحالة">Read case study</span> <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></span>
-          </div>
-          <div class="c-shot">
-            <picture>
-              <source srcset="/cases/al-shamaa/image-480.webp 480w, /cases/al-shamaa/image-800.webp 800w, /cases/al-shamaa/image.webp 1600w" sizes="(max-width: 860px) 92vw, 48vw" type="image/webp" />
-              <img src="/cases/al-shamaa/image.jpg" width="1600" height="942" alt="AL-Shamaa Engineering bilingual landing page designed and built by kaprera" loading="lazy" decoding="async" />
-            </picture>
-          </div>
-        </a>
-
-        <div class="case-row rev soon" data-cat="ecommerce">
-          <div class="c-text">
-            <div class="meta"><span class="tag-soon" data-en="Coming soon" data-ar="قريباً">Coming soon</span><div class="chips"><span class="chip" data-en="E-commerce" data-ar="متجر إلكتروني">E-commerce</span><span class="chip">Shopify</span></div></div>
-            <h2>Mono Collector</h2>
-            <p class="blurb" data-en="A Shopify storefront in build, with the catalogue, the product pages and the checkout journey designed as one piece." data-ar="متجر Shopify قيد الإنشاء، والكتالوج وصفحات المنتجات ورحلة الدفع مصمّمة كوحدة واحدة.">A Shopify storefront in build, with the catalogue, the product pages and the checkout journey designed as one piece.</p>
-            <span class="soon-note" data-en="Case study to follow at launch" data-ar="دراسة الحالة عند الإطلاق">Case study to follow at launch</span>
-          </div>
-          <div class="c-shot c-shot-soon"></div>
+          <a class="case-row rev" data-cat="system landing" href="/cases/agripro/">
+            <div class="c-text">
+              <div class="meta"><div class="chips"><span class="chip" data-en="System" data-ar="نظام">System</span><span class="chip" data-en="Landing page" data-ar="صفحة هبوط">Landing page</span></div></div>
+              <h2>Agri Pro Services</h2>
+              <p class="blurb" data-en="A custom, role-based operations platform: live dashboard, client and deal pipelines, and field reporting." data-ar="منصة عمليات مخصّصة قائمة على الأدوار: لوحة تحكم حيّة، ومسارات للعملاء والصفقات، وتقارير ميدانية.">A custom, role-based operations platform: live dashboard, client and deal pipelines, and field reporting.</p>
+              <span class="go"><span data-en="Read case study" data-ar="اقرأ دراسة الحالة">Read case study</span> <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></span>
+            </div>
+            <div class="c-shot">
+              <picture>
+                <source srcset="/cases/agripro/system-480.webp 480w, /cases/agripro/system-800.webp 800w, /cases/agripro/system.webp 1440w" sizes="(max-width: 860px) 92vw, 48vw" type="image/webp" />
+                <img src="/cases/agripro/system.jpg" width="1440" height="808" alt="Agri Pro Services custom operations platform designed and built by kaprera" loading="lazy" decoding="async" />
+              </picture>
+            </div>
+          </a>
         </div>
 
-        <div class="case-row rev soon" data-cat="ecommerce">
-          <div class="c-text">
-            <div class="meta"><span class="tag-soon" data-en="Coming soon" data-ar="قريباً">Coming soon</span><div class="chips"><span class="chip" data-en="E-commerce" data-ar="متجر إلكتروني">E-commerce</span><span class="chip">Shopify</span></div></div>
-            <h2>Vyné Flowers</h2>
-            <p class="blurb" data-en="A flower delivery store on Shopify: a 257-product catalogue with size, colour and gift add-on variants, built for senders abroad ordering into Lebanon." data-ar="متجر Shopify لتوصيل الزهور: كتالوج من 257 منتجاً بخيارات الحجم واللون وإضافات الهدايا، مبني لمن يطلبون من الخارج للتوصيل داخل لبنان.">A flower delivery store on Shopify: a 257-product catalogue with size, colour and gift add-on variants, built for senders abroad ordering into Lebanon.</p>
-            <span class="soon-note" data-en="Case study to follow at launch" data-ar="دراسة الحالة عند الإطلاق">Case study to follow at launch</span>
-          </div>
-          <div class="c-shot c-shot-soon"></div>
+        <!-- websites and landing pages: compact cards -->
+        <div class="c-group c-cards">
+          <a class="case-row case-card rev" data-cat="landing" href="/cases/oplinx/">
+            <div class="c-text">
+              <div class="meta"><div class="chips"><span class="chip" data-en="Landing page" data-ar="صفحة هبوط">Landing page</span></div></div>
+              <h2>Oplinx Solutions</h2>
+              <p class="blurb" data-en="A bilingual English/Arabic consultancy website with a full right-to-left layout switch, self-contained and fast on any connection." data-ar="موقع استشارات ثنائي اللغة (إنجليزي/عربي) مع تبديل كامل لاتجاه الصفحة، مكتفٍ ذاتياً وسريع على أي اتصال.">A bilingual English/Arabic consultancy website with a full right-to-left layout switch, self-contained and fast on any connection.</p>
+              <span class="go"><span data-en="Read case study" data-ar="اقرأ دراسة الحالة">Read case study</span> <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></span>
+            </div>
+            <div class="c-shot c-shot-wide">
+              <picture>
+                <source srcset="/cases/oplinx/image-480.webp 480w, /cases/oplinx/image-800.webp 800w, /cases/oplinx/image.webp 1600w" sizes="(max-width: 860px) 92vw, 40vw" type="image/webp" />
+                <img src="/cases/oplinx/image.jpg" width="1600" height="828" alt="Oplinx Solutions bilingual consultancy website designed and built by kaprera" loading="lazy" decoding="async" />
+              </picture>
+            </div>
+          </a>
+
+          <a class="case-row case-card rev" data-cat="landing" href="/cases/ana-arabia/">
+            <div class="c-text">
+              <div class="meta"><div class="chips"><span class="chip" data-en="Landing page" data-ar="صفحة هبوط">Landing page</span></div></div>
+              <h2>Ana Arabia</h2>
+              <p class="blurb" data-en="A fast, responsive landing page for Riyadh Season, with a cinematic hero and a layout that mirrors between Arabic and English." data-ar="صفحة هبوط سريعة ومتجاوبة بواجهة سينمائية ودعم سلس للاتجاهين ضمن موسم الرياض.">A fast, responsive landing page for Riyadh Season, with a cinematic hero and a layout that mirrors between Arabic and English.</p>
+              <span class="go"><span data-en="Read case study" data-ar="اقرأ دراسة الحالة">Read case study</span> <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></span>
+            </div>
+            <div class="c-shot">
+              <picture>
+                <source srcset="/cases/ana-arabia/image-480.webp 480w, /cases/ana-arabia/image-800.webp 800w, /cases/ana-arabia/image.webp 1600w" sizes="(max-width: 860px) 92vw, 40vw" type="image/webp" />
+                <img src="/cases/ana-arabia/image.jpg" width="1600" height="941" alt="Ana Arabia bilingual event landing page designed and built by kaprera" loading="lazy" decoding="async" />
+              </picture>
+            </div>
+          </a>
+
+          <a class="case-row case-card rev" data-cat="website" href="/cases/war/">
+            <div class="c-text">
+              <div class="meta"><div class="chips"><span class="chip" data-en="Website" data-ar="موقع إلكتروني">Website</span></div></div>
+              <h2>War Action Research</h2>
+              <p class="blurb" data-en="An interactive research platform built around a clickable world map that surfaces research on global conflict and its impact on women, children and youth." data-ar="منصة أبحاث تفاعلية ترتكز على خريطة عالمية قابلة للنقر تعرض الأبحاث حول النزاعات العالمية وأثرها على النساء والأطفال والشباب.">An interactive research platform built around a clickable world map that surfaces research on global conflict and its impact on women, children and youth.</p>
+              <span class="go"><span data-en="Read case study" data-ar="اقرأ دراسة الحالة">Read case study</span> <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></span>
+            </div>
+            <div class="c-shot">
+              <picture>
+                <source srcset="/cases/war/image-480.webp 480w, /cases/war/image-800.webp 800w, /cases/war/image.webp 1600w" sizes="(max-width: 860px) 92vw, 40vw" type="image/webp" />
+                <img src="/cases/war/image.jpg" width="1600" height="943" alt="War Action Research interactive research platform designed and built by kaprera" loading="lazy" decoding="async" />
+              </picture>
+            </div>
+          </a>
+
+          <a class="case-row case-card rev" data-cat="website" href="/cases/ibrahim-hussein/">
+            <div class="c-text">
+              <div class="meta"><div class="chips"><span class="chip" data-en="Website" data-ar="موقع إلكتروني">Website</span></div></div>
+              <h2>Mr. Ibrahim Hussein</h2>
+              <p class="blurb" data-en="A teaching platform for a programming tutor: published courses, every exercise in both C++ and Java, and a scored evaluation test." data-ar="منصة تعليمية لمدرّس برمجة: مساقات منشورة، وكل تمرين بلغتَي C++ وJava، واختبار تقييم بدرجات.">A teaching platform for a programming tutor: published courses, every exercise in both C++ and Java, and a scored evaluation test.</p>
+              <span class="go"><span data-en="Read case study" data-ar="اقرأ دراسة الحالة">Read case study</span> <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></span>
+            </div>
+            <div class="c-shot">
+              <picture>
+                <source srcset="/cases/ibrahim-hussein/image-480.webp 480w, /cases/ibrahim-hussein/image-800.webp 800w, /cases/ibrahim-hussein/image.webp 1600w" sizes="(max-width: 860px) 92vw, 40vw" type="image/webp" />
+                <img src="/cases/ibrahim-hussein/image.jpg" width="1600" height="942" alt="Mr. Ibrahim Hussein programming teaching platform designed and built by kaprera" loading="lazy" decoding="async" />
+              </picture>
+            </div>
+          </a>
+
+          <a class="case-row case-card rev" data-cat="landing" href="/cases/al-shamaa/">
+            <div class="c-text">
+              <div class="meta"><div class="chips"><span class="chip" data-en="Landing page" data-ar="صفحة هبوط">Landing page</span></div></div>
+              <h2>AL-Shamaa Engineering</h2>
+              <p class="blurb" data-en="A bilingual English/Arabic landing page for an engineering consultancy that does reinforcement detailing, BIM and structural design, illustrated entirely in hand-drawn SVG." data-ar="صفحة هبوط ثنائية اللغة (إنجليزي/عربي) لشركة استشارات هندسية متخصّصة بتفصيل حديد التسليح ونمذجة BIM والتصميم الإنشائي، برسوم SVG مرسومة يدوياً بالكامل.">A bilingual English/Arabic landing page for an engineering consultancy that does reinforcement detailing, BIM and structural design, illustrated entirely in hand-drawn SVG.</p>
+              <span class="go"><span data-en="Read case study" data-ar="اقرأ دراسة الحالة">Read case study</span> <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></span>
+            </div>
+            <div class="c-shot">
+              <picture>
+                <source srcset="/cases/al-shamaa/screen-480.webp 480w, /cases/al-shamaa/screen-800.webp 800w, /cases/al-shamaa/screen.webp 1572w" sizes="(max-width: 860px) 92vw, 40vw" type="image/webp" />
+                <img src="/cases/al-shamaa/screen.jpg" width="1572" height="914" alt="AL-Shamaa Engineering bilingual landing page designed and built by kaprera" loading="lazy" decoding="async" />
+              </picture>
+            </div>
+          </a>
         </div>
 
+        <!-- in build: text only until there is a screen to show -->
+        <div class="c-group c-soon">
+          <div class="case-row rev soon" data-cat="ecommerce">
+            <div class="c-text">
+              <div class="meta"><span class="tag-soon" data-en="Coming soon" data-ar="قريباً">Coming soon</span><div class="chips"><span class="chip" data-en="E-commerce" data-ar="متجر إلكتروني">E-commerce</span><span class="chip">Shopify</span></div></div>
+              <h2>Mono Collector</h2>
+              <p class="blurb" data-en="A Shopify storefront in build, with the catalogue, the product pages and the checkout journey designed as one piece." data-ar="متجر Shopify قيد الإنشاء، والكتالوج وصفحات المنتجات ورحلة الدفع مصمّمة كوحدة واحدة.">A Shopify storefront in build, with the catalogue, the product pages and the checkout journey designed as one piece.</p>
+            </div>
+          </div>
+
+          <div class="case-row rev soon" data-cat="ecommerce">
+            <div class="c-text">
+              <div class="meta"><span class="tag-soon" data-en="Coming soon" data-ar="قريباً">Coming soon</span><div class="chips"><span class="chip" data-en="E-commerce" data-ar="متجر إلكتروني">E-commerce</span><span class="chip">Shopify</span></div></div>
+              <h2>Vyné Flowers</h2>
+              <p class="blurb" data-en="A flower delivery store on Shopify: a 257-product catalogue with size, colour and gift add-on variants, built for senders abroad ordering into Lebanon." data-ar="متجر Shopify لتوصيل الزهور: كتالوج من 257 منتجاً بخيارات الحجم واللون وإضافات الهدايا، مبني لمن يطلبون من الخارج للتوصيل داخل لبنان.">A flower delivery store on Shopify: a 257-product catalogue with size, colour and gift add-on variants, built for senders abroad ordering into Lebanon.</p>
+            </div>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -793,13 +817,21 @@
   /* --i staggers the reveal transition; it counts visible rows, so a filtered
      view cascades from its own first row rather than leaving gaps in the delay.
      The same count drives .flip: the shot has to keep alternating sides even
-     when a filter has taken the rows in between out of the page. */
+     when a filter has taken the rows in between out of the page. Systems come
+     first in the page, so counting every item still alternates them correctly.
+     Cards: an odd count puts the last three on one row. */
   var restagger = function () {
     var n = 0;
+    var cards = items.filter(function (el) { return !el.hidden && el.classList.contains('case-card'); });
+    items.forEach(function (el) { el.classList.remove('third'); });
+    if (cards.length > 1 && cards.length % 2) cards.slice(-3).forEach(function (el) { el.classList.add('third'); });
+    Array.prototype.forEach.call(grid.querySelectorAll('.c-group'), function (g) {
+      g.hidden = !g.querySelector('.case-row:not([hidden])');
+    });
     items.forEach(function (el) {
       if (el.hidden) return;
       el.style.setProperty('--i', n);
-      el.classList.toggle('flip', n % 2 === 1);
+      el.classList.toggle('flip', n % 2 === 1 && !el.matches('.case-card, .soon'));
       n++;
     });
   };
