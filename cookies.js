@@ -8,8 +8,8 @@
       msg: 'We use cookies to improve the site and analyse traffic. See our',
       policy: 'privacy policy',
       tail: '.',
-      accept: 'accept all',
-      decline: 'necessary only'
+      accept: 'Accept all',
+      decline: 'Necessary only'
     },
     ar: {
       msg: 'نستخدم ملفات تعريف الارتباط لتحسين الموقع وتحليل الزيارات. اطّلع على',

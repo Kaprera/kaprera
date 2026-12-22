@@ -281,3 +281,15 @@ form input:focus, form select:focus, form textarea:focus,
   content: ""; display: block; height: 1px;
   background: rgba(255,255,255,.3); margin-bottom: 56px;
 }
+
+/* ── usability pass ── plain labels, a compact contact list, Change in one column */
+#contact .field label, #contact .step-check, #contact .contact-item .k { font-family: inherit; letter-spacing: 0; }
+#contact .contact-aside { justify-content: flex-start; align-self: start; }
+#contact .contact-item { flex: 0 0 auto; }
+#contact .step-review > div { flex-wrap: nowrap; }
+#contact .step-review dd { display: flex; gap: 12px; justify-content: space-between; align-items: baseline; }
+#contact .step-review .review-edit { flex: none; }
+#contact .form-error:focus { outline: none; }
+@media (max-width: 860px) {
+  #contact .contact-item a.v { padding: 10px 0; }
+}

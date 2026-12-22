@@ -463,6 +463,10 @@
   const showError = (f) => {
     formErrorMail.href = mailtoHref(f);
     formError.hidden = false;
+    // below the button, so often off-screen: bring it into view
+    formError.tabIndex = -1;
+    formError.focus({ preventScroll: true });
+    formError.scrollIntoView({ block: 'center', behavior: 'smooth' });
     setSubmitLabel('Send', 'إرسال');
     submitBtn.disabled = false;
     backBtn.disabled = false;
