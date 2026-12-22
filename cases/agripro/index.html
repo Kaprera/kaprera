@@ -36,14 +36,14 @@
 <meta property="og:title" content="Agri Pro Services — pest-control operations system case study | kaprera" />
 <meta property="og:description" content="Custom software case study: kaprera designed and built a custom, role-based operations platform for a pest-control company, with clients, deals, scheduling and field reports in one place." />
 <meta property="og:url" content="https://kaprera.com/cases/agripro/" />
-<meta property="og:image" content="https://kaprera.com/cases/agripro/image.jpg" />
+<meta property="og:image" content="https://kaprera.com/cases/agripro/real-dashboard.jpg" />
 <meta property="og:image:width" content="1600" />
-<meta property="og:image:height" content="941" />
-<meta property="og:image:alt" content="Agri Pro Services public website designed and built by kaprera" />
+<meta property="og:image:height" content="900" />
+<meta property="og:image:alt" content="Agri Pro Services operations system built by kaprera" />
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:title" content="Agri Pro Services — pest-control operations system case study | kaprera" />
 <meta name="twitter:description" content="Custom software case study: kaprera designed and built a custom, role-based operations platform for a pest-control company, with clients, deals, scheduling and field reports in one place." />
-<meta name="twitter:image" content="https://kaprera.com/cases/agripro/image.jpg" />
+<meta name="twitter:image" content="https://kaprera.com/cases/agripro/real-dashboard.jpg" />
 
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link rel="stylesheet" href="/cases/case.css?v=12" />
@@ -81,7 +81,7 @@
   "@type": "CreativeWork",
   "name": "Agri Pro Services",
   "url": "https://kaprera.com/cases/agripro/",
-  "image": "https://kaprera.com/cases/agripro/image.jpg",
+  "image": "https://kaprera.com/cases/agripro/real-dashboard.jpg",
   "about": "We built one role-based system on Next.js and Node. An operator files a visit report from the field, it lands on the same dashboard the admin uses to price the next deal, and nobody re-types anything.",
   "keywords": "ui/ux, web app",
   "inLanguage": "en",
@@ -151,12 +151,17 @@
   </div>
 
   <div class="wrap">
-    <figure class="shot">
-      <picture>
-        <source srcset="/cases/agripro/image-480.webp 480w, /cases/agripro/image-800.webp 800w, /cases/agripro/image.webp 1600w" sizes="(max-width: 1060px) 92vw, 1012px" type="image/webp" />
-        <img src="/cases/agripro/image.jpg" width="1600" height="941" alt="Agri Pro Services public website designed and built by kaprera" decoding="async" fetchpriority="high" />
-      </picture>
-      <figcaption data-en="The Agri Pro Services public website, built by kaprera alongside the system" data-ar="الموقع العام لاجري برو سيرفيسز، من تنفيذ kaprera إلى جانب النظام">The Agri Pro Services public website, built by kaprera alongside the system</figcaption>
+    <figure class="shot shot-video">
+      <video width="1920" height="1080" poster="/cases/agripro/real-dashboard.webp" muted loop playsinline controls preload="metadata" aria-label="Demo of the Agri Pro Services system: the week on the dashboard, a visit report from the field, a pricing quote, a deal filled in from that quote, then the insights page">
+        <source src="/cases/agripro/demo.webm" type="video/webm" />
+        <source src="/cases/agripro/demo.mp4" type="video/mp4" />
+      </video>
+      <button type="button" class="demo-toggle" aria-pressed="false" hidden>
+        <svg class="ic-pause" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>
+        <svg class="ic-play" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l11-6.5a1 1 0 0 0 0-1.72l-11-6.5A1 1 0 0 0 8 5.5z"/></svg>
+        <span data-en="Pause demo" data-ar="إيقاف العرض">Pause demo</span>
+      </button>
+      <figcaption data-en="The Agri Pro Services system, filled with sample data" data-ar="نظام اجري برو سيرفيسز، ببيانات تجريبية">The Agri Pro Services system, filled with sample data</figcaption>
     </figure>
   </div>
 
@@ -178,6 +183,24 @@
           <li data-en="Visit scheduling with field, inspection, and risk-assessment reports" data-ar="جدولة الزيارات مع تقارير ميدانية وتقارير تفتيش وتقييم مخاطر">Visit scheduling with field, inspection, and risk-assessment reports</li>
           <li data-en="Role-based access for admin, operator, and sysadmin" data-ar="صلاحيات وصول حسب الدور للمشرف والمشغّل ومدير النظام">Role-based access for admin, operator, and sysadmin</li>
       </ul>
+      <div class="shots">
+    <figure class="shot">
+      <img src="/cases/agripro/real-visit.webp" width="1600" height="900" alt="Agri Pro Services visit report: client, technician, pests found and where" loading="lazy" decoding="async" />
+      <figcaption data-en="A visit report, filed from the field" data-ar="تقرير زيارة مرفوع من الميدان">A visit report, filed from the field</figcaption>
+    </figure>
+    <figure class="shot">
+      <img src="/cases/agripro/real-quote.webp" width="1600" height="900" alt="Agri Pro Services pricing quote with the final customer price and direct costs" loading="lazy" decoding="async" />
+      <figcaption data-en="A quote, priced from its real costs" data-ar="عرض سعر محسوب من التكاليف الفعلية">A quote, priced from its real costs</figcaption>
+    </figure>
+    <figure class="shot">
+      <img src="/cases/agripro/real-deal.webp" width="1600" height="900" alt="Agri Pro Services new deal form, already filled in from a pricing quote" loading="lazy" decoding="async" />
+      <figcaption data-en="A deal, filled in from the quote" data-ar="صفقة تُعبّأ من عرض السعر">A deal, filled in from the quote</figcaption>
+    </figure>
+    <figure class="shot">
+      <img src="/cases/agripro/website-wide.webp" width="1600" height="900" alt="Agri Pro Services public website designed and built by kaprera" loading="lazy" decoding="async" />
+      <figcaption data-en="The public website, built alongside the system" data-ar="الموقع العام، من تنفيذنا إلى جانب النظام">The public website, built alongside the system</figcaption>
+    </figure>
+      </div>
     </section>
 
     <section class="blk">
