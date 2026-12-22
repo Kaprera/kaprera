@@ -95,7 +95,7 @@ Lebanon are not yet measured: confirm in GSC / Keyword Planner and re-rank after
 | 5 | business management system lebanon | S | Home `#services` | "system" copy carries it |
 | 6 | order management system lebanon | S | Home + `cases/takkoush/` | Flower-shop orders case |
 | 7 | inventory / stock management system lebanon | S | Home + `cases/takkoush/` | |
-| 8 | replace excel / excel alternative | S | Home hero + `#problem` | H1 "Your business outgrew Excel." |
+| 8 | replace excel / excel alternative | S | Home hero + `#problem` | H1 "Stop running your business on Excel" |
 | 9 | business automation lebanon | S | Home `#services`, `/faq/` | Benefit keyword, never the identity |
 | 10 | operations system for [industry] | S | each `cases/*` page | e.g. pest control (Agri Pro), events & payroll (Wafica), volunteers (Lebanese Spotlight) |
 | 11 | website design lebanon | S | Home `#services` | Secondary service |
