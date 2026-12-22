@@ -474,6 +474,38 @@
         'تعذّر الإرسال — لم يُرسل شيء بعد.');
   };
 
+  // what the enquiry email says: plain English in a fixed order, whatever language
+  // the visitor used, with unanswered questions left out. Names match /forms.html
+  // "03 123 456" is dialled +961 3 123 456 from abroad; Italy (+39) keeps its 0
+  const fullPhone = (code, n) => code + ' ' + (code === '+39' ? n : n.replace(/^0+[\s-]*/, ''));
+  const emailFields = (f) => {
+    const val = (n) => f.elements[n].value.trim();
+    const pick = (n) => {
+      const r = f.querySelector('input[name="' + n + '"]:checked');
+      const t = r ? r.parentElement.querySelector('span').getAttribute('data-en') : '';
+      return t.replace(/ \(replace.*\)$/, '').replace(/^An? (.)/, (m, c) => c.toUpperCase());
+    };
+    const project = pick('service'), budget = pick('budget');
+    const out = {
+      'form-name': 'contact',
+      'bot-field': f.elements['bot-field'].value,
+      subject: ['New project: ' + (val('business') || val('name')), project, budget].filter(Boolean).join(' | '),
+      name: val('name'),
+      email: val('email'),
+      phone: val('phone') && fullPhone(val('phone-code'), val('phone')),
+      project: project,
+      budget: budget,
+      launch: pick('timeline'),
+      languages: pick('language'),
+      business: val('business'),
+      city: val('city'),
+      website: val('website'),
+      'physical-location': f.elements.physical.checked ? 'Yes' : ''
+    };
+    Object.keys(out).forEach((k) => { if (!out[k] && k !== 'bot-field') delete out[k]; });
+    return out;
+  };
+
   const postForm = (f) => {
     formError.hidden = true;
     submitBtn.disabled = true;
@@ -483,7 +515,7 @@
     return fetch('/', {
       method: 'POST',
       headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
-      body: new URLSearchParams(new FormData(f)).toString()
+      body: new URLSearchParams(emailFields(f)).toString()
     }).then((res) => {
       if (!res.ok) throw new Error('form endpoint unavailable');
       showSent(f);

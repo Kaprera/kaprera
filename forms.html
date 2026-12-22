@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="robots" content="noindex, nofollow" />
+<title>Enquiry forms | kaprera</title>
+</head>
+<body>
+<!-- Not a page anyone visits. Netlify reads these two forms while publishing, and
+     they decide what an enquiry email contains: the field names below are its
+     labels, in this order. The real forms (index.html, ar/index.html and every
+     page with #contactForm) post to these names from emailFields(), so a field
+     added there has to be added here too, or Netlify drops it. -->
+<form name="operations-review" method="POST" data-netlify="true" data-netlify-honeypot="bot-field" hidden>
+  <input type="hidden" name="subject" data-remove-prefix value="Free review request" />
+  <input name="bot-field" />
+  <input name="name" />
+  <input name="phone" />
+  <input name="open-whatsapp" />
+  <input name="runs-on-excel" />
+</form>
+<form name="contact" method="POST" data-netlify="true" data-netlify-honeypot="bot-field" hidden>
+  <input type="hidden" name="subject" data-remove-prefix value="New project enquiry" />
+  <input name="bot-field" />
+  <input name="name" />
+  <input name="email" />
+  <input name="phone" />
+  <input name="project" />
+  <input name="budget" />
+  <input name="launch" />
+  <input name="languages" />
+  <input name="business" />
+  <input name="city" />
+  <input name="website" />
+  <input name="physical-location" />
+</form>
+</body>
+</html>
