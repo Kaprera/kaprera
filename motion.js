@@ -31,6 +31,9 @@
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', syncNavTheme);
   else syncNavTheme();
 
+  /* iOS Safari only applies :active once something listens for touches */
+  document.addEventListener('touchstart', function () {}, { passive: true });
+
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
   if (reduce.matches || !('IntersectionObserver' in window)) return;
   root.classList.add('motion');
