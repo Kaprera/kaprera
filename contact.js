@@ -41,6 +41,7 @@
     stepNum.textContent = i + 1;
     stepBar.style.width = ((i + 1) / steps.length * 100) + '%';
     backBtn.hidden = i === 0;
+    formError.hidden = true;   // it is about the last send, not this question
     if (isLastStep()) { setSubmitLabel('Send', 'إرسال'); renderReview(); }
     else setSubmitLabel('Next', 'التالي');
     if (focus) {
@@ -460,7 +461,28 @@
     requestAnimationFrame(() => formSent.focus({ preventScroll: false }));
   };
 
-  const showError = (f) => {
+  // while an enquiry is on its way the answers are locked, so what is on screen
+  // is what was sent
+  const setBusy = (on) => {
+    submitBtn.disabled = on;
+    backBtn.disabled = on;
+    steps.forEach((s) => { s.disabled = on; });
+  };
+
+  // give up waiting after this long, so a stalled connection still gets a way out
+  const SEND_LIMIT = 15000;
+  const ERR_FAILED = ["We couldn't reach our server, so nothing has been sent yet.", 'تعذّر الوصول إلى الخادم، ولم يُرسل شيء بعد.'];
+  // it may have arrived: don't claim that it didn't
+  const ERR_TIMEOUT = ["This is taking too long, so we can't confirm it was sent. Please try again or use the link below.", 'استغرق الإرسال وقتًا طويلًا ولا يمكننا تأكيد وصوله. حاول مرة أخرى أو استخدم الرابط أدناه.'];
+  const setErrorMsg = (box, [en, arText]) => {
+    const p = box.querySelector('.form-error-msg');
+    p.setAttribute('data-en', en);
+    p.setAttribute('data-ar', arText);
+    p.textContent = lang() === 'ar' ? arText : en;
+  };
+
+  const showError = (f, timedOut) => {
+    setErrorMsg(formError, timedOut ? ERR_TIMEOUT : ERR_FAILED);
     formErrorMail.href = mailtoHref(f);
     formError.hidden = false;
     // below the button, so often off-screen: bring it into view
@@ -468,9 +490,9 @@
     formError.focus({ preventScroll: true });
     formError.scrollIntoView({ block: 'center', behavior: 'smooth' });
     setSubmitLabel('Send', 'إرسال');
-    submitBtn.disabled = false;
-    backBtn.disabled = false;
-    say("We couldn't send that — nothing has been submitted yet.",
+    setBusy(false);
+    if (timedOut) say(...ERR_TIMEOUT);
+    else say("We couldn't send that — nothing has been submitted yet.",
         'تعذّر الإرسال — لم يُرسل شيء بعد.');
   };
 
@@ -508,18 +530,20 @@
 
   const postForm = (f) => {
     formError.hidden = true;
-    submitBtn.disabled = true;
-    backBtn.disabled = true;
+    setBusy(true);
     setSubmitLabel('Sending…', 'جارٍ الإرسال…');
     say('Sending your enquiry…', 'جارٍ إرسال طلبك…');
+    const stop = new AbortController();
+    const timer = setTimeout(() => stop.abort(), SEND_LIMIT);
     return fetch('/', {
       method: 'POST',
+      signal: stop.signal,
       headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
       body: new URLSearchParams(emailFields(f)).toString()
     }).then((res) => {
       if (!res.ok) throw new Error('form endpoint unavailable');
       showSent(f);
-    }).catch(() => showError(f));
+    }).catch(() => showError(f, stop.signal.aborted)).finally(() => clearTimeout(timer));
   };
 
   if (formRetry) formRetry.addEventListener('click', () => postForm(contactForm));
@@ -529,8 +553,7 @@
     formSent.hidden = true;
     contactForm.hidden = false;
     formError.hidden = true;
-    submitBtn.disabled = false;
-    backBtn.disabled = false;
+    setBusy(false);
     say('', '');
     showStep(0);
   });

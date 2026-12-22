@@ -120,6 +120,12 @@ html.motion .shot img[data-m-parallax] { scale: 1.08; }
    composes with hover lifts on `transform`); here it only loses the grey
    tap flash. */
 a, button, summary, label, [role="button"] { -webkit-tap-highlight-color: transparent; }
+/* without the spring (reduced motion, older browsers) a press dims instead */
+html:not(.motion) :is(a, button, summary, .step-opt):active:not(:disabled) { opacity: .65; }
+/* answers are locked while an enquiry is being sent */
+.form-step { transition: opacity .2s; }
+.form-step:disabled { opacity: .6; }
+.form-step:disabled * { cursor: progress; }
 
 /* current page in the primary nav reads like a held hover */
 .nav-links a.link[aria-current="page"] { color: var(--blue-text, #0079a8); }

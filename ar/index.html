@@ -864,7 +864,6 @@
     align-items: stretch;
     transition: transform .6s var(--ease);
     will-change: transform;
-    direction: ltr; /* keep slide order/positioning stable; content dir restored below */
     touch-action: pan-y; /* reserve horizontal drags for swipe JS; keep vertical scroll native */
   }
   .work-slide { flex: 0 0 100%; min-width: 100%; overflow: hidden; padding: 0 2px; position: relative; }
@@ -2377,9 +2376,9 @@
   })();
 </script>
 <!-- motion.css only styles things below the hero, so it loads without blocking the first paint -->
-<link rel="stylesheet" href="/motion.css?v=9" media="print" onload="this.media='all'" />
-<noscript><link rel="stylesheet" href="/motion.css?v=9" /></noscript>
-<script src="/motion.js?v=9" defer></script>
+<link rel="stylesheet" href="/motion.css?v=10" media="print" onload="this.media='all'" />
+<noscript><link rel="stylesheet" href="/motion.css?v=10" /></noscript>
+<script src="/motion.js?v=10" defer></script>
 </head>
 <body>
 
@@ -3962,9 +3961,15 @@
     // the project name after the comma in "2 of 7, Agri Pro Services"
     const nameOf = (s) => (s.getAttribute('aria-label') || '').split(', ').slice(1).join(', ');
 
+    // the row runs the way the page reads: in Arabic the next project sits to the left
+    const rtl = () => document.documentElement.dir === 'rtl';
+    const place = (dx = 0) => {
+      track.style.transform = 'translateX(calc(' + (rtl() ? i : -i) * 100 + '% + ' + dx + 'px))';
+    };
+
     const go = (n) => {
       i = (n + slides.length) % slides.length;
-      track.style.transform = 'translateX(' + (-i * 100) + '%)'; // track forced LTR in CSS
+      place();
       // off-screen slides must not hold focus stops or be read out
       slides.forEach((s, idx) => {
         if (idx === i) { s.removeAttribute('inert'); s.removeAttribute('aria-hidden'); }
@@ -3989,22 +3994,51 @@
     // keyboard arrows when slider region has focus
     const slider = track.closest('.work-slider');
     slider.addEventListener('keydown', (e) => {
-      if (e.key === 'ArrowLeft')  go(i - 1);
-      if (e.key === 'ArrowRight') go(i + 1);
+      if (e.key === 'ArrowLeft')  go(rtl() ? i + 1 : i - 1);
+      if (e.key === 'ArrowRight') go(rtl() ? i - 1 : i + 1);
     });
 
-    // touch swipe (left/right); track is forced LTR so index mapping is stable.
+    // touch swipe: the slide follows the finger, then settles on the next one or
+    // springs back. Past either end it drags heavily and always springs back.
     // touch-action: pan-y (CSS) keeps horizontal drags out of native scroll so the
     // gesture reaches touchend on image slides; touchcancel finalizes it either way.
-    let sx = 0, sdx = 0, swiping = false;
+    let sx = 0, sy = 0, sdx = 0, swiping = false, dragging = false;
+    const stepFor = (dx) => ((dx < 0) !== rtl() ? 1 : -1);
     const swipeEnd = () => {
-      if (swiping && Math.abs(sdx) > 40) { go(sdx < 0 ? i + 1 : i - 1); }
+      if (!swiping) return;
       swiping = false;
+      if (!dragging) return;
+      dragging = false;
+      track.style.transition = '';
+      const to = i + stepFor(sdx);
+      if (Math.abs(sdx) > 40 && slides[to]) go(to);
+      else place();
     };
-    track.addEventListener('touchstart', (e) => { sx = e.touches[0].clientX; sdx = 0; swiping = true; }, { passive: true });
-    track.addEventListener('touchmove', (e) => { if (swiping) sdx = e.touches[0].clientX - sx; }, { passive: true });
+    track.addEventListener('touchstart', (e) => {
+      if (e.touches.length > 1) { swipeEnd(); return; }
+      sx = e.touches[0].clientX; sy = e.touches[0].clientY; sdx = 0; swiping = true;
+    }, { passive: true });
+    track.addEventListener('touchmove', (e) => {
+      if (!swiping) return;
+      sdx = e.touches[0].clientX - sx;
+      if (!dragging) {
+        // wait until the finger is clearly going sideways, not scrolling the page
+        if (Math.abs(sdx) < 8 || Math.abs(sdx) < Math.abs(e.touches[0].clientY - sy)) return;
+        dragging = true;
+        track.style.transition = 'none';
+      }
+      place(slides[i + stepFor(sdx)] ? sdx : sdx * 0.25);
+    }, { passive: true });
     track.addEventListener('touchend', swipeEnd);
     track.addEventListener('touchcancel', swipeEnd);
+
+    // switching language flips the row: hold the same project, without a slide across
+    new MutationObserver(() => {
+      track.style.transition = 'none';
+      place();
+      void track.offsetWidth;
+      track.style.transition = '';
+    }).observe(document.documentElement, { attributes: true, attributeFilter: ['dir'] });
 
     go(0);
   })();
@@ -4110,8 +4144,17 @@
       cur = i;
     };
 
+    const setPaused = (paused) => {
+      tst.classList.toggle('is-paused', paused);
+      label.setAttribute('data-en', paused ? 'Play reviews' : 'Pause reviews');
+      label.setAttribute('data-ar', paused ? 'تشغيل الآراء' : 'إيقاف الآراء مؤقتًا');
+      label.textContent = label.getAttribute(document.documentElement.lang === 'ar' ? 'data-ar' : 'data-en');
+    };
+    // a review the visitor picked stays up until they move on or press Play
+    const pick = (i, opts) => { setPaused(true); show(i, opts); };
+
     buttons.forEach((b, i) => {
-      b.addEventListener('click', () => show(i));
+      b.addEventListener('click', () => pick(i));
       b.addEventListener('animationend', () => { if (b.classList.contains('is-timing')) show(cur + 1); });
     });
     tabs.addEventListener('keydown', (e) => {
@@ -4126,10 +4169,10 @@
       else if (e.key === 'End') to = cards.length - 1;
       if (to === null) return;
       e.preventDefault();
-      show(to, { focus: true });
+      pick(to, { focus: true });
     });
-    document.getElementById('tstPrev').addEventListener('click', () => show(cur - 1));
-    document.getElementById('tstNext').addEventListener('click', () => show(cur + 1));
+    document.getElementById('tstPrev').addEventListener('click', () => pick(cur - 1));
+    document.getElementById('tstNext').addEventListener('click', () => pick(cur + 1));
 
     // hold the timer while someone is reading (pointer or focus on the stage) or it is off screen
     const holds = new Set();
@@ -4141,10 +4184,8 @@
     new IntersectionObserver(([e]) => hold('off', !e.isIntersecting)).observe(tst);
 
     toggle.addEventListener('click', () => {
-      const paused = tst.classList.toggle('is-paused');
-      label.setAttribute('data-en', paused ? 'Play reviews' : 'Pause reviews');
-      label.setAttribute('data-ar', paused ? 'تشغيل الآراء' : 'إيقاف الآراء مؤقتًا');
-      label.textContent = label.getAttribute(document.documentElement.lang === 'ar' ? 'data-ar' : 'data-en');
+      const paused = !tst.classList.contains('is-paused');
+      setPaused(paused);
       if (!paused) show(cur);   // start the line afresh on the current review
       else buttons[cur].classList.remove('is-timing');
     });
@@ -4462,6 +4503,7 @@
     stepNum.textContent = i + 1;
     stepBar.style.width = ((i + 1) / steps.length * 100) + '%';
     backBtn.hidden = i === 0;
+    formError.hidden = true;   // it is about the last send, not this question
     if (isLastStep()) { setSubmitLabel('Send', 'إرسال'); renderReview(); }
     else setSubmitLabel('Next', 'التالي');
     if (focus) {
@@ -4881,7 +4923,28 @@
     requestAnimationFrame(() => formSent.focus({ preventScroll: false }));
   };
 
-  const showError = (f) => {
+  // while an enquiry is on its way the answers are locked, so what is on screen
+  // is what was sent
+  const setBusy = (on) => {
+    submitBtn.disabled = on;
+    backBtn.disabled = on;
+    steps.forEach((s) => { s.disabled = on; });
+  };
+
+  // give up waiting after this long, so a stalled connection still gets a way out
+  const SEND_LIMIT = 15000;
+  const ERR_FAILED = ["We couldn't reach our server, so nothing has been sent yet.", 'تعذّر الوصول إلى الخادم، ولم يُرسل شيء بعد.'];
+  // it may have arrived: don't claim that it didn't
+  const ERR_TIMEOUT = ["This is taking too long, so we can't confirm it was sent. Please try again or use the link below.", 'استغرق الإرسال وقتًا طويلًا ولا يمكننا تأكيد وصوله. حاول مرة أخرى أو استخدم الرابط أدناه.'];
+  const setErrorMsg = (box, [en, arText]) => {
+    const p = box.querySelector('.form-error-msg');
+    p.setAttribute('data-en', en);
+    p.setAttribute('data-ar', arText);
+    p.textContent = currentLang === 'ar' ? arText : en;
+  };
+
+  const showError = (f, timedOut) => {
+    setErrorMsg(formError, timedOut ? ERR_TIMEOUT : ERR_FAILED);
     formErrorMail.href = mailtoHref(f);
     formError.hidden = false;
     // below the button, so often off-screen: bring it into view
@@ -4889,9 +4952,9 @@
     formError.focus({ preventScroll: true });
     formError.scrollIntoView({ block: 'center', behavior: 'smooth' });
     setSubmitLabel('Send', 'إرسال');
-    submitBtn.disabled = false;
-    backBtn.disabled = false;
-    say("We couldn't send that — nothing has been submitted yet.",
+    setBusy(false);
+    if (timedOut) say(...ERR_TIMEOUT);
+    else say("We couldn't send that — nothing has been submitted yet.",
         'تعذّر الإرسال — لم يُرسل شيء بعد.');
   };
 
@@ -4929,18 +4992,20 @@
 
   const postForm = (f) => {
     formError.hidden = true;
-    submitBtn.disabled = true;
-    backBtn.disabled = true;
+    setBusy(true);
     setSubmitLabel('Sending…', 'جارٍ الإرسال…');
     say('Sending your enquiry…', 'جارٍ إرسال طلبك…');
+    const stop = new AbortController();
+    const timer = setTimeout(() => stop.abort(), SEND_LIMIT);
     return fetch('/', {
       method: 'POST',
+      signal: stop.signal,
       headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
       body: new URLSearchParams(emailFields(f)).toString()
     }).then((res) => {
       if (!res.ok) throw new Error('form endpoint unavailable');
       showSent(f);
-    }).catch(() => showError(f));
+    }).catch(() => showError(f, stop.signal.aborted)).finally(() => clearTimeout(timer));
   };
 
   if (formRetry) formRetry.addEventListener('click', () => postForm(contactForm));
@@ -4950,8 +5015,7 @@
     formSent.hidden = true;
     contactForm.hidden = false;
     formError.hidden = true;
-    submitBtn.disabled = false;
-    backBtn.disabled = false;
+    setBusy(false);
     say('', '');
     showStep(0);
   });
@@ -5043,12 +5107,14 @@
       el.addEventListener('input', () => { if (el.getAttribute('aria-invalid') && el.checkValidity()) check(el); });
     });
 
+    const setSending = (on) => [send, name, phone, code, excel].forEach(el => { el.disabled = on; });
+
     form.addEventListener('submit', (e) => {
       e.preventDefault();
       const bad = [name, phone].filter(el => !check(el));
       if (bad.length) { bad[0].focus(); return; }
       error.hidden = true;
-      send.disabled = true;
+      setSending(true);
       setLabel('Sending…', 'جارٍ الإرسال…');
       tell('Sending your request…', 'جارٍ إرسال طلبك…');
       // the email's fields, named as in /forms.html; the link opens the chat in one tap
@@ -5062,8 +5128,11 @@
         'open-whatsapp': 'https://wa.me/' + tel.replace(/\D/g, '')
       };
       if (excel.value.trim()) fields['runs-on-excel'] = excel.value.trim();
+      const stop = new AbortController();
+      const timer = setTimeout(() => stop.abort(), SEND_LIMIT);
       fetch('/', {
         method: 'POST',
+        signal: stop.signal,
         headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
         body: new URLSearchParams(fields).toString()
       }).then((res) => {
@@ -5077,14 +5146,17 @@
         errorWa.href = 'https://wa.me/9613816405?text=' + encodeURIComponent(currentLang === 'ar'
           ? 'مرحبًا kaprera، اسمي ' + name.value + ' وأودّ مراجعة مجانية لعملياتنا.' + (runs ? ' نستخدم الإكسل اليوم في: ' + runs : '')
           : "Hi kaprera, I'm " + name.value + " and I'd like the free operations review." + (runs ? ' We run this on Excel today: ' + runs : ''));
+        const timedOut = stop.signal.aborted;
+        setErrorMsg(error, timedOut ? ERR_TIMEOUT : ERR_FAILED);
         error.hidden = false;
         error.tabIndex = -1;
         error.focus({ preventScroll: true });
         error.scrollIntoView({ block: 'center', behavior: 'smooth' });
-        send.disabled = false;
+        setSending(false);
         setLabel('Request my review', 'اطلب مراجعتي');
-        tell("We couldn't send that. Nothing has been sent yet.", 'تعذّر الإرسال، ولم يُرسل شيء بعد.');
-      });
+        if (timedOut) tell(...ERR_TIMEOUT);
+        else tell("We couldn't send that. Nothing has been sent yet.", 'تعذّر الإرسال، ولم يُرسل شيء بعد.');
+      }).finally(() => clearTimeout(timer));
     });
   })();
   const goReview = () => {
