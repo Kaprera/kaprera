@@ -1,6 +1,6 @@
 # kaprera — SEO Strategy & Runbook
 
-_Last updated: 2026-07-11 · Owner: Ibrahim · Site: https://kaprera.com (static HTML/CSS/JS on Netlify)_
+_Last updated: 2026-12-21 · Owner: Ibrahim · Site: https://kaprera.com (static HTML/CSS/JS on Netlify)_
 
 This is both the **strategy** (the *why*) and the **runbook** (the executable task list).
 Tasks are tagged **P0 / P1 / P2** by priority and **[code]** (I implement in the repo) or
@@ -10,10 +10,13 @@ Tasks are tagged **P0 / P1 / P2** by priority and **[code]** (I implement in the
 
 ## 1. Positioning & goals
 
-**What kaprera is:** a bilingual (EN/AR) digital agency in Beirut serving Lebanon + GCC/MENA.
-**Priority service to win:** web development (then design/UI-UX as the natural upsell).
-**Primary SEO goal (6 mo):** **local visibility** — own the map pack and page-1 organic for
-"web development / digital agency" + Beirut/Lebanon, and be discoverable for GCC work.
+**What kaprera is:** a custom software company in Beirut (EN/AR) that builds business systems
+to replace Excel sheets, WhatsApp orders and paperwork, serving Lebanon + GCC. Websites, landing
+pages and SEO are secondary services. No mobile apps: systems are web-based and work on phones.
+**Priority service to win:** custom software (business systems), then websites.
+**Primary SEO goal (6 mo):** **local visibility**: own the map pack and page-1 organic for
+"custom software / software company" + Beirut/Lebanon, and be discoverable for GCC work.
+_(Repositioned from "web development / digital agency" on 2026-10-16; keyword split set on 2026-12-21.)_
 
 ### Success metrics (KPIs)
 Track monthly in a simple sheet pulled from GSC + analytics (both already connected):
@@ -61,82 +64,56 @@ Tasks that only apply to B are marked **(B only)**.
 
 ## 3. Keyword strategy (target map)
 
-Group by intent. Lowercase brand tone is fine on-page; keywords below are for targeting.
+_Rewritten 2026-12-21. The July list targeted "web development / digital agency" and is retired
+(see git history for it)._
 
-### Local commercial (primary — highest priority)
-- web development company beirut / lebanon
-- web development agency lebanon
-- digital agency beirut / lebanon
-- website design company beirut / lebanon
-- ui ux design agency lebanon
-- ecommerce website development lebanon
+### The word rule: "custom software" for search, "system" for sentences
 
-### Regional (GCC expansion)
-- web development agency saudi arabia / uae _(leverage Bayader = .sa client)_
-- website design company gulf / mena
+| Where | Word |
+|---|---|
+| `<title>`, meta description, OG/Twitter, schema, GBP, Clutch, LinkedIn | **custom software** ("custom software company in Beirut") |
+| Service names (services panel, menu, schema `Service.name`) | **Custom software** / برمجيات مخصّصة |
+| Headlines and sentences about the client's problem | **system** ("one system for your orders, stock and reports") |
+| Arabic body copy | **نظام** in sentences; **شركة برمجيات مخصّصة** in title/meta |
 
-### Service + brand-adjacent (mid-funnel)
-- custom website development
-- high-performance / fast website development
-- brand and website design agency
-- next.js / modern website development lebanon _(only if you want to signal stack)_
+Why: buyers search "software company" and "custom software", but they describe what they want
+as "a system" (Arabic "نظام"), and copy in their own words converts better. "Custom software"
+alone also draws app-developer and job searches; the "system" copy filters those out.
+Avoid "digital agency", "solutions", "automation agency" (automation is a benefit keyword only).
 
-### Software (custom apps / SaaS — distinct from "web development")
-- software company beirut / lebanon _(also a candidate GBP primary category, §7)_
-- software development agency lebanon
-- custom software development lebanon _(Agri Pro platform, Zeevora SaaS)_
+### Target keywords → page
 
-### Arabic (B only)
-- شركة تطوير مواقع بيروت / لبنان · تصميم مواقع لبنان · وكالة رقمية بيروت
+**P** = primary (title / first lines), **S** = secondary (body, schema, alt). Search volumes for
+Lebanon are not yet measured: confirm in GSC / Keyword Planner and re-rank after 3 months.
 
-### Finalized shortlist (18) — keyword → page map
+| # | Keyword | Pri | Target page | Notes |
+|---|---|---|---|---|
+| 1 | custom software company beirut | P | Home | Title, meta, schema description |
+| 2 | software company lebanon | P | Home | Title/meta; GBP primary category candidate (§7) |
+| 3 | custom software development lebanon | P | Home + `cases/agripro/` | Schema `Service.name`, services panel |
+| 4 | software agency beirut | S | Home + `/about/` | About already uses it |
+| 5 | business management system lebanon | S | Home `#services` | "system" copy carries it |
+| 6 | order management system lebanon | S | Home + `cases/takkoush/` | Flower-shop orders case |
+| 7 | inventory / stock management system lebanon | S | Home + `cases/takkoush/` | |
+| 8 | replace excel / excel alternative | S | Home hero + `#problem` | H1 "Your business outgrew Excel." |
+| 9 | business automation lebanon | S | Home `#services`, `/faq/` | Benefit keyword, never the identity |
+| 10 | operations system for [industry] | S | each `cases/*` page | e.g. pest control (Agri Pro), events & payroll (Wafica), volunteers (Lebanese Spotlight) |
+| 11 | website design lebanon | S | Home `#services` | Secondary service |
+| 12 | شركة برمجيات مخصّصة بيروت / لبنان | P | `/ar/` | Title, meta |
+| 13 | نظام إدارة أعمال · نظام بديل الإكسل · نظام طلبات واتساب | S | `/ar/` | Arabic body copy |
 
-Locked target list. **P** = primary keyword for that URL (title/H1/first-paragraph
-priority); **S** = secondary (supported in body/schema/alt). Track all 15 in GSC and
-watch positions 11–20 first (best ROI). "Support today" = where the term is already
-reinforced on-page, so you can see the gap at a glance.
+**Applied 2026-12-21 (home + `/ar/`):** titles, meta descriptions, OG/Twitter, schema
+description, `knowsAbout`, `Service.name` and the services panel label now say custom software;
+the tagline and the visible sentences keep "system". Same day: `llms.txt` (identity lines),
+`/about/` title/meta/schema/lede, `/work/` meta, and the four system case studies (titles name
+the industry system for keyword #10; descriptions open "Custom software case study:"). Website
+cases (Oplinx, AL-Shamaa, Ana Arabia) keep their website titles. Still to do **[you]**: GBP
+category; `/faq/` title still says "custom business systems".
 
-| # | Keyword | Pri | Target page / section | Type | Support today |
-|---|---|---|---|---|---|
-| 1 | web development company beirut | P | Home — hero + `#services` (web-dev panel) | Local commercial | Title, services panel, "beirut, lebanon" eyebrow |
-| 2 | web development agency lebanon | P | Home — hero + `#services` | Local commercial | Title/meta, services copy |
-| 3 | digital agency beirut | P | Home — H1 / eyebrow / `<title>` | Local commercial | H1 brand line + title |
-| 4 | digital agency lebanon | S | Home — `<title>` / meta / footer | Local commercial | Meta description, footer |
-| 5 | website design company lebanon | P | Home — `#services` (design panel) | Local commercial | Design service panel |
-| 6 | ui ux design agency lebanon | S | Home — `#services` (UI/UX panel) | Local commercial | UI/UX panel + deliverable chips |
-| 7 | ecommerce website development lebanon | S | Home — `#services` | Local commercial | Web-dev panel (add ecommerce chip) |
-| 8 | web development agency saudi arabia | P | `cases/bayader/` + Home `areaServed` | Regional (GCC) | Bayader case (KSA client), schema areaServed |
-| 9 | website design company uae / gulf | S | `cases/bayader/` + Home regional copy | Regional (GCC) | areaServed = LB+SA+AE |
-| 10 | bilingual website development (ar/en) | P | `cases/ana-arabia/` + `/ar/` | Regional / niche | Ana Arabia case, `/ar/` page |
-| 11 | custom website development | P | `cases/agripro/` | Mid-funnel service | Agri Pro custom platform case |
-| 12 | fast / high-performance website development | S | Home hero subline + case results | Differentiator | CWV metrics in case results, hero subline |
-| 13 | next.js website development lebanon | S | Home — `#services` (web-dev copy) | Stack signal | Stack named (Next.js/Nuxt) in web-dev panel |
-| 14 | software company beirut / lebanon | P | Home — eyebrow / `#services` + schema | Local commercial | ⚠️ "software" 0× on home — gap |
-| 15 | software development agency lebanon | S | Home + `cases/agripro/` | Local commercial | Agri Pro platform (add "software" to home) |
-| 16 | custom software development lebanon | S | `cases/agripro/` + `zeevora/` | Mid-funnel service | Agri Pro platform, Zeevora SaaS (`SoftwareApplication`) |
-| 17 | شركة تطوير مواقع بيروت | P | `/ar/` — title / H1 | Arabic (B) | `/ar/` Arabic homepage |
-| 18 | تصميم مواقع لبنان · وكالة رقمية بيروت | S | `/ar/` — body / meta | Arabic (B) | `/ar/` Arabic copy + meta |
-
-**Notes on the map**
-- **One primary per URL** keeps title/H1 focused — the home page owns 5 primaries only
-  because they're near-synonyms (web dev × beirut/lebanon × digital agency); treat #1–3 as
-  the home page's real title-tag battle and let #4–7 live in body/services/schema.
-- **Regional keywords ride the case pages**, not the home page — Bayader (KSA) and Ana Arabia
-  (Riyadh Season, bilingual) are the genuine GCC proof, so they're the ranking surface for
-  #8–10 rather than stuffing "saudi arabia" onto a Beirut home page.
-- **Software is a distinct positioning**, not a synonym for web development — you build custom
-  web apps (Agri Pro) and partner a SaaS product (Zeevora). "Software company" is also a strong
-  **GBP primary/secondary category** candidate (§7), so #14–16 reinforce the map pack, not just organic.
-- **Gaps closed ([code], ✅ applied 2026-07-11 — EN + AR + /ar/):**
-  - #7 ✅ — added an "ecommerce" deliverable chip to the web-dev services panel (home + `/ar/`).
-  - #11 ✅ — Agri Pro hero now reads "custom operations platform" (eyebrow) + "custom, role-based
-    operations platform" (lede), putting "custom" in the H1-adjacent first lines.
-  - #14 ✅ — web-dev panel detail now names "custom software" ("…websites, web apps, and custom
-    software engineered to scale…") on the home page and `/ar/`; "software" is no longer 0× on home.
 - **GSC tracking:** add each phrase to a saved GSC filter / a tracking sheet; re-rank monthly (§10).
 
-- [x] **P1 [you+code]** — ✅ Keyword shortlist locked (18) and mapped keyword → page above.
-  **[you]:** add these 18 to your GSC/position-tracking sheet and capture baselines (§10).
+- [ ] **P1 [you]** — Add the 13 keywords above to GSC / the tracking sheet and capture baselines (§10).
+
 
 ---
 
@@ -289,9 +266,9 @@ leaders**. For the top 5 target keywords, note who ranks and why.
 
 | Keyword | Who ranks 1–3 | Their edge | Our gap → action |
 |---|---|---|---|
-| web development company beirut | | | |
-| digital agency lebanon | | | |
-| web design agency lebanon | | | |
+| custom software company beirut | | | |
+| software company lebanon | | | |
+| custom software development lebanon | | | |
 | _(add rest)_ | | | |
 
 ---
