@@ -1,11 +1,11 @@
 /* kaprera service worker — offline shell + smart caching */
-const VERSION = 'kaprera-v11';
+const VERSION = 'kaprera-v10';
 const PRECACHE = [
   '/',
   '/privacy-policy',
   '/careers',
   '/site.webmanifest',
-  '/cookies.js?v=2',
+  '/cookies.js',
   '/branding/logos/icon-rounded-192.png',
   '/branding/logos/icon-rounded-512.png',
   '/branding/logos/kaprera-icon-mark.webp',
