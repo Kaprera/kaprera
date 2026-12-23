@@ -445,49 +445,12 @@
     .btn:hover, .btn:hover svg { transform: none; }
   }
 
-  /* ── segmented theme / language switches: both options always visible,
-        the active one highlighted; state driven purely by the html
-        data-theme / lang attributes ── */
-  .theme-toggle, .lang-toggle {
-    display: inline-flex;
-    align-items: center;
-    gap: 2px;
-    height: 40px;
-    padding: 4px;
-    border-radius: 999px;
-    border: 1px solid color-mix(in srgb, var(--ink) 14%, transparent);
-    background: transparent;
-    cursor: pointer;
-    flex-shrink: 0;
-    font-family: 'Inter', system-ui, sans-serif;
-    transition: border-color .25s, transform .25s var(--ease);
-  }
-  .theme-toggle:hover, .lang-toggle:hover { border-color: var(--blue-text); }
-  .theme-toggle .seg, .lang-toggle .seg {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    width: 30px; height: 30px;
-    border-radius: 50%;
-    color: var(--muted);
-    font-weight: 600;
-    font-size: 13px;
-    transition: background-color .25s, color .25s;
-  }
-  .lang-toggle .seg { width: auto; min-width: 30px; padding: 0 6px; }
-  .lang-toggle .seg.ar { padding-bottom: 3px; }
-  html:not([data-theme="dark"]) .theme-toggle .seg.sun,
-  html[data-theme="dark"] .theme-toggle .seg.moon,
-  html:not([lang="ar"]) .lang-toggle .seg.en,
-  html[lang="ar"] .lang-toggle .seg.ar { background: var(--blue-fill); color: #fff; }
-
   /* ── arabic / rtl ── */
   html[lang="ar"] body { font-family: 'Cairo', system-ui, -apple-system, sans-serif; }
-  html[lang="ar"] .mono, html[lang="ar"] .label, html[lang="ar"] .chip, html[lang="ar"] form label, html[lang="ar"] .cs-block .h, html[lang="ar"] .cs-specs .k, html[lang="ar"] .cs-note, html[lang="ar"] .lang-toggle {
+  html[lang="ar"] .mono, html[lang="ar"] .label, html[lang="ar"] .chip, html[lang="ar"] form label, html[lang="ar"] .cs-block .h, html[lang="ar"] .cs-specs .k, html[lang="ar"] .cs-note {
     font-family: 'Cairo', system-ui, sans-serif;
   }
   /* keep latin brand mark / numerals monospaced */
-  html[lang="ar"] .brand .mark,
   html[lang="ar"] .label .num { font-family: 'JetBrains Mono', monospace; }
   /* arabic service labels/chips use Cairo (mono can't render arabic) */
   html[lang="ar"] .svc-eyebrow,
@@ -499,127 +462,6 @@
   html[lang="ar"] .slider .nav.prev { left: auto; right: 12px; }
   html[lang="ar"] .slider .nav.next { right: auto; left: 12px; }
   html[lang="ar"] .slider .nav svg { transform: scaleX(-1); }  /* mirror chevrons to match flipped positions */
-
-  /* ── nav — a pill floating over the page, not a bar pinned to the edge ── */
-  header.nav {
-    position: fixed; inset: 0 0 auto 0; z-index: 60;
-    padding: 24px 20px 0;
-    transition: padding .3s var(--ease);
-  }
-  .nav-inner {
-    position: relative;
-    display: flex; align-items: center; justify-content: space-between;
-    width: 100%; max-width: var(--maxw); margin: 0 auto;
-    height: 64px; padding: 0 8px 0 24px;
-    border-radius: 999px;
-    /* the fill and the edge sit on the pill itself, and it carries no
-       backdrop-filter: a fixed bar with one behaves badly in Safari, which is
-       what turned this pill into a blue bar and then made it vanish on
-       scroll. Near-opaque instead of frosted, so it reads the same anywhere */
-    background: rgba(255,255,255,0.96);
-    box-shadow:
-      inset 0 1px 0 rgba(255,255,255,0.5),
-      0 0 0 1px rgba(10,10,10,0.08),
-      0 14px 32px -22px rgba(10,10,10,0.45);
-    transition: height .3s var(--ease), background-color .3s var(--ease), box-shadow .3s var(--ease);
-  }
-  html[lang="ar"] .nav-inner { padding: 0 24px 0 9px; }
-  html[data-theme="dark"] .nav-inner {
-    background: rgba(11,18,32,0.96);
-    box-shadow:
-      inset 0 1px 0 rgba(255,255,255,0.06),
-      0 0 0 1px rgba(255,255,255,0.1),
-      0 16px 36px -24px rgba(0,0,0,0.7);
-  }
-  header.nav.scrolled { padding-top: 10px; }
-  header.nav.scrolled .nav-inner {
-    height: 58px; background: #fff;
-    box-shadow:
-      inset 0 1px 0 rgba(255,255,255,0.5),
-      0 0 0 1px rgba(10,10,10,0.1),
-      0 18px 40px -24px rgba(10,10,10,0.55);
-  }
-  html[data-theme="dark"] header.nav.scrolled .nav-inner { background: #0b1220; }
-  /* the CTA sits 9px inside the pill on every edge, so the two rounded ends
-     stay concentric instead of the button crowding the right cap */
-  .nav-inner .btn { padding: 10px 20px; }
-
-  .brand {
-    display: inline-flex;
-    align-items: baseline;
-    gap: 6px;
-    font-weight: 600;
-    font-size: 20px;
-    letter-spacing: -0.02em;
-  }
-  .brand .mark {
-    font-family: 'JetBrains Mono', monospace;
-    color: var(--blue);
-    font-weight: 500;
-  }
-  /* horizontal wordmark (transparent png, swapped per theme, no card) */
-  .brand-logo {
-    display: block;
-    height: 30px;
-    aspect-ratio: 640 / 140;
-    background: url('/branding/logos/kaprera-wordmark-dark.webp') center / contain no-repeat;
-    transition: height .3s var(--ease);
-  }
-  html[data-theme="dark"] .brand-logo {
-    background-image: url('/branding/logos/kaprera-wordmark-light.webp');
-  }
-  header.nav.scrolled .brand-logo { height: 26px; }
-
-  .nav-links {
-    display: flex;
-    align-items: center;
-    /* tighter on small laptops, so five links still sit on one line */
-    gap: clamp(16px, 2.4vw, 32px);
-  }
-  /* on desktop the panel is invisible to layout, so links sit straight in the bar */
-  .nav-panel { display: contents; }
-  .nav-utils { display: contents; }
-  .nav-links a.link {
-    font-size: 15px;
-    white-space: nowrap;
-
-    color: var(--ink);
-    position: relative;
-    transition: color .2s;
-  }
-  .nav-links a.link::after {
-    content: "";
-    position: absolute;
-    left: 0; bottom: -6px;
-    width: 0; height: 2px;
-    background: var(--blue);
-    transition: width .25s var(--ease);
-  }
-  .nav-links a.link:hover { color: var(--blue-text); }
-  .nav-links a.link:hover::after { width: 100%; }
-  /* the section in view */
-  .nav-links a.link.is-current { color: var(--blue-text); }
-  .nav-links a.link.is-current::after { width: 100%; }
-
-  .menu-btn {
-    display: none;
-    flex-direction: column;
-    gap: 4px;
-    background: none;
-    border: none;
-    cursor: pointer;
-    padding: 8px;
-    min-width: 44px; min-height: 44px;
-    align-items: center; justify-content: center;
-  }
-  .menu-btn span {
-    width: 24px; height: 2px;
-    background: var(--ink);
-    transition: transform .3s var(--ease), opacity .2s;
-  }
-  .menu-btn.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
-  .menu-btn.open span:nth-child(2) { opacity: 0; }
-  .menu-btn.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
 
   /* ── hero ── */
   .hero { padding: 180px 0 40px; position: relative; overflow: hidden; }
@@ -695,22 +537,13 @@
   .btn-wa:hover { background: #0f5c33; }
   .btn-white { background: #fff; color: var(--navy); }
   .btn-white:hover { background: #eaf7fc; box-shadow: none; }
-  .btn-white .wa-ic, .nav-wa .wa-ic { color: #14713f; }
-  html[data-theme="dark"] .nav-wa .wa-ic { color: #3ecb7c; }
+  .btn-white .wa-ic { color: #14713f; }
   .btn-line, .hero.is-colored .btn-line { color: #fff; border-color: rgba(255,255,255,0.6); background: transparent; }
   .btn-line:hover { border-color: #fff; background: rgba(255,255,255,0.12); }
   .btn:focus-visible { outline: 2px solid var(--blue); outline-offset: 3px; }
   .hero-copy .btn:focus-visible, .cta-band .btn:focus-visible, footer .btn:focus-visible { outline-color: #fff; }
   html[lang="ar"] .btn .wa-ic, html[lang="ar"] .btn:hover .wa-ic { transform: none; }
   .btn:hover .wa-ic { transform: none; }
-  @media (min-width: 861px) {
-    .nav-inner .nav-wa { width: 44px; height: 44px; padding: 0; margin-inline-end: -10px; }
-    .nav-wa-t { display: none; }
-  }
-  /* the dark-mode switch lives in the footer (and the phone menu), so the bar keeps room for its links */
-  @media (min-width: 861px) { .nav-links .nav-theme { display: none; } }
-  @media (min-width: 861px) and (max-width: 1140px) { .nav-links .link-wide { display: none; } }
-  @media (min-width: 861px) and (max-width: 1020px) { .nav-links a.link[href="/contact/"] { display: none; } }
 
   /* clients */
   .clients { border-top: 1px solid var(--hair); padding: 32px 0 32px; }
@@ -1509,11 +1342,6 @@
     .hero-review { display: inline-flex; }
     #seeWork { display: none; }
   }
-  @media (min-width: 861px) {
-    .nav-links a.link, .back-link { padding: 8px 0; }
-    .nav-links a.link::after { bottom: 2px; }
-  }
-  header.nav .brand { padding: 12px 0; }
 
   /* ── modal ── */
   .modal-backdrop {
@@ -1693,62 +1521,7 @@
     .hero { padding: 138px 0 40px; }
     .hero:not(.work-band) { padding-bottom: 0; }
     .hero.work-band { padding: 64px 0 36px; }
-    .menu-btn { display: flex; position: relative; z-index: 101; }
-    .menu-btn.open span { background: #fff; }  /* X stays visible over the dark scrim */
-    /* nav becomes a dimmed backdrop holding a centered card (like the case modal) */
-    .nav-links {
-      position: fixed;
-      inset: 0;
-      z-index: 100;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 0;
-      padding: 24px;
-      background: rgba(10,10,10,0.55);
-      backdrop-filter: blur(4px);
-      -webkit-backdrop-filter: blur(4px);
-      opacity: 0;
-      pointer-events: none;
-      /* visibility (not opacity alone) is what takes the links out of the tab
-         order — without it every control stays focusable behind a closed menu */
-      visibility: hidden;
-      transition: opacity .3s var(--ease), visibility 0s linear .3s;
-    }
-    .nav-links.open {
-      opacity: 1;
-      pointer-events: auto;
-      visibility: visible;
-      transition: opacity .3s var(--ease), visibility 0s;
-    }
-    .nav-panel {
-      display: flex;
-      flex-direction: column;
-      align-items: stretch;
-      gap: 0;
-      width: 100%;
-      max-width: 340px;
-      max-height: 86vh;
-      overflow-y: auto;
-      background: var(--white);
-      border-radius: 20px;
-      padding: 16px 24px 24px;
-      box-shadow: 0 30px 80px rgba(0,0,0,0.35);
-      transform: translateY(24px) scale(0.98);
-      transition: transform .35s var(--ease);
-    }
-    .nav-links.open .nav-panel { transform: translateY(0) scale(1); }
-    .nav-panel a.link {
-      font-size: 18px; font-weight: 500; padding: 16px 2px;
-      border-bottom: 1px solid var(--hair);
-    }
-    .nav-panel a.link:last-of-type { border-bottom: 0; }
-    .nav-utils {
-      display: flex;
-      gap: 10px;
-      margin-top: 20px;
-    }
-    .nav-panel .btn { width: 100%; margin-top: 16px; }
+
     /* the hero on phones: the copy wraps over many short lines, so it
        needs looser leading and bigger gaps between title, subline and CTAs */
     .hero h1 { line-height: 1.14; margin-bottom: 32px; }
@@ -1997,6 +1770,7 @@
 <link rel="stylesheet" href="/motion.css?v=10" media="print" onload="this.media='all'" />
 <noscript><link rel="stylesheet" href="/motion.css?v=10" /></noscript>
 <script src="/motion.js?v=10" defer></script>
+<link rel="stylesheet" href="/header.css?v=1" />
 <link rel="stylesheet" href="/footer.css?v=1" />
 </head>
 <body>

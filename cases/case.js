@@ -27,7 +27,6 @@
 
   var applyLang = function (lang) {
     var ar = lang === 'ar';
-    if (ar && window.loadArabicFont) window.loadArabicFont();
     currentLang = lang;
     root.lang = lang;
     root.dir = ar ? 'rtl' : 'ltr';
