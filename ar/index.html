@@ -1246,6 +1246,19 @@
     .tst.is-stage .tst-card, .tst.is-stage .tst-card .tst-quote, .tst.is-stage .tst-card .tst-by { transform: none; transition: none; }
   }
 
+  /* where else to check us: one quiet row under the reviews */
+  .find-us { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 12px; margin-top: 40px; padding-top: 32px; border-top: 1px solid var(--hair); }
+  .find-us-h { margin: 0; margin-inline-end: 8px; font-size: 15px; color: var(--muted); }
+  .find-us ul { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin: 0; padding: 0; list-style: none; }
+  .find-us a { display: flex; align-items: center; min-height: 44px; padding: 8px 20px; border: 1px solid var(--hair); border-radius: 999px; font-size: 15px; font-weight: 600; color: var(--ink); transition: color .2s, border-color .2s; }
+  .find-us a:hover { color: var(--blue-text); border-color: var(--blue); }
+  @media (max-width: 860px) {
+    .find-us { flex-direction: column; gap: 16px; }
+    .find-us-h { margin-inline-end: 0; }
+    .find-us ul { display: grid; grid-template-columns: 1fr 1fr; width: 100%; }
+    .find-us a { justify-content: center; }
+  }
+
   /* avatars that show a client logo instead of an initial. Keep a clean white
      disc so the logo stays legible in light and dark */
   .tst-avatar.has-logo { position: relative; background: #fff; padding: 0; overflow: hidden; }
@@ -2425,6 +2438,15 @@
         </div>
       </div>
 
+      <div class="find-us">
+        <p class="find-us-h" id="findUs" data-en="Find us on" data-ar="تجدنا أيضًا على">تجدنا أيضًا على</p>
+        <ul aria-labelledby="findUs">
+          <li><a href="https://maps.app.goo.gl/FgrLoNPAuS2yuZto6" target="_blank" rel="noopener">Google</a></li>
+          <li><a href="https://clutch.co/profile/kaprera-0" target="_blank" rel="noopener">Clutch</a></li>
+          <li><a href="https://www.goodfirms.co/company/kaprera" target="_blank" rel="noopener">GoodFirms</a></li>
+          <li><a href="https://www.designrush.com/agency/profile/kaprera" target="_blank" rel="noopener">DesignRush</a></li>
+        </ul>
+      </div>
     </div>
   </section>
 

@@ -14,7 +14,7 @@
 - Location: Beirut, Lebanon (works remotely with clients in Lebanon, Saudi Arabia, the UAE and the GCC)
 - Founder: Ibrahim Hussein (Founder), who leads every project from the first call to launch
 - Clients include: Agri Pro Services, Lebanese Spotlight, Takkoush Flowers, Wafica Design, Oplinx Solutions, AL-Shamaa Engineering
-- Reviews: five 5-star client reviews on kaprera.com
+- Reviews: six 5-star client reviews on kaprera.com
 - Services: custom software development: business systems (replace Excel, WhatsApp orders and paperwork), business process automation, order and stock management, CRM, dashboards and automatic reports, MVP development for startups, web apps, websites and landing pages (SEO included)
 - Does NOT build: native mobile apps (iOS/Android). Systems are web-based and work on any phone in the browser.
 - Speed: first working version (MVP) in 1 week, full custom system in 3 weeks
@@ -84,7 +84,7 @@ WhatsApp or call +961 3 816 405, email info@kaprera.com, or book a call on kapre
 Three things: we build around how your team already works instead of forcing a ready-made tool on you, we move fast (a first version in 1 week, a full system in 3), and you get a fixed quote before any work starts.
 
 **What do clients say about kaprera?**  
-kaprera has five 5-star reviews on its website from clients including Agri Pro Services, Lebanese Spotlight, Oplinx Solutions, AL-Shamaa Engineering and Takkoush Flowers. Zainab Nahouli, CEO of Agri Pro Services, said: "They built a complex, custom system for our pest control services with exceptional speed and efficiency."
+kaprera has six 5-star reviews on its website, from Takkoush Flowers, Wafica Design, Agri Pro Services, Lebanese Spotlight, Oplinx Solutions and AL-Shamaa Engineering. Zainab Nahouli, CEO of Agri Pro Services, said: "They built a complex, custom system for our pest control services with exceptional speed and efficiency."
 
 ### Custom systems
 
