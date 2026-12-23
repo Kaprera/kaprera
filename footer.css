@@ -1,5 +1,5 @@
 /* ── footer ── one stylesheet for every page. The markup is written once, in
-   index.html; `python3 scripts/sync-footer.py` copies it everywhere else.
+   index.html; `python3 scripts/sync-layout.py` copies it everywhere else.
 
    A solid band in the brand blue, the same in both themes: it is the identity
    colour, not a surface that follows the theme. Everything in here is plain

@@ -1,0 +1,240 @@
+/* ── header ── one stylesheet for every page. The markup is written once, in
+   index.html; `python3 scripts/sync-layout.py` copies it everywhere else.
+   Load it after the page's own styles and before /footer.css. */
+
+/* Arabic, self-hosted; the files are fetched only when Arabic text is on the page */
+@font-face { font-family: 'Cairo'; font-style: normal; font-weight: 400 900; font-display: swap; src: url('/fonts/cairo-arabic.woff2') format('woff2'); unicode-range: U+0600-06FF, U+0750-077F, U+0870-0891, U+0897-08E1, U+08E3-08FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FE74, U+FE76-FEFC, U+102E0-102FB, U+10E60-10E7E, U+10EC2-10EC7, U+10EC9-10EEE, U+10EF0-10EFF, U+1EE00-1EE03, U+1EE05-1EE1F, U+1EE21-1EE22, U+1EE24, U+1EE27, U+1EE29-1EE32, U+1EE34-1EE37, U+1EE39, U+1EE3B, U+1EE42, U+1EE47, U+1EE49, U+1EE4B, U+1EE4D-1EE4F, U+1EE51-1EE52, U+1EE54, U+1EE57, U+1EE59, U+1EE5B, U+1EE5D, U+1EE5F, U+1EE61-1EE62, U+1EE64, U+1EE67-1EE6A, U+1EE6C-1EE72, U+1EE74-1EE77, U+1EE79-1EE7C, U+1EE7E, U+1EE80-1EE89, U+1EE8B-1EE9B, U+1EEA1-1EEA3, U+1EEA5-1EEA9, U+1EEAB-1EEBB, U+1EEF0-1EEF1; }
+@font-face { font-family: 'Cairo'; font-style: normal; font-weight: 400 900; font-display: swap; src: url('/fonts/cairo-latin.woff2') format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: 'Cairo'; font-style: normal; font-weight: 400 900; font-display: swap; src: url('/fonts/cairo-latin-ext.woff2') format('woff2'); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+
+/* ── shared with the footer: the wordmark and the switches ── */
+.brand { display: inline-flex; align-items: baseline; flex-shrink: 0; text-decoration: none; }
+/* horizontal wordmark (transparent webp, swapped per theme) */
+.brand-logo {
+  display: block;
+  height: 30px;
+  aspect-ratio: 640 / 140;
+  background: url('/branding/logos/kaprera-wordmark-dark.webp') center / contain no-repeat;
+}
+
+/* segmented theme / language switches: both options always visible, the active
+   one highlighted; state driven purely by the html data-theme / lang attributes */
+.theme-toggle, .lang-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  height: 40px;
+  margin: 0;
+  padding: 4px;
+  border-radius: 999px;
+  border: 1px solid color-mix(in srgb, var(--ink) 14%, transparent);
+  background: transparent;
+  cursor: pointer;
+  flex-shrink: 0;
+  font-family: 'Inter', system-ui, sans-serif;
+  transition: border-color .25s;
+}
+.theme-toggle:hover, .lang-toggle:hover { border-color: var(--blue-text); }
+.theme-toggle .seg, .lang-toggle .seg {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px; height: 30px;
+  border-radius: 50%;
+  color: var(--muted);
+  font-weight: 600;
+  font-size: 13px;
+  transition: background-color .25s, color .25s;
+}
+.theme-toggle svg { width: 15px; height: 15px; }
+.lang-toggle .seg { width: auto; min-width: 30px; padding: 0 6px; }
+.lang-toggle .seg.ar { padding-bottom: 3px; }
+html:not([data-theme="dark"]) .theme-toggle .seg.sun,
+html[data-theme="dark"] .theme-toggle .seg.moon,
+html:not([lang="ar"]) .lang-toggle .seg.en,
+html[lang="ar"] .lang-toggle .seg.ar { background: var(--blue-fill); color: #fff; }
+html[lang="ar"] .lang-toggle { font-family: 'Cairo', system-ui, sans-serif; }
+
+/* ── the bar — a pill floating over the page, not pinned to the edge ── */
+header.nav {
+  position: fixed; inset: 0 0 auto 0; z-index: 60;
+  margin: 0;
+  padding: 24px 20px 0;
+  /* pinned, because the pages set different base text */
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  font-size: 16px;
+  line-height: 1.5;
+  color: var(--ink);
+  pointer-events: none;   /* the strip around the pill never blocks the page */
+  transition: padding .3s var(--ease);
+}
+html[lang="ar"] header.nav { font-family: 'Cairo', system-ui, -apple-system, sans-serif; }
+header.nav .nav-inner {
+  pointer-events: auto;
+  position: relative;
+  display: flex; align-items: center; justify-content: space-between;
+  width: 100%; max-width: 1180px; margin: 0 auto;
+  height: 64px; padding: 0 8px 0 24px;
+  border-radius: 999px;
+  /* the fill and the edge sit on the pill itself, and it carries no
+     backdrop-filter: a fixed bar with one behaves badly in Safari, which is
+     what turned this pill into a blue bar and then made it vanish on
+     scroll. Near-opaque instead of frosted, so it reads the same anywhere */
+  background: rgba(255,255,255,.96);
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,.5),
+    0 0 0 1px rgba(10,10,10,.08),
+    0 14px 32px -22px rgba(10,10,10,.45);
+  transition: height .3s var(--ease), background-color .3s var(--ease), box-shadow .3s var(--ease);
+}
+html[lang="ar"] header.nav .nav-inner { padding: 0 24px 0 8px; }
+html[data-theme="dark"] header.nav .nav-inner {
+  background: rgba(11,18,32,.96);
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,.06),
+    0 0 0 1px rgba(255,255,255,.1),
+    0 16px 36px -24px rgba(0,0,0,.7);
+}
+header.nav.scrolled { padding-top: 10px; }
+header.nav.scrolled .nav-inner {
+  height: 58px; background: #fff;
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,.5),
+    0 0 0 1px rgba(10,10,10,.1),
+    0 18px 40px -24px rgba(10,10,10,.55);
+}
+html[data-theme="dark"] header.nav.scrolled .nav-inner {
+  background: #0b1220;
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,.06),
+    0 0 0 1px rgba(255,255,255,.1),
+    0 16px 36px -24px rgba(0,0,0,.7);
+}
+
+header.nav .brand { padding: 12px 0; }
+header.nav .brand-logo { transition: height .3s var(--ease); }
+html[data-theme="dark"] header.nav .brand-logo { background-image: url('/branding/logos/kaprera-wordmark-light.webp'); }
+header.nav.scrolled .brand-logo { height: 26px; }
+
+/* ── links ── on desktop the panel is invisible to layout, so they sit
+   straight in the bar; the gap tightens so all five stay on one line */
+header.nav .nav-links { display: flex; align-items: center; gap: clamp(16px, 2.4vw, 32px); }
+header.nav :is(.nav-panel, .nav-utils) { display: contents; }
+header.nav a.link {
+  position: relative;
+  font-size: 15px;
+  white-space: nowrap;
+  text-decoration: none;
+  color: var(--ink);
+  transition: color .2s;
+}
+header.nav a.link::after {
+  content: "";
+  position: absolute;
+  left: 0; bottom: -6px;
+  width: 0; height: 2px;
+  background: var(--blue);
+  transition: width .25s var(--ease);
+}
+/* aria-current: this page, Case Studies on a case page, or the section in view */
+header.nav a.link:is(:hover, [aria-current]) { color: var(--blue-text); }
+header.nav a.link:is(:hover, [aria-current])::after { width: 100%; }
+
+/* ── buttons ── */
+header.nav .btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  padding: 10px 20px;
+  border: 1px solid transparent; border-radius: 999px;
+  font-size: 15px; font-weight: 600;
+  white-space: nowrap; text-decoration: none;
+  cursor: pointer;
+  transition: background .2s, color .2s, border-color .2s;
+}
+header.nav .btn:hover { transform: none; box-shadow: none; }
+header.nav .btn-primary { background: var(--blue-fill); color: #fff; }
+header.nav .btn-primary:hover { background: #006a93; }
+header.nav .btn-primary svg { width: 16px; height: 16px; transition: transform .3s var(--ease); }
+header.nav .btn-primary:hover svg { transform: translateX(4px); }
+html[lang="ar"] header.nav .btn-primary svg { transform: scaleX(-1); }   /* arrow points the rtl way */
+html[lang="ar"] header.nav .btn-primary:hover svg { transform: scaleX(-1) translateX(4px); }
+header.nav .nav-wa { background: transparent; color: var(--ink); border-color: var(--hair); }
+header.nav .nav-wa:hover { color: var(--blue-text); border-color: var(--blue); }
+/* WhatsApp green is reserved for its glyph, which is never mirrored */
+:is(html, html[lang="ar"]) header.nav .btn .wa-ic { width: 18px; height: 18px; color: #14713f; transform: none; }
+html[data-theme="dark"] header.nav .btn .wa-ic { color: #3ecb7c; }
+header.nav :is(.brand, a.link, .menu-btn) { border-radius: 3px; }   /* the focus ring's corners */
+header.nav :focus-visible { outline: 2px solid var(--blue); outline-offset: 3px; }
+
+/* ── hamburger — mobile only ── */
+header.nav .menu-btn {
+  display: none;
+  flex-direction: column; align-items: center; justify-content: center;
+  gap: 5px;   /* with 2px bars, the 7px the open state moves them by */
+  min-width: 44px; min-height: 44px;
+  margin: 0; padding: 8px;
+  background: none; border: none;
+  cursor: pointer;
+}
+header.nav .menu-btn span {
+  width: 24px; height: 2px;
+  background: var(--ink);
+  transition: transform .3s var(--ease), opacity .2s;
+}
+header.nav .menu-btn.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+header.nav .menu-btn.open span:nth-child(2) { opacity: 0; }
+header.nav .menu-btn.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+body.no-scroll { overflow: hidden; }
+
+@media (min-width: 861px) {
+  header.nav a.link { padding: 8px 0; }
+  header.nav a.link::after { bottom: 2px; }
+  header.nav .nav-wa { width: 44px; height: 44px; padding: 0; margin-inline-end: -10px; }
+  header.nav .nav-wa-t { display: none; }
+  /* the dark-mode switch lives in the footer (and the phone menu), so the bar
+     keeps room for its links */
+  header.nav .nav-theme { display: none; }
+}
+@media (min-width: 861px) and (max-width: 1140px) { header.nav .link-wide { display: none; } }
+@media (min-width: 861px) and (max-width: 1020px) { header.nav a.link[href="/contact/"] { display: none; } }
+
+/* ── phones: the links become a dimmed backdrop holding a centred card ── */
+@media (max-width: 860px) {
+  header.nav .menu-btn { display: flex; position: relative; z-index: 101; }
+  header.nav .menu-btn.open span { background: #fff; }   /* X stays visible over the dark scrim */
+  header.nav .nav-links {
+    position: fixed; inset: 0; z-index: 100;
+    justify-content: center; gap: 0;
+    padding: 24px;
+    background: rgba(10,10,10,.55);
+    -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px);
+    /* visibility (not opacity alone) is what takes the links out of the tab
+       order — without it every control stays focusable behind a closed menu */
+    opacity: 0; pointer-events: none; visibility: hidden;
+    transition: opacity .3s var(--ease), visibility 0s linear .3s;
+  }
+  header.nav .nav-links.open {
+    opacity: 1; pointer-events: auto; visibility: visible;
+    transition: opacity .3s var(--ease), visibility 0s;
+  }
+  header.nav .nav-panel {
+    display: flex; flex-direction: column; align-items: stretch;
+    width: 100%; max-width: 340px; max-height: 86vh; overflow-y: auto;
+    padding: 16px 24px 24px;
+    border-radius: 20px;
+    background: #fff;
+    box-shadow: 0 30px 80px rgba(0,0,0,.35);
+    transform: translateY(24px) scale(.98);
+    transition: transform .35s var(--ease);
+  }
+  html[data-theme="dark"] header.nav .nav-panel { background: #0b1220; }
+  header.nav .nav-links.open .nav-panel { transform: translateY(0) scale(1); }
+  header.nav a.link { padding: 16px 2px; font-size: 18px; font-weight: 500; border-bottom: 1px solid var(--hair); }
+  header.nav a.link:last-of-type { border-bottom: 0; }
+  header.nav .nav-utils { display: flex; gap: 10px; margin-top: 20px; }
+  header.nav .nav-panel .btn { width: 100%; margin-top: 16px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  header.nav .btn-primary:hover svg { transform: none; }
+  html[lang="ar"] header.nav .btn-primary:hover svg { transform: scaleX(-1); }
+}

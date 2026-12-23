@@ -68,36 +68,9 @@ html[lang="ar"] :is(.t, main h1, #contact .title) em { font-style: normal; font-
 .band .btn-ghost:hover { border-color: #fff; background: rgba(255,255,255,.12); }
 .band :focus-visible { outline-color: #fff; }
 
-/* ── the menu, the same on every page ── it keeps its height while the pill
-   condenses, so nothing below it moves */
-header.nav { height: 88px; margin-bottom: -88px; pointer-events: none; }
-header.nav .nav-inner { pointer-events: auto; }
-html[data-theme="dark"] header.nav .nav-inner, html[data-theme="dark"] header.nav.scrolled .nav-inner { background: #0b1220; }
-.nav-links { gap: 28px; }
-.nav-links .nav-wa { border-color: var(--hair); color: var(--ink); }
-.nav-wa .wa-ic { color: #14713f; }
-html[data-theme="dark"] .nav-wa .wa-ic { color: #3ecb7c; }
-.nav-cta:hover { transform: none; background: #006a93; box-shadow: none; }
-.menu-btn { min-width: 44px; min-height: 44px; align-items: center; justify-content: center; }
-@media (min-width: 861px) {
-  .nav-inner .nav-wa { width: 44px; height: 44px; padding: 0; margin-inline-end: -12px; justify-content: center; }
-  .nav-wa-t, .nav-links .nav-theme { display: none; }
-}
-@media (min-width: 861px) and (max-width: 1140px) { .nav-links .link-wide { display: none; } }
-@media (min-width: 861px) and (max-width: 1020px) { .nav-links a.link[href$="contact"], .nav-links a.link[href="/contact/"] { display: none; } }
-@media (max-width: 860px) { .nav-panel .nav-wa { width: 100%; margin-top: 16px; justify-content: center; } }
-
-.theme-toggle svg { width: 15px; height: 15px; }
-
-@media (min-width: 861px) {
-  .nav-links a.link, .back-link { padding: 8px 0; }
-  .nav-links a.link::after { bottom: 2px; }
-}
-header.nav .brand { padding: 12px 0; }
-
 /* ── buttons ── flat pills */
 .btn { justify-content: center; border-radius: 999px; padding: 12px 24px; }
-.btn:hover, .theme-toggle:hover, .lang-toggle:hover { transform: none; }
+.btn:hover { transform: none; }
 .btn svg { transition: transform .3s var(--ease); }
 .btn-primary:hover { background: #006a93; box-shadow: none; }
 #contact .btn:hover { transform: none; box-shadow: none; }
