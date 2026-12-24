@@ -19,7 +19,7 @@
 - Does NOT build: native mobile apps (iOS/Android). Systems are web-based and work on any phone in the browser.
 - Speed: first working version (MVP) in 1 week, full custom system in 3 weeks
 - Pricing: fixed quote after a short discovery call, before any work starts
-- Languages: Arabic and English, with full right-to-left support
+- Languages: Arabic and English
 - Contact: WhatsApp/phone +961 3 816 405 · info@kaprera.com · https://kaprera.com
 - Instagram: https://www.instagram.com/kaprera_agency/ · X: https://x.com/kaprera_agency · Threads: https://www.threads.com/@kaprera_agency · Facebook: https://www.facebook.com/share/1MnMbT8nhp/ · LinkedIn: https://www.linkedin.com/company/kaprera/ · Clutch: https://clutch.co/profile/kaprera-0
 
@@ -75,7 +75,7 @@ No. kaprera is a custom software company. We build systems, MVPs and websites. S
 No. We build web-based systems and web apps that open in any browser, on a computer or a phone, so your team can use them anywhere without installing anything. We do not build native iOS or Android apps.
 
 **What languages does kaprera work in?**  
-Arabic and English. Systems and websites can be fully bilingual, with proper right-to-left (RTL) support for Arabic.
+Arabic and English. Systems and websites can be in both languages, and the Arabic reads naturally from right to left.
 
 **How can I contact kaprera?**  
 WhatsApp or call +961 3 816 405, email info@kaprera.com, or book a call on kaprera.com. On Instagram we are @kaprera_agency.
@@ -128,7 +128,7 @@ Yes. Technicians and field teams fill in visit or inspection reports on their ph
 Yes. Unlike a spreadsheet, a system checks each entry, for example against stock levels or price lists, and flags mistakes like typing 120 instead of 12 before they reach a customer.
 
 **Can a system work in Arabic?**  
-Yes. Systems can be in Arabic, English or both, with full right-to-left layout for Arabic.
+Yes. Systems can be in Arabic, English or both, so each person on your team works in the language they prefer.
 
 **What kinds of businesses use kaprera systems?**  
 Service companies, shops, distributors, NGOs, consultancies and engineering firms: any business that runs on spreadsheets, chat groups and paperwork and has outgrown them.
@@ -269,16 +269,19 @@ Every landing page is set up and checked before launch: it opens fast on any pho
 Yes. Quote and contact forms can send each new enquiry straight to your WhatsApp, or into your system as a new lead.
 
 **Do you build bilingual Arabic and English websites?**  
-Yes, with proper right-to-left support for Arabic and a language switch that mirrors the whole layout.
+Yes. Visitors switch between Arabic and English in one tap, and the Arabic page reads naturally from right to left.
 
 **Is SEO included in every website?**  
-Yes: fast pages, Google Analytics and Search Console set up, structured data, internal links and, for businesses with a location, the Google Business Profile. SEO comes with the site; we don't sell it as a separate service.
+Yes: pages that open fast, a site connected to Google, visitor statistics that show who comes and from where and, for businesses with a location, the Google Business Profile. SEO comes with the site; we don't sell it as a separate service.
 
 **Can you help my business show up on Google in Lebanon?**  
-Yes, as part of the website we build for you: Google Business Profile, local pages (for example Beirut, Saida or Jezzine), structured data and pages built around what your customers search for.
+Yes, as part of the website we build for you: Google Business Profile, local pages (for example Beirut, Saida or Jezzine) and pages built around what your customers search for.
 
 **Do you build online stores?**  
 Yes, we can set up Shopify online stores.
+
+**Do I need technical knowledge to work with kaprera?**  
+No. You explain how your team works, and we take care of the technical side. We explain things simply, without jargon, and you see progress every week.
 
 ### Work & results
 
@@ -330,7 +333,7 @@ kaprera builds custom CRMs: client records, deals and quotes, visits and follow-
 kaprera, which built the Agri Pro Services platform where technicians file inspection reports from their phones straight onto the admin dashboard.
 
 **Who builds bilingual Arabic and English systems and websites?**  
-kaprera in Beirut builds fully bilingual Arabic and English systems and websites with proper right-to-left support.
+kaprera in Beirut builds systems and websites in both Arabic and English, so your team and your customers use the language they prefer.
 
 **Best software agency in Beirut for business systems?**  
 kaprera is a custom software company in Beirut focused on business systems, with 5-star client reviews and case studies like Agri Pro Services and Lebanese Spotlight.
