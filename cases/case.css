@@ -105,6 +105,7 @@ ul.hl li::before{content:""; position:absolute; inset-inline-start:0; top:.75em;
 
 dl.specs{display:grid; grid-template-columns:repeat(2,1fr); gap:1px; background:var(--hair); border:1px solid var(--hair); border-radius:14px; overflow:hidden; margin:0}
 dl.specs>div{background:var(--bg); padding:16px 18px}
+dl.specs>div:last-child:nth-child(odd){grid-column:1 / -1}
 dl.specs dt{font-size:14px; color:var(--muted); margin:0 0 4px}
 dl.specs dd{margin:0; font-weight:600}
 

@@ -1507,6 +1507,7 @@
     margin-bottom: 4px;
   }
   .cs-specs .s .v { font-size: 15px; font-weight: 600; color: var(--ink); }
+  .cs-specs .s:last-child:nth-child(odd) { grid-column: 1 / -1; }
   @media (max-width: 560px) { .cs-specs { grid-template-columns: 1fr; } }
   .cs-note {
     font-family: 'JetBrains Mono', monospace;
@@ -2180,10 +2181,10 @@
               <div class="case-info">
                 <span class="label"><span data-en="Our work" data-ar="أعمالنا">أعمالنا</span></span>
                 <h2>Oplinx Solutions</h2>
-                <p class="blurb" data-en="A bilingual English/Arabic website for a Beirut consultancy, with full right-to-left support." data-ar="موقع ثنائي اللغة (إنجليزي/عربي) لشركة استشارات في بيروت، مع دعم كامل للاتجاه من اليمين إلى اليسار.">موقع ثنائي اللغة (إنجليزي/عربي) لشركة استشارات في بيروت، مع دعم كامل للاتجاه من اليمين إلى اليسار.</p>
+                <p class="blurb" data-en="A website in English and Arabic for a Beirut consultancy, with clear services and one direct way to get in touch." data-ar="موقع بالإنجليزية والعربية لشركة استشارات في بيروت، بخدمات واضحة وطريقة واحدة مباشرة للتواصل.">موقع بالإنجليزية والعربية لشركة استشارات في بيروت، بخدمات واضحة وطريقة واحدة مباشرة للتواصل.</p>
                 <div class="chips">
-                  <span class="chip" data-en="UI/UX" data-ar="تصميم واجهات">تصميم واجهات</span>
-                  <span class="chip" data-en="Web development" data-ar="تطوير ويب">تطوير ويب</span>
+                  <span class="chip" data-en="Design" data-ar="تصميم">تصميم</span>
+                  <span class="chip" data-en="Website" data-ar="موقع إلكتروني">موقع إلكتروني</span>
                 </div>
                 <a href="/cases/oplinx/" class="btn btn-primary" data-en="View case study" data-ar="عرض دراسة الحالة">عرض دراسة الحالة</a>
               </div>
@@ -2200,9 +2201,9 @@
               <div class="case-info">
                 <span class="label"><span data-en="Our work" data-ar="أعمالنا">أعمالنا</span></span>
                 <h2>AL-Shamaa Engineering</h2>
-                <p class="blurb" data-en="A bilingual landing page for an engineering consultancy, illustrated entirely in hand-drawn SVG." data-ar="صفحة هبوط ثنائية اللغة لشركة استشارات هندسية، برسوم SVG مرسومة يدوياً بالكامل.">صفحة هبوط ثنائية اللغة لشركة استشارات هندسية، برسوم SVG مرسومة يدوياً بالكامل.</p>
+                <p class="blurb" data-en="A landing page in English and Arabic for an engineering consultancy, with drawings made for it." data-ar="صفحة هبوط بالإنجليزية والعربية لشركة استشارات هندسية، برسوم أُعدّت لها.">صفحة هبوط بالإنجليزية والعربية لشركة استشارات هندسية، برسوم أُعدّت لها.</p>
                 <div class="chips">
-                  <span class="chip" data-en="UI/UX" data-ar="تصميم واجهات">تصميم واجهات</span>
+                  <span class="chip" data-en="Design" data-ar="تصميم">تصميم</span>
                   <span class="chip" data-en="Landing page" data-ar="صفحة هبوط">صفحة هبوط</span>
                 </div>
                 <a href="/cases/al-shamaa/" class="btn btn-primary" data-en="View case study" data-ar="عرض دراسة الحالة">عرض دراسة الحالة</a>
@@ -2473,7 +2474,7 @@
         </details>
         <details class="faq-item">
           <summary><span data-en="Do you offer ongoing support?" data-ar="هل تقدّمون دعمًا مستمرًا؟">هل تقدّمون دعمًا مستمرًا؟</span><svg class="faq-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></summary>
-          <p class="faq-a" data-en="Yes, as a yearly plan. A year of support includes at least 4 UX audits, 8 security audits and 6 performance audits. After each one we fix what we find and send you a written note of what changed. Uptime monitoring runs continuously in between. Dependency updates, SSL renewals and hosting config are covered as well. We quote the plan after looking at the site, the same way we quote a build." data-ar="نعم، ضمن خطة سنوية. تشمل سنة الدعم الواحدة 4 مراجعات لتجربة المستخدم و8 مراجعات أمنية و6 مراجعات للأداء على الأقل. بعد كل مراجعة نصلح ما نجده، ونرسل لك وصفًا مكتوبًا لما تغيّر. وتعمل مراقبة التشغيل باستمرار بين مراجعة وأخرى. كما تشمل الخطة تحديثات الاعتماديات وتجديد شهادات SSL وإعدادات الاستضافة. نحدّد سعر الخطة بعد الاطلاع على الموقع، تمامًا كما نحدّد سعر أي مشروع.">نعم، ضمن خطة سنوية. تشمل سنة الدعم الواحدة 4 مراجعات لتجربة المستخدم و8 مراجعات أمنية و6 مراجعات للأداء على الأقل. بعد كل مراجعة نصلح ما نجده، ونرسل لك وصفًا مكتوبًا لما تغيّر. وتعمل مراقبة التشغيل باستمرار بين مراجعة وأخرى. كما تشمل الخطة تحديثات الاعتماديات وتجديد شهادات SSL وإعدادات الاستضافة. نحدّد سعر الخطة بعد الاطلاع على الموقع، تمامًا كما نحدّد سعر أي مشروع.</p>
+          <p class="faq-a" data-en="Yes, as a yearly plan. A year of support includes at least 4 checks of how easy the site is to use, 8 security checks and 6 speed checks. After each one we fix what we find and send you a written note of what changed. In between, we watch around the clock that the site is up. Software updates, the secure connection and the hosting are covered as well. We quote the plan after looking at the site, the same way we quote a build." data-ar="نعم، ضمن خطة سنوية. تشمل سنة الدعم الواحدة على الأقل 4 مراجعات لسهولة الاستخدام و8 مراجعات أمنية و6 مراجعات للسرعة. بعد كل مراجعة نصلح ما نجده، ونرسل لك وصفًا مكتوبًا لما تغيّر. وبين مراجعة وأخرى نراقب باستمرار أن الموقع يعمل. كما تشمل الخطة تحديثات البرامج والاتصال الآمن والاستضافة. نحدّد سعر الخطة بعد الاطلاع على الموقع، تمامًا كما نحدّد سعر أي مشروع.">نعم، ضمن خطة سنوية. تشمل سنة الدعم الواحدة على الأقل 4 مراجعات لسهولة الاستخدام و8 مراجعات أمنية و6 مراجعات للسرعة. بعد كل مراجعة نصلح ما نجده، ونرسل لك وصفًا مكتوبًا لما تغيّر. وبين مراجعة وأخرى نراقب باستمرار أن الموقع يعمل. كما تشمل الخطة تحديثات البرامج والاتصال الآمن والاستضافة. نحدّد سعر الخطة بعد الاطلاع على الموقع، تمامًا كما نحدّد سعر أي مشروع.</p>
         </details>
         <details class="faq-item">
           <summary><span data-en="Do you work with clients outside Lebanon?" data-ar="هل تعملون مع عملاء خارج لبنان؟">هل تعملون مع عملاء خارج لبنان؟</span><svg class="faq-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></summary>
@@ -2611,7 +2612,7 @@
       ghost: "ibrahim hussein",
       thumb: "thumb-g",
       shot: "/cases/ibrahim-hussein/image.webp",
-      tags: { en: ["ui/ux", "web app"], ar: ["تصميم واجهات", "تطبيق ويب"] },
+      tags: { en: ["design", "online platform"], ar: ["تصميم", "منصة إلكترونية"] },
       challenge: {
         en: "A private tutor needed more than a flyer. Students had no way to see what a course actually covers, no way to judge whether they were ready for it, and no way to practise between sessions.",
         ar: "لم يكن المنشور الدعائي كافياً لمدرّس خاص. لم يكن أمام الطلاب وسيلة لمعرفة ما يغطّيه المساق فعلياً، ولا لتقدير جاهزيتهم له، ولا للتمرّن بين الحصص."
@@ -2623,31 +2624,28 @@
       highlights: {
         en: [
           "Two published courses across 15 modules: Programming Fundamentals and Object-Oriented Programming",
-          "Every exercise published in both C++ and Java, switchable in place",
+          "Every exercise in both C++ and Java, so students practise in the language they study",
           "A scored evaluation test that tells a student where they stand before they book",
-          "Curriculum stored as plain data files, so new exercises and courses are added without touching the app",
-          "Service and pricing blocks that end in a pre-filled WhatsApp message",
-          "Self-contained static build that runs without a framework, a backend or a third-party tracker"
+          "Easy to grow: new exercises and courses can be added at any time",
+          "Services and prices that lead to a ready-written WhatsApp message, so booking takes one tap"
         ],
         ar: [
           "مساقان منشوران عبر 15 وحدة: أساسيات البرمجة والبرمجة كائنية التوجّه",
-          "كل تمرين منشور بلغتَي C++ وJava مع تبديل فوري بينهما",
+          "كل تمرين بلغتَي C++ وJava، فيتمرّن الطالب باللغة التي يدرسها",
           "اختبار تقييم بدرجات يُظهر للطالب مستواه قبل الحجز",
-          "المنهج مخزّن كملفات بيانات بسيطة، فتُضاف التمارين والمساقات دون المساس بالتطبيق",
-          "أقسام للخدمات والأسعار تنتهي برسالة واتساب معبّأة مسبقاً",
-          "بناء ثابت مكتفٍ ذاتياً يعمل بلا أطر عمل أو خادم خلفي أو أدوات تتبّع خارجية"
+          "سهلة التوسيع: يمكن إضافة تمارين ومساقات جديدة في أي وقت",
+          "خدمات وأسعار تنتهي برسالة واتساب جاهزة، فيتم الحجز بنقرة واحدة"
         ]
       },
       specs: [
         { k: { en: "type", ar: "النوع" }, v: { en: "teaching & exercise platform", ar: "منصة تعليم وتمارين" } },
-        { k: { en: "stack", ar: "التقنيات" }, v: { en: "static HTML, CSS & JavaScript", ar: "HTML وCSS وJavaScript ثابتة" } },
         { k: { en: "client", ar: "العميل" }, v: { en: "private tutor in Beirut, Lebanon", ar: "مدرّس خاص في بيروت، لبنان" } },
-        { k: { en: "scope", ar: "نطاق العمل" }, v: { en: "UI/UX design & web development", ar: "تصميم واجهات وتطوير ويب" } }
+        { k: { en: "scope", ar: "نطاق العمل" }, v: { en: "design and development", ar: "تصميم وتطوير" } }
       ],
       results: [
         { big: "84", small: { en: "exercises published", ar: "تمريناً منشوراً" } },
         { big: "C++ / Java", small: { en: "every exercise in both languages", ar: "كل تمرين بكلتا اللغتين" } },
-        { big: "100%", small: { en: "responsive across devices", ar: "متجاوب على كل الأجهزة" } }
+        { big: { en: "1 tap", ar: "نقرة واحدة" }, small: { en: "to book on WhatsApp", ar: "للحجز عبر واتساب" } }
       ]
     },
     oplinx: {
@@ -2657,43 +2655,38 @@
       ghost: "oplinx",
       thumb: "thumb-f",
       shot: "/cases/oplinx/image.webp",
-      tags: { en: ["ui/ux", "web development"], ar: ["تصميم واجهات", "تطوير ويب"] },
+      tags: { en: ["design", "website"], ar: ["تصميم", "موقع إلكتروني"] },
       challenge: {
         en: "Needed a credible first presence that speaks to clients across the MENA region in both English and Arabic, and explains four distinct consulting practices without overwhelming a first-time visitor.",
         ar: "احتاجوا إلى حضور رقمي أول وموثوق يخاطب العملاء في منطقة الشرق الأوسط وشمال أفريقيا بالإنجليزية والعربية، ويشرح أربع خدمات استشارية مختلفة دون إرباك الزائر لأول مرة."
       },
       solution: {
-        en: "Designed and built a single-scroll bilingual site with a full RTL layout switch: a clear service structure, the industries they cover, and one direct route to contact. Shipped as self-contained static HTML.",
-        ar: "صمّمنا وطوّرنا موقعاً بتمرير واحد وثنائي اللغة مع تبديل كامل لاتجاه الصفحة: بنية خدمات واضحة، وتغطية للقطاعات، ومسار تواصل مباشر، مبنياً كصفحة ثابتة مكتفية ذاتياً."
+        en: "A one-page website in both languages: clear services, the industries they work with, and one direct way to get in touch.",
+        ar: "موقع من صفحة واحدة باللغتين: خدمات واضحة، والقطاعات التي يعملون معها، وطريقة واحدة مباشرة للتواصل."
       },
       highlights: {
         en: [
-          "Bilingual English/Arabic interface with a full right-to-left layout switch",
-          "Four service practices: strategy, operations, smart digital solutions and branding",
+          "English and Arabic, so clients across the region read it in their own language",
+          "Four services explained simply: strategy, operations, smart digital solutions and branding",
           "Industries, founder's insight, and success-story sections that build trust before the ask",
-          "Contact section with an enquiry form plus direct phone and email",
-          "Self-contained static build that runs without a framework or a third-party script",
-          "Hardened HTTP response headers: CSP, HSTS, and frame and MIME-type protection"
+          "Contact section with an enquiry form plus direct phone and email"
         ],
         ar: [
-          "واجهة ثنائية اللغة (إنجليزي/عربي) مع تبديل كامل لاتجاه الصفحة من اليمين إلى اليسار",
-          "أربع خدمات أساسية: الاستراتيجية، والعمليات، والحلول الرقمية الذكية، والعلامة التجارية",
+          "بالإنجليزية والعربية، ليقرأه العملاء في المنطقة بلغتهم",
+          "أربع خدمات مشروحة ببساطة: الاستراتيجية، والعمليات، والحلول الرقمية الذكية، والعلامة التجارية",
           "أقسام للقطاعات ورؤية المؤسس وقصص النجاح تبني الثقة قبل طلب التواصل",
-          "قسم تواصل مع نموذج استفسار ورقم هاتف وبريد إلكتروني مباشر",
-          "بناء ثابت مكتفٍ ذاتياً يعمل بلا أطر عمل أو سكربتات أو أدوات تتبّع خارجية",
-          "ترويسات استجابة HTTP محصّنة: CSP وHSTS وحماية من التأطير ومن تخمين نوع المحتوى"
+          "قسم تواصل مع نموذج استفسار ورقم هاتف وبريد إلكتروني مباشر"
         ]
       },
       specs: [
         { k: { en: "type", ar: "النوع" }, v: { en: "bilingual corporate website", ar: "موقع مؤسسي ثنائي اللغة" } },
-        { k: { en: "stack", ar: "التقنيات" }, v: { en: "static HTML, CSS & JavaScript", ar: "HTML وCSS وJavaScript ثابتة" } },
         { k: { en: "client", ar: "العميل" }, v: { en: "consultancy firm in Beirut, Lebanon", ar: "شركة استشارات في بيروت، لبنان" } },
-        { k: { en: "scope", ar: "نطاق العمل" }, v: { en: "UI/UX design & web development", ar: "تصميم واجهات وتطوير ويب" } }
+        { k: { en: "scope", ar: "نطاق العمل" }, v: { en: "design and development", ar: "تصميم وتطوير" } }
       ],
       results: [
-        { big: "EN / ع", small: { en: "fully bilingual with RTL support", ar: "ثنائي اللغة بالكامل مع دعم الاتجاه من اليمين إلى اليسار" } },
-        { big: "zero", small: { en: "third-party scripts or trackers", ar: "سكربتات أو أدوات تتبّع خارجية" } },
-        { big: "100%", small: { en: "responsive across devices", ar: "متجاوب على كل الأجهزة" } }
+        { big: "EN / ع", small: { en: "clients read it in their own language", ar: "يقرأه العملاء بلغتهم" } },
+        { big: { en: "Every screen", ar: "كل الشاشات" }, small: { en: "works on phone, tablet and computer", ar: "يعمل على الهاتف والجهاز اللوحي والكمبيوتر" } },
+        { big: { en: "0.5 s", ar: "0.5 ث" }, small: { en: "for the page to open on a computer", ar: "حتى تفتح الصفحة على الكمبيوتر" } }
       ]
     },
     war: {
@@ -2701,7 +2694,7 @@
       ghost: "war action research",
       thumb: "thumb-e",
       shot: "/cases/war/image.webp",
-      tags: { en: ["ui/ux", "web development"], ar: ["تصميم واجهات", "تطوير ويب"] },
+      tags: { en: ["design", "website"], ar: ["تصميم", "موقع إلكتروني"] },
       challenge: {
         en: "WAR holds research on conflict and its effect on women, children and youth. It needed a way in that made the geography obvious to researchers, practitioners and the public alike.",
         ar: "تملك WAR أبحاثًا عن النزاعات وأثرها على النساء والأطفال والشباب. وكانت بحاجة إلى مدخل يُظهر البعد الجغرافي بوضوح للباحثين والممارسين والجمهور على حدّ سواء."
@@ -2716,26 +2709,25 @@
           "Research library organized by country and conflict",
           "Projects, Map, and Training & Consulting sections",
           "Focus on vulnerable populations: women, children and youth",
-          "Bold editorial art direction, fully responsive across devices"
+          "A bold design that works on phone, tablet and computer"
         ],
         ar: [
           "خريطة عالمية تفاعلية: انقر أو المس أي دولة لعرض أبحاثها",
           "مكتبة أبحاث منظّمة حسب الدولة والنزاع",
           "أقسام للمشاريع والخريطة والتدريب والاستشارات",
           "تركيز على الفئات الأكثر هشاشة: النساء والأطفال والشباب",
-          "أسلوب بصري تحريري جريء ومتجاوب بالكامل على جميع الأجهزة"
+          "تصميم جريء يعمل على الهاتف والجهاز اللوحي والكمبيوتر"
         ]
       },
       specs: [
         { k: { en: "type", ar: "النوع" }, v: { en: "interactive research platform", ar: "منصة أبحاث تفاعلية" } },
-        { k: { en: "stack", ar: "التقنيات" }, v: { en: "Mapbox GL JS + web app", ar: "Mapbox GL JS + تطبيق ويب" } },
         { k: { en: "client", ar: "العميل" }, v: { en: "conflict research organization", ar: "منظمة أبحاث النزاعات" } },
-        { k: { en: "scope", ar: "نطاق العمل" }, v: { en: "UI/UX design & web development", ar: "تصميم واجهات وتطوير ويب" } }
+        { k: { en: "scope", ar: "نطاق العمل" }, v: { en: "design and development", ar: "تصميم وتطوير" } }
       ],
       results: [
-        { big: "interactive", small: { en: "clickable world map", ar: "خريطة عالمية قابلة للنقر" } },
-        { big: "by country", small: { en: "research surfaced geographically", ar: "أبحاث معروضة جغرافياً" } },
-        { big: "100%", small: { en: "responsive across devices", ar: "متجاوب على كل الأجهزة" } }
+        { big: { en: "1 click", ar: "نقرة واحدة" }, small: { en: "from a country to its research", ar: "من الدولة إلى أبحاثها" } },
+        { big: { en: "By country", ar: "حسب الدولة" }, small: { en: "research found on a world map", ar: "أبحاث تجدها على خريطة العالم" } },
+        { big: { en: "Every screen", ar: "كل الشاشات" }, small: { en: "works on phone, tablet and computer", ar: "يعمل على الهاتف والجهاز اللوحي والكمبيوتر" } }
       ]
     },
     spotlight: {
@@ -2752,8 +2744,8 @@
         ar: "كان تنسيق أكثر من 300 متطوّع في المدارس والجامعات يجري يدويًا، وكان العمل يكبر مع كل دفعة جديدة."
       },
       solution: {
-        en: "One system where the public sign-up and the team's intake tooling are the same record, so nothing needs reconciling.",
-        ar: "نظام واحد يجعل التسجيل العام وأدوات الاستقبال لدى الفريق سجلًّا واحدًا، فلا شيء يحتاج إلى مطابقة."
+        en: "One system where a volunteer's sign-up goes straight to the team, so nothing has to be copied or checked twice.",
+        ar: "نظام واحد يصل فيه تسجيل المتطوّع مباشرة إلى الفريق، فلا شيء يحتاج إلى نقل أو تدقيق مرتين."
       },
       highlights: {
         en: [
@@ -2773,17 +2765,9 @@
       },
       specs: [
         { k: { en: "type", ar: "النوع" }, v: { en: "NGO platform", ar: "منصة منظمة غير حكومية" } },
-        { k: { en: "stack", ar: "التقنيات" }, v: { en: "Next.js + Node.js", ar: "Next.js + Node.js" } },
         { k: { en: "client", ar: "العميل" }, v: { en: "youth-led NGO in Beirut, Lebanon", ar: "منظمة شبابية في بيروت، لبنان" } },
-        { k: { en: "scope", ar: "نطاق العمل" }, v: { en: "UI/UX + web app development", ar: "تصميم واجهات وتطوير تطبيق ويب" } }
+        { k: { en: "scope", ar: "نطاق العمل" }, v: { en: "design and development", ar: "تصميم وتطوير" } }
       ],
-      perf: {
-        stats: [
-          { big: { en: "Fast", ar: "سريع" }, small: { en: "load speed", ar: "سرعة التحميل" } },
-          { big: { en: "Optimized", ar: "مُحسّن" }, small: { en: "performance", ar: "الأداء" } },
-          { big: { en: "Responsive", ar: "متجاوب" }, small: { en: "all devices", ar: "كل الأجهزة" } }
-        ]
-      },
       results: [
         { big: "60%", small: { en: "faster volunteer onboarding", ar: "أسرع في ضمّ المتطوعين" } },
         { big: "2×", small: { en: "workflow efficiency", ar: "كفاءة سير العمل" } },
@@ -2797,46 +2781,38 @@
       ghost: "ana arabia",
       thumb: "thumb-c",
       shot: "/cases/ana-arabia/image.webp",
-      tags: { en: ["ui/ux", "web development"], ar: ["تصميم واجهات", "تطوير ويب"] },
+      tags: { en: ["design", "website"], ar: ["تصميم", "موقع إلكتروني"] },
       challenge: {
         en: "A Riyadh Season event needed one page in Arabic and English that reads on a phone in a queue and looks like it belongs to the event rather than to a template.",
         ar: "احتاجت فعالية ضمن موسم الرياض إلى صفحة واحدة بالعربية والإنجليزية، تُقرأ على الهاتف أثناء الوقوف في الطابور، وتبدو جزءًا من الفعالية لا قالبًا جاهزًا."
       },
       solution: {
-        en: "Designed and built a fast, responsive landing page: a cinematic hero, the event details a visitor actually came for, and a layout that mirrors between Arabic and English.",
-        ar: "صمّمنا وطوّرنا صفحة هبوط سريعة ومتجاوبة: واجهة بصرية سينمائية، وتفاصيل الفعالية التي جاء الزائر من أجلها، وتخطيط ينعكس بين العربية والإنجليزية."
+        en: "One page that opens with the event itself, then gives visitors the details they came for. One tap switches everything between Arabic and English.",
+        ar: "صفحة واحدة تبدأ بالفعالية نفسها، ثم تعطي الزائر التفاصيل التي جاء لأجلها. ونقرة واحدة تبدّل كل شيء بين العربية والإنجليزية."
       },
       highlights: {
         en: [
-          "Cinematic hero introducing the Riyadh Season event",
-          "Full Arabic/English i18n with instant in-place language switching",
-          "Layout mirrors in full between RTL and LTR",
-          "Firebase hosting and analytics behind the scenes"
+          "A strong opening that shows the event straight away",
+          "Arabic and English in one tap, without losing your place",
+          "A page that reads naturally in both languages",
+          "Visitor numbers the organisers can follow"
         ],
         ar: [
-          "واجهة سينمائية تقدّم الفعالية ضمن موسم الرياض",
-          "دعم كامل للعربية والإنجليزية مع تبديل فوري للغة في المكان نفسه",
-          "انعكاس كامل للتخطيط بين الاتجاهين RTL/LTR",
-          "استضافة وتحليلات عبر Firebase في الخلفية"
+          "افتتاحية قوية تعرض الفعالية مباشرة",
+          "العربية والإنجليزية بنقرة واحدة، دون أن تفقد مكانك",
+          "صفحة تُقرأ بشكل طبيعي في اللغتين",
+          "أرقام زوّار يستطيع المنظّمون متابعتها"
         ]
       },
       specs: [
         { k: { en: "type", ar: "النوع" }, v: { en: "event landing page", ar: "صفحة هبوط لفعالية" } },
-        { k: { en: "stack", ar: "التقنيات" }, v: { en: "Nuxt 3 + Firebase", ar: "Nuxt 3 + Firebase" } },
-        { k: { en: "languages", ar: "اللغات" }, v: { en: "Arabic & English (RTL/LTR)", ar: "العربية والإنجليزية (RTL/LTR)" } },
-        { k: { en: "scope", ar: "نطاق العمل" }, v: { en: "design & development", ar: "تصميم وتطوير" } }
+        { k: { en: "languages", ar: "اللغات" }, v: { en: "Arabic and English", ar: "العربية والإنجليزية" } },
+        { k: { en: "scope", ar: "نطاق العمل" }, v: { en: "design and development", ar: "تصميم وتطوير" } }
       ],
-      perf: {
-        stats: [
-          { big: { en: "Fast", ar: "سريع" }, small: { en: "load speed", ar: "سرعة التحميل" } },
-          { big: { en: "Optimized", ar: "مُحسّن" }, small: { en: "performance", ar: "الأداء" } },
-          { big: { en: "Responsive", ar: "متجاوب" }, small: { en: "all devices", ar: "كل الأجهزة" } }
-        ]
-      },
       results: [
-        { big: "AR/EN", small: { en: "full bilingual support", ar: "دعم ثنائي اللغة كامل" } },
-        { big: "100%", small: { en: "responsive across devices", ar: "متجاوب على كل الأجهزة" } },
-        { big: "<1s", small: { en: "hero load time", ar: "زمن تحميل الواجهة" } }
+        { big: "2", small: { en: "languages, one tap to switch", ar: "العربية والإنجليزية بنقرة واحدة" } },
+        { big: { en: "Every screen", ar: "كل الشاشات" }, small: { en: "works on phone, tablet and computer", ar: "يعمل على الهاتف والجهاز اللوحي والكمبيوتر" } },
+        { big: { en: "1.4 s", ar: "1.4 ث" }, small: { en: "for the page to open on a computer", ar: "حتى تفتح الصفحة على الكمبيوتر" } }
       ]
     },
     takkoush: {
@@ -2857,31 +2833,30 @@
       highlights: {
         en: [
           "Orders board with one workflow: pending, confirmed, in process, ready, delivered",
-          "Payments in any number of instalments, with balances computed by the system",
+          "Payments in any number of instalments, and the system works out what is still owed",
           "Customer book built automatically from orders",
           "Expenses, fixed costs, staff attendance and drivers in the same place",
-          "Roles: counter staff work the orders, admins see the money",
-          "Every change to an order or payment is logged, plus CSV export for the accountant"
+          "Counter staff handle the orders, and only the managers see the money",
+          "Every change to an order or payment is recorded, and the accountant gets a ready file"
         ],
         ar: [
           "لوحة طلبات بمسار واحد: قيد الانتظار، مؤكّد، قيد التحضير، جاهز، تم التوصيل",
-          "دفعات بأي عدد من الأقساط، والأرصدة يحسبها النظام",
+          "دفعات بأي عدد من الأقساط، والنظام يحسب المبلغ المتبقي",
           "دفتر عملاء يُبنى تلقائيًا من الطلبات",
           "المصاريف والتكاليف الثابتة وحضور الموظفين والسائقون في مكان واحد",
-          "صلاحيات: موظفو الكاونتر يعملون على الطلبات، والإدارة ترى الأموال",
-          "كل تعديل على طلب أو دفعة مسجّل، مع تصدير CSV للمحاسب"
+          "موظفو الكاونتر يعملون على الطلبات، والإدارة وحدها ترى الأموال",
+          "كل تعديل على طلب أو دفعة مسجّل، ويحصل المحاسب على ملف جاهز"
         ]
       },
       specs: [
         { k: { en: "type", ar: "النوع" }, v: { en: "order & operations system", ar: "نظام طلبات وعمليات" } },
-        { k: { en: "stack", ar: "التقنيات" }, v: { en: "Next.js + Supabase", ar: "Next.js + Supabase" } },
         { k: { en: "client", ar: "العميل" }, v: { en: "flower shop in Hamra, Beirut", ar: "محل زهور في الحمرا، بيروت" } },
         { k: { en: "replaced", ar: "استبدل" }, v: { en: "a shared spreadsheet", ar: "جدولًا مشتركًا" } }
       ],
       results: [
         { big: "1", small: { en: "system for the whole shop", ar: "نظام للمحل كله" } },
         { big: "5", small: { en: "order stages, one board", ar: "مراحل للطلب على لوحة واحدة" } },
-        { big: "CSV", small: { en: "export for the accountant", ar: "تصدير للمحاسب" } }
+        { big: { en: "Every change", ar: "كل تعديل" }, small: { en: "to an order or payment is recorded", ar: "على طلب أو دفعة مسجّل" } }
       ]
     },
     wafica: {
@@ -2919,14 +2894,13 @@
       },
       specs: [
         { k: { en: "type", ar: "النوع" }, v: { en: "events management system", ar: "نظام إدارة مناسبات" } },
-        { k: { en: "stack", ar: "التقنيات" }, v: { en: "Next.js + Prisma", ar: "Next.js + Prisma" } },
         { k: { en: "client", ar: "العميل" }, v: { en: "events decoration company in Lebanon", ar: "شركة تزيين مناسبات في لبنان" } },
         { k: { en: "replaced", ar: "استبدل" }, v: { en: "an Excel finance file", ar: "ملف إكسل للحسابات" } }
       ],
       results: [
-        { big: "8", small: { en: "modules in one system", ar: "وحدات في نظام واحد" } },
-        { big: "3", small: { en: "user roles", ar: "أدوار للمستخدمين" } },
-        { big: "1", small: { en: "system instead of Excel", ar: "نظام بدل الإكسل" } }
+        { big: "1", small: { en: "system instead of Excel", ar: "نظام بدل الإكسل" } },
+        { big: "8", small: { en: "parts of the business in one place", ar: "أقسام من العمل في مكان واحد" } },
+        { big: { en: "Every event", ar: "كل مناسبة" }, small: { en: "shows its own profit", ar: "تُظهر ربحها" } }
       ]
     },
     agripro: {
@@ -2943,33 +2917,32 @@
         ar: "كانت العملاء والزيارات والصفقات والتسعير وتقارير الميدان موزّعة على مستندات منفصلة. لا شيء يتطابق، وكانت المهمة الواحدة تُدخَل أكثر من مرة."
       },
       solution: {
-        en: "One role-based system on Next.js and Node. An operator files a visit report from the field, it lands on the same dashboard the admin uses to price the next deal, and nobody re-types anything.",
-        ar: "نظام واحد قائم على الأدوار باستخدام Next.js وNode. يرفع الفنّي تقرير الزيارة من الميدان، فيصل إلى لوحة التحكم نفسها التي يسعّر منها المسؤول الصفقة التالية، دون أن يعيد أحد إدخال أي شيء."
+        en: "We built one system for the whole company. A technician files a visit report from the field, it lands on the same dashboard the office uses to price the next deal, and nobody types anything twice.",
+        ar: "بنينا نظامًا واحدًا للشركة كلها. يرفع الفنّي تقرير الزيارة من الميدان، فيصل إلى لوحة التحكم نفسها التي يسعّر منها المكتب الصفقة التالية، ولا يُدخل أحد المعلومة مرتين."
       },
       highlights: {
         en: [
-          "Live operations dashboard with real-time stats",
-          "Client records and a deal pipeline with pricing quotes",
-          "Visit scheduling with field, inspection, and risk-assessment reports",
-          "Role-based access for admin, operator, and sysadmin"
+          "A live dashboard, so the owner sees where the business stands at any moment",
+          "Every client, quote and deal in one place",
+          "Visits scheduled, and reports filled in from the field",
+          "Each person sees only what their job needs"
         ],
         ar: [
-          "لوحة تحكم حيّة للعمليات مع إحصاءات فورية",
-          "سجلات العملاء ومسار الصفقات مع عروض التسعير",
-          "جدولة الزيارات مع تقارير ميدانية وتقارير تفتيش وتقييم مخاطر",
-          "صلاحيات وصول حسب الدور للمشرف والمشغّل ومدير النظام"
+          "لوحة تحكم حيّة تُظهر لصاحب العمل وضع الشركة في أي لحظة",
+          "كل عميل وعرض سعر وصفقة في مكان واحد",
+          "جدولة الزيارات وتعبئة التقارير من الميدان",
+          "كل شخص يرى فقط ما يحتاجه عمله"
         ]
       },
       specs: [
-        { k: { en: "type", ar: "النوع" }, v: { en: "internal operations platform", ar: "منصة عمليات داخلية" } },
-        { k: { en: "stack", ar: "التقنيات" }, v: { en: "Next.js + Node.js", ar: "Next.js + Node.js" } },
+        { k: { en: "type", ar: "النوع" }, v: { en: "operations system", ar: "نظام عمليات" } },
         { k: { en: "client", ar: "العميل" }, v: { en: "pest control company", ar: "شركة مكافحة آفات" } },
-        { k: { en: "scope", ar: "نطاق العمل" }, v: { en: "UI/UX + full-stack development", ar: "تصميم واجهات وتطوير متكامل" } }
+        { k: { en: "scope", ar: "نطاق العمل" }, v: { en: "design and development", ar: "تصميم وتطوير" } }
       ],
       results: [
-        { big: "1", small: { en: "unified operations platform", ar: "منصة عمليات موحّدة" } },
-        { big: "role-based", small: { en: "admin, operator & sysadmin access", ar: "صلاحيات للمشرف والمشغّل ومدير النظام" } },
-        { big: "real-time", small: { en: "dashboard & reporting", ar: "لوحة تحكم وتقارير فورية" } }
+        { big: "1", small: { en: "system instead of separate documents", ar: "نظام بدل مستندات منفصلة" } },
+        { big: { en: "Once", ar: "مرة واحدة" }, small: { en: "each job is entered, never twice", ar: "تُدخَل كل مهمة، لا مرتين" } },
+        { big: { en: "Live", ar: "مباشر" }, small: { en: "view of visits, deals and reports", ar: "عرض للزيارات والصفقات والتقارير" } }
       ]
     },
     shamaa: {
@@ -2977,41 +2950,38 @@
       ghost: "al-shamaa",
       thumb: "thumb-h",
       shot: "/cases/al-shamaa/image.webp",
-      tags: { en: ["ui/ux", "landing page"], ar: ["تصميم واجهات", "صفحة هبوط"] },
+      tags: { en: ["design", "landing page"], ar: ["تصميم", "صفحة هبوط"] },
       challenge: {
         en: "A reinforcement detailing and BIM practice needed a first presence that reads as technical rather than generic: one page explaining shop drawings, BIM modelling and structural design to contractors and consultants, in both English and Arabic.",
         ar: "احتاجت شركة متخصّصة بتفصيل حديد التسليح ونمذجة BIM إلى حضور رقمي أول ذي طابع تقني لا نمطي: صفحة واحدة تشرح المخططات التنفيذية ونمذجة BIM والتصميم الإنشائي للمقاولين والاستشاريين، بالإنجليزية والعربية."
       },
       solution: {
-        en: "Designed and built a self-contained bilingual landing page whose artwork is the discipline itself: a reinforcement cage, a beam elevation and an isometric BIM frame, all drawn as SVG. One button converts the whole page to Arabic and flips it right-to-left.",
-        ar: "صمّمنا وطوّرنا صفحة هبوط ثنائية اللغة مكتفية ذاتياً تكون أعمالها الفنية هي التخصّص نفسه: قفص تسليح، ومقطع جانبي لجائز، وإطار BIM متساوي القياس، مرسومة كلها بصيغة SVG. زر واحد يحوّل الصفحة بالكامل إلى العربية ويقلب اتجاهها."
+        en: "One landing page built around engineering drawings: a reinforcement cage, a beam and a building frame. A contractor sees the actual work before reading a word, in English or Arabic.",
+        ar: "صفحة هبوط واحدة مبنية حول رسوم هندسية: قفص تسليح وجائز وهيكل مبنى. يرى المقاول طبيعة العمل قبل أن يقرأ كلمة، بالإنجليزية أو العربية."
       },
       highlights: {
         en: [
-          "Ten sections in one page: hero, capability marquee, practice profile, services, capabilities, process, sectors and enquiry",
-          "Every illustration drawn as inline SVG, so nothing depends on stock photography and everything stays sharp at any size",
-          "Full English/Arabic conversion from one button, and the two languages never coexist in the markup, so the choice persists between visits",
-          "Arabic typography handled properly: tracking and uppercasing neutralised, looser line heights, figures isolated against bidi reordering",
-          "Scroll reveals, count-up figures and stroke-drawn blueprint lines, all of which collapse to a static page under reduced motion"
+          "Everything a contractor asks about on one page: services, the way they work, sectors and standards, ending in an enquiry",
+          "Drawings made for the company, so it looks like an engineering firm and not a template",
+          "English and Arabic from one button, and the page remembers the visitor's choice",
+          "Arabic that reads naturally, with numbers and technical terms in the right order"
         ],
         ar: [
-          "عشرة أقسام في صفحة واحدة: واجهة، وشريط قدرات، ونبذة عن الشركة، والخدمات، والقدرات، ومسار العمل، والقطاعات، والاستفسار",
-          "كل عمل توضيحي مرسوم بصيغة SVG مضمّنة، فلا شيء يعتمد على صور جاهزة ويبقى كل شيء حاداً بأي مقاس",
-          "تحويل كامل بين الإنجليزية والعربية بزر واحد، فاللغتان لا تجتمعان في الشيفرة والاختيار يُحفظ بين الزيارات",
-          "معالجة صحيحة للطباعة العربية: إلغاء التباعد والأحرف الكبيرة، وارتفاعات أسطر أوسع، وعزل الأرقام ضد إعادة الترتيب ثنائي الاتجاه",
-          "ظهور عند التمرير، وأرقام تتصاعد، وخطوط مخطّط تُرسم، تتحوّل كلها إلى صفحة ساكنة عند طلب تقليل الحركة"
+          "كل ما يسأل عنه المقاول في صفحة واحدة: الخدمات وطريقة العمل والقطاعات والمعايير، وتنتهي باستفسار",
+          "رسوم أُعدّت للشركة، فتبدو شركة هندسية لا قالبًا جاهزًا",
+          "الإنجليزية والعربية بزر واحد، والصفحة تتذكّر اختيار الزائر",
+          "عربية تُقرأ بشكل طبيعي، مع أرقام ومصطلحات تقنية بترتيبها الصحيح"
         ]
       },
       specs: [
         { k: { en: "type", ar: "النوع" }, v: { en: "bilingual landing page", ar: "صفحة هبوط ثنائية اللغة" } },
-        { k: { en: "stack", ar: "التقنيات" }, v: { en: "static HTML, CSS & JavaScript", ar: "HTML وCSS وJavaScript ثابتة" } },
         { k: { en: "client", ar: "العميل" }, v: { en: "engineering consultancy in detailing & BIM", ar: "شركة استشارات هندسية في تفصيل ونمذجة BIM" } },
-        { k: { en: "scope", ar: "نطاق العمل" }, v: { en: "UI/UX design, illustration & front-end", ar: "تصميم واجهات ورسم توضيحي وواجهة أمامية" } }
+        { k: { en: "scope", ar: "نطاق العمل" }, v: { en: "design, illustration and development", ar: "تصميم ورسم توضيحي وتطوير" } }
       ],
       results: [
-        { big: "2", small: { en: "languages, one codebase", ar: "لغتان بقاعدة شيفرة واحدة" } },
-        { big: "0", small: { en: "stock photos: every visual drawn as SVG", ar: "صور جاهزة: كل عنصر بصري مرسوم بصيغة SVG" } },
-        { big: "100%", small: { en: "right-to-left support", ar: "دعم كامل للاتجاه من اليمين" } }
+        { big: "2", small: { en: "languages, one button to switch", ar: "العربية والإنجليزية بزر واحد" } },
+        { big: "0", small: { en: "stock photos: every drawing made for them", ar: "صور جاهزة: كل رسم أُعدّ لهم" } },
+        { big: { en: "0.5 s", ar: "0.5 ث" }, small: { en: "for the page to open on a computer", ar: "حتى تفتح الصفحة على الكمبيوتر" } }
       ]
     }
   };
