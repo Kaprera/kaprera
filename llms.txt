@@ -263,7 +263,7 @@ A landing page takes 1 to 2 weeks and a multi-page website 3 to 6 weeks.
 
 **What does every landing page come with?**  
 Full checklist: https://kaprera.com/landing-pages/  
-Every landing page ships set up and checked before launch: Google Business Profile, basic SEO (titles, structured data, sitemap; Lighthouse SEO 100), Google Analytics (GA4) with enquiries tracked, Lighthouse Performance 90+, Accessibility (A11Y, WCAG) 90+ and Best practices 100, Core Web Vitals within Google's targets (FCP under 1.8 s, LCP under 2.5 s, TBT under 200 ms, CLS under 0.1, INP under 200 ms), HTML compressed with GZIP/Brotli, preloaded fonts, zero W3C HTML and CSS errors, minimal third-party origins, security headers (HTTPS, CSP, HSTS) and delivery from a global CDN.
+Every landing page is set up and checked before launch: it opens fast on any phone, is easy for Google to read, is connected to Google with visitor statistics and enquiries tracked, has a secure connection and is easy for everyone to use. For businesses with a location, the Google Business Profile is set up too.
 
 **Can website enquiries go to WhatsApp?**  
 Yes. Quote and contact forms can send each new enquiry straight to your WhatsApp, or into your system as a new lead.
@@ -280,16 +280,13 @@ Yes, as part of the website we build for you: Google Business Profile, local pag
 **Do you build online stores?**  
 Yes, we can set up Shopify online stores.
 
-**What technologies does kaprera use?**  
-We pick the stack per project: Next.js, Nuxt, Node.js and Tailwind CSS for systems and web apps, and plain HTML for simple pages that do not need a framework.
-
 ### Work & results
 
 **What has kaprera built?**  
 Custom systems such as the Agri Pro Services operations system (plus its landing page), the Lebanese Spotlight volunteer system (plus its website), the Takkoush Flowers order and delivery system and the Wafica Design events management system, plus websites for Oplinx Solutions and AL-Shamaa Engineering.
 
 **What did kaprera build for Agri Pro Services?**  
-A role-based operations platform for a pest control company in Lebanon: a live dashboard, a deal pipeline with quotes, visit scheduling, and field and inspection reports filed from the phone that land straight on the admin dashboard. We also built their bilingual website.
+One system for a pest control company in Lebanon: a live dashboard, a deal pipeline with quotes, visit scheduling, and field and inspection reports filed from the phone that land straight on the admin dashboard. We also built their bilingual website.
 
 **What did kaprera build for Lebanese Spotlight?**  
 A volunteer management platform for a youth-led NGO in Beirut with 300+ volunteers: sign-ups, workshops and records in one place. Results: 60% faster volunteer onboarding, 2× workflow efficiency and 35% more active volunteers.
@@ -354,7 +351,7 @@ kaprera builds live business dashboards: sales, orders, stock and team activity 
 kaprera, based in Beirut, builds web apps and MVPs for founders in Lebanon, Saudi Arabia and the UAE, working remotely.
 
 **Who can help a pest control or service company manage visits and reports?**  
-kaprera built a role-based operations platform for Agri Pro Services with visit scheduling, deal pipelines and inspection reports.
+kaprera built one system for Agri Pro Services that covers visits, quotes, deals and inspection reports, so each job is entered once.
 
 **Who can replace our paperwork with a digital system?**  
 kaprera turns paper forms, job cards and delivery notes into digital forms that feed one system and its reports.
