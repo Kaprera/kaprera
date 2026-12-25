@@ -1,8 +1,9 @@
 /* kaprera service worker — offline shell + smart caching */
-const VERSION = 'kaprera-v18';
+const VERSION = 'kaprera-v19';
 const PRECACHE = [
   '/',
   '/privacy-policy',
+  '/terms-of-service',
   '/careers',
   '/site.webmanifest',
   '/cookies.js',

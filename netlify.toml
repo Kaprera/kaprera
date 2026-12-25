@@ -27,6 +27,11 @@
   status = 301
 
 [[redirects]]
+  from = "/terms-of-service.html"
+  to = "/terms-of-service"
+  status = 301
+
+[[redirects]]
   from = "/maintenance.html"
   to = "/maintenance"
   status = 301
@@ -39,6 +44,11 @@
 [[redirects]]
   from = "/privacy-policy"
   to = "/privacy-policy.html"
+  status = 200
+
+[[redirects]]
+  from = "/terms-of-service"
+  to = "/terms-of-service.html"
   status = 200
 
 [[redirects]]
